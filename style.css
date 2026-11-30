@@ -203,7 +203,7 @@ html[data-lang="en"] .sections a.pt-first, html[data-lang="pt"] .sections a.en-l
 .side { position: sticky; top: 0; z-index: 30; background: var(--bar); border: 0; box-shadow: 0 1px 5px rgba(0, 0, 0, .18); }
 .side-inner { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px;
   /* name starts where paper titles start: content gutter 56px + 3px rule + 14px indent */
-  padding: 12px calc(max(0px, (100% - 1140px) / 2) + 56px) 12px calc(max(0px, (100% - 1140px) / 2) + 73px); }
+  padding: 12px calc(max(0px, (100% - 860px) / 2) + 56px) 12px calc(max(0px, (100% - 860px) / 2) + 73px); }
 .side .name { color: #fff; font-size: 22px; margin-right: auto; }
 .side .role, .side .updated { display: none; }
 .side .sections { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; font-size: 13.5px; }
@@ -330,3 +330,8 @@ a.letrus, .bio a.letrus, .ptitle a.letrus { color: var(--letrus); }
 .ptitle .prog-logo, .ptitle .pim-logo { filter: grayscale(1); opacity: .4; }
 /* Day version: light R&R badge even when the computer is in dark mode */
 :root[data-read="day"] { --rr-bg: #fde6da; --rr-fg: #a63a12; --rr-bd: #ee9a72; }
+
+/* ---- Calmer layout (Nov 30): one serif throughout, narrower column, no banner. ---- */
+:root, :root[data-read="day"] { --sans: Charter, "Charis SIL", Cambria, Georgia, serif; --day-serif: Charter, "Charis SIL", Cambria, Georgia, serif; }
+.content { max-width: 860px; }
+.banner { display: none; }

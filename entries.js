@@ -12,6 +12,7 @@
     { match: "ai_writing_pedagogy", key: "FermanLimaRiva2025", type: "unpublished", authors: ["Ferman, Bruno", "Lima, Lycia", ME], year: 2025, note: "Working paper" },
     { match: "melo_riva_2026_pim", key: "MeloRiva2026", type: "unpublished", authors: ["Melo, Carolina", ME], year: 2026, note: "Working paper" },
     { match: "riva_2026_owl_mothers.pdf", key: "Riva2026OwlMothers", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
+    { match: "does_phonological_awareness", key: "Riva2026Phonological", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
     { match: "equity_case_for_phonics", key: "Riva2026", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
     { match: "payoff_to_early_literacy.pdf", key: "Riva2026Literacy", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
     { match: "francoetal2025.pdf", key: "FrancoRiva2026", type: "unpublished", authors: ["Franco, Samuel", ME], year: 2026, note: "Working paper" },

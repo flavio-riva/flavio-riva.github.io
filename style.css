@@ -365,3 +365,8 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 /* ---- Desktop and phone alike (Dec 2): on computers the whole page is drawn ~12% larger, so text reads at the same
    comfortable size as on a phone; layout, column and colours are otherwise the same on both. ---- */
 @media (min-width: 861px) { body { zoom: 1.12; } }
+
+/* ---- Official program logos (Dec 2): in their own colours, full strength, a little larger, with an "Official logo" tooltip. ---- */
+.ptitle .prog-logo, .ptitle .pim-logo { filter: none; opacity: 1; height: 1.45em; width: auto; vertical-align: -0.38em; margin-left: 0.35em; }
+.ptitle .letrus-logo { height: 1.3em; vertical-align: -0.3em; }
+.ptitle img[src$="mae_coruja.png"], .ptitle img[src$="suas.png"] { height: 2.1em; vertical-align: -0.7em; }

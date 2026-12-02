@@ -404,3 +404,5 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 .ptitle img[src*="mae_coruja.png"], .ptitle img[src*="suas.png"] { height: 1.4em; vertical-align: -0.35em; }
 :root:not([data-read="day"]) .ptitle .prog-logo, :root:not([data-read="day"]) .ptitle .pim-logo { filter: grayscale(1) brightness(1.6) !important; opacity: .5; background: none; padding: 0; }
 :root:not([data-read="day"]) .ptitle .letrus-logo, :root:not([data-read="day"]) .ptitle img[src*="esf_symbol.png"] { filter: grayscale(1) invert(1) !important; }
+/* Paper titles a touch smaller again (15 -> 14.5 px). */
+.ptitle, :root[data-read="day"] .ptitle, :root:not([data-read="day"]) .ptitle { font-size: 14.5px; }

@@ -335,3 +335,14 @@ a.letrus, .bio a.letrus, .ptitle a.letrus { color: var(--letrus); }
 :root, :root[data-read="day"] { --sans: Charter, "Charis SIL", Cambria, Georgia, serif; --day-serif: Charter, "Charis SIL", Cambria, Georgia, serif; }
 .content { max-width: 860px; }
 .banner { display: none; }
+
+/* ---- Neutral palette (Dec 2): no area colours on bars, tags or legend; R&R badge in a quiet stone grey. ---- */
+:root, :root[data-read="day"] { --lab: var(--muted); --hea: var(--muted); --edu: var(--muted); --ec: var(--muted); --vio: var(--muted); --age: var(--muted);
+  --rr-bg: #f1efea; --rr-fg: #4a4640; --rr-bd: #d8d4cc; }
+@media (prefers-color-scheme: dark) { :root:not([data-read="day"]) { --rr-bg: #2a2825; --rr-fg: #d6d1c8; --rr-bd: #4a463f; } }
+ol.papers > li { border-left: 1px solid var(--rule); }
+.badge-rr { font-weight: 600; }
+/* Coauthor links in grey, with a faint underline so they still read as links. */
+.by a, .meta .by a { color: var(--ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); }
+.by a:hover, .meta .by a:hover { color: var(--ink); text-decoration-color: currentColor; }

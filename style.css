@@ -397,3 +397,5 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 :root:not([data-read="day"]) h2 { font: 500 23px/1.25 var(--day-serif); letter-spacing: 0; text-transform: none; color: var(--ink); }
 :root:not([data-read="day"]) .side { backdrop-filter: blur(6px); }
 :root:not([data-read="day"]) .side .name { font: 500 22px/1.15 var(--day-serif); }
+/* Paper titles one pixel smaller (16 -> 15 px), so more of them fit on one line. */
+.ptitle, :root[data-read="day"] .ptitle, :root:not([data-read="day"]) .ptitle { font-size: 15px; }

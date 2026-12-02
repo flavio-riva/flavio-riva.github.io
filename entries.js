@@ -97,7 +97,7 @@
       });
       cp.appendChild(copy);
       li.appendChild(cp);
-      var cb = el("button", "tg", bi("Cite", "Citar")); cb.type = "button"; cb.dataset.p = "c"; cb.setAttribute("aria-expanded", "false");
+      var cb = el("button", "tg", bi("BibTeX", "BibTeX")); cb.type = "button"; cb.dataset.p = "c"; cb.setAttribute("aria-expanded", "false");
       row.appendChild(cb);
     }
     if (!row.children.length) row.remove();

@@ -370,3 +370,30 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 .ptitle .prog-logo, .ptitle .pim-logo { filter: none; opacity: 1; height: 1.45em; width: auto; vertical-align: -0.38em; margin-left: 0.35em; }
 .ptitle .letrus-logo { height: 1.3em; vertical-align: -0.3em; }
 .ptitle img[src$="mae_coruja.png"], .ptitle img[src$="suas.png"] { height: 2.1em; vertical-align: -0.7em; }
+
+/* ---- Night (Dec 2): when the daylight button is off, always a calm dark grey page, whatever the computer's own setting:
+   soft charcoal, off-white ink, warm grey secondary text; no blue, red or navy accents. ---- */
+:root:not([data-read="day"]) { --bg: #2a2c2e; --side: #313336; --ink: #e9eaea; --ink-2: #d2d4d4; --muted: #a2a5a6; --rule: #3d4043;
+  --text-old: #d2d4d4; --title: #e9eaea; --coauth: #d2d4d4; --navy: #e9eaea; --mat: #e9eaea; --media: #e9eaea; --ptitle: #e9eaea;
+  --lab: #a2a5a6; --hea: #a2a5a6; --edu: #a2a5a6; --ec: #a2a5a6; --vio: #a2a5a6; --age: #a2a5a6;
+  --pim: #e9eaea; --pse: #e9eaea; --fhp: #e9eaea; --emti: #e9eaea; --letrus: #e9eaea;
+  --rr-bg: #3a3936; --rr-fg: #dedad2; --rr-bd: #55524c; --bar: #2a2c2e; --bar-ink: #a2a5a6; color-scheme: dark; }
+:root:not([data-read="day"]) body { background: #2a2c2e; color: #e9eaea; }
+:root:not([data-read="day"]) .side { background: color-mix(in srgb, #2a2c2e 94%, transparent); border-bottom: 1px solid #3d4043; box-shadow: none; }
+:root:not([data-read="day"]) .side .name { color: #e9eaea; }
+:root:not([data-read="day"]) .side .sections a { color: #a2a5a6; }
+:root:not([data-read="day"]) .side .sections a:hover { color: #e9eaea; }
+:root:not([data-read="day"]) .side .lang-toggle { color: #a2a5a6; border-color: #3d4043; background: none; }
+:root:not([data-read="day"]) .side .lang-toggle:hover { background: #313336; color: #e9eaea; }
+:root:not([data-read="day"]) .bio a { color: #e9eaea; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+/* Logos at night: Letrus inverted like its own dark version; dark-navy marks get a light chip so they stay legible. */
+:root:not([data-read="day"]) .ptitle .letrus-logo { filter: invert(1); }
+:root:not([data-read="day"]) .ptitle img[src$="esf_symbol.png"] { background: #e9eaea; border-radius: 3px; padding: 2px; }
+/* Night uses the same type as daylight: only the colours change. */
+:root:not([data-read="day"]) body, :root:not([data-read="day"]) .bio { font-size: 15.5px; line-height: 1.65; }
+:root:not([data-read="day"]) .bio a { font-weight: 500; }
+:root:not([data-read="day"]) .ptitle { font: 700 16px/1.4 Charter, "Charis SIL", Cambria, Georgia, serif; }
+:root:not([data-read="day"]) h2 { font: 500 23px/1.25 var(--day-serif); letter-spacing: 0; text-transform: none; color: var(--ink); }
+:root:not([data-read="day"]) .side { backdrop-filter: blur(6px); }
+:root:not([data-read="day"]) .side .name { font: 500 22px/1.15 var(--day-serif); }

@@ -346,3 +346,18 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 .by a, .meta .by a { color: var(--ink-2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
   text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); }
 .by a:hover, .meta .by a:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+/* ---- Daylight (Dec 2): plain white page, near-black ink, warm grey for secondary text; no teal accents. ---- */
+:root[data-read="day"] { --bg: #ffffff; --side: #f6f6f5; --ink: #121212; --ink-2: #2e2e2c; --muted: #666663; --rule: #e6e6e4;
+  --text-old: #2e2e2c; --title: #121212; --coauth: #2e2e2c; --navy: #121212; --mat: #121212; --media: #121212; --ptitle: #121212;
+  --bar: #ffffff; --bar-ink: #666663; }
+:root[data-read="day"] body { background: #ffffff; }
+:root[data-read="day"] .side { background: color-mix(in srgb, #ffffff 94%, transparent); border-bottom-color: #e6e6e4; }
+:root[data-read="day"] .side .name { color: #121212; }
+:root[data-read="day"] .side .sections a { color: #666663; }
+:root[data-read="day"] .side .sections a:hover { color: #121212; }
+:root[data-read="day"] .side .lang-toggle { color: #666663; border-color: #e6e6e4; }
+:root[data-read="day"] .side .lang-toggle:hover { background: #f6f6f5; color: #121212; }
+:root[data-read="day"] .side .read-toggle[aria-pressed="true"] { background: #f6f6f5; color: #121212; border-color: #e6e6e4; }
+:root[data-read="day"] .bio a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); }

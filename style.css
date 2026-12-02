@@ -361,3 +361,7 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 :root[data-read="day"] .side .read-toggle[aria-pressed="true"] { background: #f6f6f5; color: #121212; border-color: #e6e6e4; }
 :root[data-read="day"] .bio a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
   text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); }
+
+/* ---- Desktop and phone alike (Dec 2): on computers the whole page is drawn ~12% larger, so text reads at the same
+   comfortable size as on a phone; layout, column and colours are otherwise the same on both. ---- */
+@media (min-width: 861px) { body { zoom: 1.12; } }

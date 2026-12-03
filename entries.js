@@ -14,7 +14,7 @@
     { match: "riva_2026_owl_mothers.pdf", key: "Riva2026OwlMothers", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
     { match: "riva_2026_who_learns_to_read", key: "Riva2026WhoLearns", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
     { match: "payoff_to_early_literacy.pdf", key: "Riva2026Literacy", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
-    { match: "francoetal2025.pdf", key: "FrancoRiva2025a", type: "unpublished", authors: ["Franco, Samuel", ME], year: 2025, note: "Working paper" },
+    { match: "francoetal2025.pdf", key: "FrancoRiva2026", type: "unpublished", authors: ["Franco, Samuel", ME], year: 2026, note: "Working paper" },
     { match: "delivering_health_at_school.pdf", key: "BragaRivaRocha2026", type: "unpublished", authors: ["Braga, Lia", ME, "Rocha, Rudi"], year: 2026, note: "Working paper" },
     { match: "early_life_primary_care.pdf", key: "NunesMaiaRiva2026", type: "unpublished", authors: ["Nunes, Letícia", "Maia, Pedro H. Chaves", ME], year: 2026, note: "Working paper" },
     { match: "from_apprentice_to_formal_worker", key: "CorbiLealRiva2026", type: "unpublished", authors: ["Corbi, Raphael", "Leal, Matheus", ME], year: 2026, note: "Working paper" },

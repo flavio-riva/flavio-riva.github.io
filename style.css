@@ -408,3 +408,8 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 .ptitle, :root[data-read="day"] .ptitle, :root:not([data-read="day"]) .ptitle { font-size: 14px; }
 /* Section headings (Working Papers, Publications…) one step smaller: 23 -> 21 px. */
 :root[data-read="day"] h2, :root:not([data-read="day"]) h2 { font-size: 21px; }
+/* Phones only: paper titles and the author line a little larger (computers unchanged). */
+@media (max-width: 860px) {
+  .ptitle, :root[data-read="day"] .ptitle, :root:not([data-read="day"]) .ptitle { font-size: 16px; }
+  .meta, .meta .by, .by { font-size: 14.5px; }
+}

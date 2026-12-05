@@ -414,10 +414,3 @@ ol.papers > li { border-left: 1px solid var(--rule); }
   .meta, .meta .by, .by { font-size: 14.5px; }
 }
 
-/* Research topics: short backgrounds for topics with two or more papers */
-#topics .topic { margin: 0 0 18px; }
-#topics .topic-t { font: 700 14px/1.4 Charter, "Charis SIL", Cambria, Georgia, serif; color: var(--title); margin: 0 0 4px; }
-#topics .topic p.en, #topics .topic p.pt { font: 400 14.5px/1.6 var(--sans); color: var(--muted); margin: 0 0 4px; }
-#topics .topic-p { font: 400 13.5px/1.5 var(--sans); margin: 0; }
-#topics .topic-p a { color: var(--title); }
-@media (max-width:860px){ #topics .topic-t { font-size: 16px; } }

@@ -16,6 +16,7 @@
     { match: "francoetal2026.pdf", key: "FrancoRiva2026", type: "unpublished", authors: ["Franco, Samuel", ME], year: 2026, note: "Working paper" },
     { match: "delivering_health_at_school.pdf", key: "BragaRivaRocha2026", type: "unpublished", authors: ["Braga, Lia", ME, "Rocha, Rudi"], year: 2026, note: "Working paper" },
     { match: "from_apprentice_to_formal_worker", key: "CorbiLealRiva2026", type: "unpublished", authors: ["Corbi, Raphael", "Leal, Matheus", ME], year: 2026, note: "Working paper" },
+    { match: "degree_of_an_identification_problem", key: "Riva2026Degree", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
     { match: "07350015.2024.2388639", key: "PossebomRiva2024", type: "article", authors: ["Possebom, Vitor", ME], year: 2024,
       journal: "Journal of Business \\& Economic Statistics", doi: "10.1080/07350015.2024.2388639" },
     { match: "book/46710", key: "FirpoPortellaRivaUbida2023", type: "incollection", authors: ["Firpo, Sergio", "Portella, Alysson", ME, "Úbida, Giovanna"], year: 2023,

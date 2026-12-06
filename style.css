@@ -414,9 +414,3 @@ ol.papers > li { border-left: 1px solid var(--rule); }
   .meta, .meta .by, .by { font-size: 14.5px; }
 }
 
-
-/* Desktop: portrait on the right, every bio paragraph the same width (no wrap under the photo) */
-@media (min-width: 861px) {
-  .portrait-top { float: right; margin: 4px 0 8px 28px; }
-  .bio > :not(.portrait-top) { margin-right: 160px; }
-}

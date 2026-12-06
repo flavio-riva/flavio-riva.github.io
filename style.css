@@ -414,3 +414,6 @@ ol.papers > li { border-left: 1px solid var(--rule); }
   .meta, .meta .by, .by { font-size: 14.5px; }
 }
 
+
+/* More space between the contact line and the bio */
+.bio { margin-top: 36px; }

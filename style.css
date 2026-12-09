@@ -182,7 +182,7 @@ html[data-lang="en"] .sections a.pt-first, html[data-lang="pt"] .sections a.en-l
 /* Consulting paragraph (Portuguese only), at the very end after the drawing; set like the bio. */
 .closing { margin-top: 36px; font: 400 15.5px/1.6 var(--sans); color: var(--text-old); }
 .closing a { font-weight: 600; color: var(--title); }
-/* Plataforma Impacto (Portuguese only), the last section of the page; set like the bio. */
+/* Plataforma Impacto, the last section of the page, in both languages; set like the bio. */
 .plataforma { margin-top: 40px; display: grid; gap: 10px; }
 .plataforma p { font: 400 15.5px/1.6 var(--sans); color: var(--text-old); margin: 0; }
 .plataforma a { font-weight: 600; color: var(--title); }

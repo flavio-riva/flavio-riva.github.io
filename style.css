@@ -575,3 +575,21 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 .area-k.area-in.on { box-shadow: none; background: color-mix(in srgb, var(--c) 34%, transparent); color: #fff; }
 .filterbar .ftag { color: color-mix(in srgb, var(--c) 38%, #f3efe8); background: color-mix(in srgb, var(--c) 18%, transparent);
   border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); }
+
+/* ---- Dec 11: light page, plain bracketed links under each paper, Work in Progress list. ---- */
+.toggles { gap: 2px 12px; }
+.toggles .tg, .toggles a.chip { border: 0; padding: 0; background: none; border-radius: 0; font: 400 14px/1.5 var(--sans); color: #1a4f8b; }
+.toggles .tg::before, .toggles a.chip::before { content: "["; color: var(--muted); }
+.toggles .tg::after, .toggles a.chip::after { content: "]"; color: var(--muted); }
+.toggles .tg:hover, .toggles a.chip:hover, .toggles .tg[aria-expanded="true"] { background: none; color: #1a4f8b; text-decoration: underline; text-underline-offset: 3px; }
+:root[data-read="day"] { --title: #1a4f8b; }
+:root[data-read="day"] .ptitle a { color: #121212; }
+:root[data-read="day"] .ptitle a:hover { color: #1a4f8b; }
+ol.papers > li { border-left: 0; padding-left: 0; }
+.badge-rr { background: none; border: 0; padding: 0; color: var(--ink); font-weight: 700; }
+.wip-h { font: 700 15px/1.4 var(--sans); margin: 34px 0 8px; color: var(--ink); }
+.wip { margin: 0; padding-left: 18px; }
+.wip li { margin: 5px 0; }
+.wip a { color: var(--ink); }
+.wip a:hover { color: #1a4f8b; }
+.wip-by { color: var(--muted); }

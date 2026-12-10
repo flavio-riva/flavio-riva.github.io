@@ -83,7 +83,7 @@
     // 3. Cite
     var link = title.querySelector("a"), href = link ? link.getAttribute("href") : "";
     var c = CITES.filter(function (x) { return href.indexOf(x.match) !== -1; })[0];
-    if (c) {
+    if (false && c) {
       var t = (link.textContent || "").replace(/\s+/g, " ").trim();
       var url = link.href;
       var text = bibtex(c, t, url);

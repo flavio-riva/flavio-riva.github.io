@@ -421,3 +421,31 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 
 /* More space between the contact line and the bio */
 .bio { margin-top: 36px; }
+
+/* Cláudia: one paragraph and diagrams (December 2026) */
+.claudia { --cl: #ed5635; }
+.cl-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 8px; margin: 6px 0; }
+.cl-stats div { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; }
+.cl-stats b { font: 700 24px/1.1 var(--sans); color: var(--cl); }
+.cl-stats span { font: 400 12.5px/1.3 var(--sans); color: var(--muted); }
+.cl-fig, .cl-card { margin: 4px 0; }
+.cl-fig svg, .cl-card svg { width: 100%; height: auto; display: block; }
+.cl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+.cl-card { border: 1px solid var(--rule); border-radius: 8px; padding: 4px; }
+.cl-box { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+.cl-l1, .cl-l2, .cl-l3 { stroke: var(--cl); }
+.cl-out { stroke: var(--cl); stroke-width: 2.5; }
+.cl-line, .cl-edges path { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.cl-ink { fill: var(--muted); }
+.cl-t { font: 600 14px var(--sans); fill: var(--ink); }
+.cl-s { font: 400 12px var(--sans); fill: var(--muted); }
+.cl-stair { fill: none; stroke: var(--cl); stroke-width: 3; stroke-linejoin: round; }
+.cl-num { fill: var(--cl); }
+.cl-nt { font: 700 13px var(--sans); fill: #fff; }
+.cl-c3 { fill: var(--cl); } .cl-c2 { fill: var(--cl); opacity: .65; } .cl-c1 { fill: var(--cl); opacity: .35; }
+.cl-c0 { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+.cl-hub { fill: var(--cl); } .cl-ht { font: 700 13px var(--sans); fill: #fff; } .cl-node { fill: var(--ink); }
+.cl-pareceres { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.cl-pareceres li { display: flex; align-items: center; gap: 10px; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; font: 500 13.5px/1.3 var(--sans); color: var(--ink-2); }
+.cl-pareceres img, .cl-pareceres svg { flex: none; width: 44px; height: 44px; object-fit: contain; }
+.cl-aa { font: 700 22px var(--day-serif, Georgia, serif); fill: var(--cl); }

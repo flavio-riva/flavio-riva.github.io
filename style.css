@@ -527,3 +527,29 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 #claudia .cl-five li::before { content: counter(q); display: block; font: 700 20px/1.1 var(--cl-serif); color: var(--cl-text2); margin-bottom: 4px; }
 #claudia .cl-gapmark { font: 500 14px var(--cl-mono); background: var(--cl-surface); border: 1px dashed var(--cl-sand); border-radius: 999px; padding: 1px 7px; color: var(--cl-text2); }
 #claudia .cl-method { font: 500 15px/1.5 var(--cl-sans); margin: 16px 0 0; }
+/* Cláudia hero and cards (Dec 2026) */
+#claudia { border-radius: 12px; }
+#claudia .cl-hero { display: flex; align-items: center; gap: 22px; margin-bottom: 14px; }
+#claudia .cl-hero img { width: 150px; height: auto; flex: none; border-radius: 12px; }
+#claudia .cl-hero h2 { font-size: 28px; }
+#claudia .cl-hero .cl-lead { margin: 0; }
+#claudia .cl-stripe { height: 4px; border-radius: 2px; background: linear-gradient(90deg, #4A6741, #8B6E3F 35%, #A85C36 60%, #C4B5A4 100%); margin: 0 0 22px; }
+#claudia .cl-q { list-style: none; counter-reset: q; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; padding: 0; margin: 8px 0 18px; }
+#claudia .cl-q li { counter-increment: q; background: var(--cl-page); border: 1px solid var(--cl-border); border-left: 3px solid var(--cl-terra); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+#claudia .cl-q li::before { content: counter(q); font: 600 20px/1 var(--cl-serif); color: var(--cl-ochre); }
+#claudia .cl-q li:nth-child(1), #claudia .cl-q li:nth-child(2) { border-left-color: var(--cl-green); }
+#claudia .cl-q li:nth-child(3) { border-left-color: var(--cl-ochre); }
+#claudia .cl-q b { font: 600 14.5px/1.3 var(--cl-sans); color: var(--cl-title); }
+#claudia .cl-q small { font: 400 12.5px/1.35 var(--cl-sans); color: var(--cl-text2); }
+#claudia .cl-gapnote { background: var(--cl-surface); border-radius: 12px; padding: 14px 18px; margin: 0 0 8px; }
+#claudia .cl-gapnote p { margin: 0; font-style: normal; }
+#claudia .cl-pills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 4px 0 22px; }
+#claudia .cl-pills li { font: 500 13px/1 var(--cl-sans); color: var(--cl-title); background: var(--cl-surface); border: 1px solid var(--cl-border); border-radius: 999px; padding: 8px 14px; }
+#claudia .cl-stats { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+#claudia .cl-stats div { border-radius: 12px; padding: 8px 10px; }
+#claudia .cl-stats b { font-size: 20px; }
+#claudia .cl-stats span { font-size: 12px; }
+#claudia .cl-card, #claudia .cl-fig svg { border-radius: 12px; }
+@media (max-width: 560px) { #claudia .cl-hero { flex-direction: column; text-align: center; } }
+@media (min-width: 640px) { #claudia .cl-q { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 640px) { #claudia .cl-stats { grid-template-columns: repeat(6, 1fr); } }

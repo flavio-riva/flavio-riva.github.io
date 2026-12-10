@@ -8,33 +8,45 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <link rel="stylesheet" href="../style.css">
 <style>
-  /* One document page: the method behind Cláudia, de Públicas. */
-  .doc { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
-  .doc .back { font: 500 14px/1.5 var(--sans); margin: 0 0 28px; }
-  .doc a { color: var(--title); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .doc a:hover { text-decoration: underline; }
-  .doc h1 { font: 500 36px/1.15 var(--day-serif, Georgia, serif); color: var(--ink); margin: 0 0 10px; }
-  .doc .sub { font: 500 17px/1.5 var(--sans); color: var(--text-old); margin: 0 0 8px; }
-  .doc h2 { font: 500 23px/1.25 var(--day-serif, Georgia, serif); color: var(--ink); letter-spacing: 0; text-transform: none; margin: 38px 0 10px; padding-top: 18px; border-top: 1px solid var(--rule); }
-  .doc p, .doc li { font: 400 16.5px/1.65 var(--sans); color: var(--text-old); }
-  .doc p { margin: 0 0 12px; }
-  .doc ul { margin: 0 0 12px; padding-left: 1.3em; }
-  .doc li { margin: 3px 0; }
-  .doc b { font-weight: 600; color: var(--ink); }
+  /* Cláudia's visual identity: earthy palette, serif for assertions, sans for structure, mono for provenance. */
+  :root { color-scheme: light; }
+  html, body { background: #F4F1EC !important; }
+  #tk {
+    --g: #4A6741; --o: #8B6E3F; --t: #A85C36; --s: #C4B5A4;
+    --text: #5C3D2E; --title: #2E2419; --text2: #7A5C45; --surface: #E8E2DA; --border: #D6C9B8;
+    --serif: "Lora", Georgia, "Times New Roman", serif; --sansf: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; color: var(--text);
+  }
+  #tk .back { font: 500 14px/1.5 var(--sansf); margin: 0 0 28px; }
+  #tk a { color: var(--g); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  #tk h1 { font: 600 36px/1.15 var(--serif); color: var(--title); margin: 0 0 12px; }
+  #tk .stripe { height: 5px; border-radius: 3px; margin: 0 0 18px; background: linear-gradient(90deg, #4A6741, #8B6E3F 35%, #A85C36 60%, #C4B5A4 100%); }
+  #tk .sub { font: 400 18px/1.55 var(--serif); color: var(--text2); margin: 0 0 8px; }
+  #tk h2 { font: 600 15px/1.3 var(--sansf); color: var(--title); letter-spacing: .06em; text-transform: uppercase; margin: 38px 0 12px; padding: 0 0 8px; border-bottom: 1px solid var(--border); border-top: 0; }
+  #tk p, .doc li { font: 400 16.5px/1.7 var(--serif); color: var(--text); }
+  #tk p { margin: 0 0 12px; }
+  #tk ul { margin: 0 0 12px; padding-left: 1.3em; }
+  #tk li { margin: 3px 0; }
+  #tk li::marker { color: var(--o); }
+  #tk b { font-family: var(--sansf); font-weight: 600; color: var(--title); }
+  #tk .card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--o); border-radius: 6px; padding: 10px 14px; margin: 0 0 10px; }
+  #tk .card.c-g { border-left-color: var(--g); } .doc .card.c-t { border-left-color: var(--t); }
+  #tk .pill { font: 500 12.5px/1 var(--mono); background: var(--surface); color: var(--o); border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; white-space: nowrap; }
 </style>
 </head>
 <body>
-<main class="doc">
+<main class="doc" id="tk">
   <p class="back"><a href="../#claudia">← Flávio Riva · Cláudia, de Públicas</a></p>
   <h1>Realist Review Toolkit: Adjustable Prompt Plan</h1>
+  <div class="stripe" aria-hidden="true"></div>
   <p class="sub">A reusable, step-by-step plan for running an LLM-assisted realist review of causal impact evidence on any policy domain.</p>
 
   <h2>What this is</h2>
   <p>A reusable, step-by-step plan for running an LLM-assisted realist (or systematic) review of causal impact evidence on any policy domain. It generalizes the pipeline built for the PIPE SDE/SP review at Imds, from PICO-based literature search through screening, structured data extraction, and synthesis, into adjustable prompts and templates you can adapt to a new policy, population, or intervention.</p>
-  <p>Each phase describes what to do, why, and which prompt to use. Placeholders marked [ADJUST] are the knobs you turn per project.</p>
+  <p>Each phase describes what to do, why, and which prompt to use. Placeholders marked <span class="pill">[ADJUST]</span> are the knobs you turn per project.</p>
 
   <h2>Phase 0: Define the scope</h2>
   <p>Before any search, nail down the four PICO blocks for your policy and write a theory of change.</p>
@@ -58,9 +70,9 @@
 
   <h2>Phase 3: Data extraction (the three tracks)</h2>
   <p>Each PDF goes through up to three parallel extraction tracks:</p>
-  <p><b>Track A: Policy narrative page (Plataforma Impacto style).</b> Structured summary for non-technical readers. Fields: <span lang="pt-BR">Título</span> (≤10 words), <span lang="pt-BR">Qual era o objetivo?</span> (1 sentence, ≤30 words), <span lang="pt-BR">Onde e quando?</span>, <span lang="pt-BR">Como era o desenho?</span>, <span lang="pt-BR">O que aprendemos?</span>. Tags from controlled vocabulary. Effects always as % using counterfactual mean. Never p-values. Null and negative effects reported, never omitted.</p>
-  <p><b>Track B: Impact estimate table.</b> One row per point estimate. Columns: treatment arm, outcome, point estimate, SE, CI, sample size, target group, identification strategy, take-up rate. Never invent numbers. Main text only.</p>
-  <p><b>Track C: CMO configuration extraction (the realist track).</b> For each paper, extract Context (conditions under which intervention operates), Mechanism split into resources (what the intervention introduces) and reasoning (the participant response), and Outcome. Key principles from Pawson, Jagosh, Wong, Manzano, Dalkin: same concept can be C, M, or O depending on temporal position; mechanisms activated by degrees; track the C1M1O1→C2 ripple effect; disconfirming cases are analytic assets.</p>
+  <p class="card c-g"><b>Track A: Policy narrative page (Plataforma Impacto style).</b> Structured summary for non-technical readers. Fields: <span lang="pt-BR">Título</span> (≤10 words), <span lang="pt-BR">Qual era o objetivo?</span> (1 sentence, ≤30 words), <span lang="pt-BR">Onde e quando?</span>, <span lang="pt-BR">Como era o desenho?</span>, <span lang="pt-BR">O que aprendemos?</span>. Tags from controlled vocabulary. Effects always as % using counterfactual mean. Never p-values. Null and negative effects reported, never omitted.</p>
+  <p class="card "><b>Track B: Impact estimate table.</b> One row per point estimate. Columns: treatment arm, outcome, point estimate, SE, CI, sample size, target group, identification strategy, take-up rate. Never invent numbers. Main text only.</p>
+  <p class="card c-t"><b>Track C: CMO configuration extraction (the realist track).</b> For each paper, extract Context (conditions under which intervention operates), Mechanism split into resources (what the intervention introduces) and reasoning (the participant response), and Outcome. Key principles from Pawson, Jagosh, Wong, Manzano, Dalkin: same concept can be C, M, or O depending on temporal position; mechanisms activated by degrees; track the C1M1O1→C2 ripple effect; disconfirming cases are analytic assets.</p>
 
   <h2>Phase 4: Targeted property extraction</h2>
   <p>Dedicated passes for fields that cut across papers: dosage, cost per beneficiary, take-up rate, implementation fidelity. For the realist track: implementation chain length, adaptation events, unintended consequences.</p>

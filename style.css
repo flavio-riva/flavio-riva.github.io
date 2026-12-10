@@ -449,3 +449,58 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 .cl-pareceres li { display: flex; align-items: center; gap: 10px; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; font: 500 13.5px/1.3 var(--sans); color: var(--ink-2); }
 .cl-pareceres img, .cl-pareceres svg { flex: none; width: 44px; height: 44px; object-fit: contain; }
 .cl-aa { font: 700 22px var(--day-serif, Georgia, serif); fill: var(--cl); }
+
+/* Cláudia: its own visual identity (earthy palette; December 2026) */
+#claudia {
+  --cl-green: #4A6741; --cl-ochre: #8B6E3F; --cl-terra: #A85C36; --cl-sand: #C4B5A4;
+  --cl-text: #5C3D2E; --cl-title: #2E2419; --cl-text2: #7A5C45;
+  --cl-surface: #E8E2DA; --cl-page: #F4F1EC; --cl-border: #D6C9B8;
+  --cl: var(--cl-terra);
+  --cl-serif: "Lora", Georgia, "Times New Roman", serif;
+  --cl-sans: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cl-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  background: var(--cl-page); color: var(--cl-text);
+  border: 1px solid var(--cl-border); border-radius: 12px;
+  padding: 28px 28px 30px; margin-top: 40px;
+}
+#claudia h2 { font: 600 24px/1.2 var(--cl-serif); color: var(--cl-title); letter-spacing: 0; text-transform: none; border: 0; margin: 0 0 10px; padding: 0; }
+.cl-stripe { height: 5px; border-radius: 3px; margin: 0 0 18px; background: linear-gradient(90deg, #4A6741, #8B6E3F 35%, #A85C36 60%, #C4B5A4 100%); }
+#claudia p { font: 400 17px/1.7 var(--cl-serif); color: var(--cl-text); }
+#claudia a { color: var(--cl-green); text-decoration: underline; text-underline-offset: 3px; }
+#claudia .cl-stats div { background: var(--cl-surface); border-color: var(--cl-border); }
+#claudia .cl-stats b { font-family: var(--cl-sans); color: var(--cl-title); }
+#claudia .cl-stats div:nth-child(1) { border-left: 3px solid var(--cl-green); }
+#claudia .cl-stats div:nth-child(2), #claudia .cl-stats div:nth-child(3) { border-left: 3px solid var(--cl-ochre); }
+#claudia .cl-stats div:nth-child(n+4) { border-left: 3px solid var(--cl-terra); }
+#claudia .cl-stats span { font-family: var(--cl-sans); color: var(--cl-text2); }
+#claudia .cl-card, #claudia .cl-pareceres li { background: var(--cl-surface); border-color: var(--cl-border); }
+#claudia .cl-box { stroke: var(--cl-border); fill: var(--cl-page); }
+#claudia .cl-l1 { stroke: var(--cl-green); stroke-width: 3; }
+#claudia .cl-l2 { stroke: var(--cl-ochre); stroke-width: 3; }
+#claudia .cl-l3 { stroke: var(--cl-terra); stroke-width: 3; }
+#claudia .cl-out { stroke: var(--cl-title); fill: var(--cl-surface); }
+#claudia .cl-line, #claudia .cl-edges path { stroke: var(--cl-text2); }
+#claudia .cl-edges .cl-gapline { stroke: var(--cl-sand); stroke-dasharray: 4 3; }
+#claudia .cl-ink { fill: var(--cl-text2); }
+#claudia .cl-t { font-family: var(--cl-sans); fill: var(--cl-title); }
+#claudia .cl-s { font-family: var(--cl-sans); fill: var(--cl-text2); }
+#claudia .cl-mono { font-family: var(--cl-mono); font-weight: 500; }
+#claudia .cl-stair { stroke: var(--cl-ochre); }
+#claudia .cl-num { fill: var(--cl-title); }
+#claudia .cl-step circle:nth-of-type(1) { fill: var(--cl-green); }
+#claudia .cl-step circle:nth-of-type(2) { fill: var(--cl-green); }
+#claudia .cl-step circle:nth-of-type(3) { fill: var(--cl-ochre); }
+#claudia .cl-step circle:nth-of-type(4) { fill: var(--cl-terra); }
+#claudia .cl-step circle:nth-of-type(5) { fill: var(--cl-sand); }
+#claudia .cl-nt { font-family: var(--cl-sans); fill: #fff; }
+#claudia .cl-c3 { fill: var(--cl-green); opacity: 1; }
+#claudia .cl-c2 { fill: var(--cl-ochre); opacity: 1; }
+#claudia .cl-c1 { fill: var(--cl-terra); opacity: 1; }
+#claudia .cl-c0 { fill: none; stroke: var(--cl-sand); stroke-width: 1.5; stroke-dasharray: 4 3; }
+#claudia .cl-hub { fill: var(--cl-title); }
+#claudia .cl-ht { font-family: var(--cl-serif); }
+#claudia .cl-node { fill: var(--cl-ochre); }
+#claudia .cl-node.cl-gap { fill: var(--cl-page); stroke: var(--cl-sand); stroke-width: 1.5; stroke-dasharray: 3 2; }
+#claudia .cl-pareceres li { font-family: var(--cl-sans); color: var(--cl-title); border-left: 3px solid var(--cl-green); }
+#claudia .cl-aa { fill: var(--cl-terra); font-family: var(--cl-serif); }
+@media (max-width: 560px) { #claudia { padding: 20px 16px 22px; } }

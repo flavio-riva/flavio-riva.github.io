@@ -8,8 +8,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Roboto:wght@700&family=Charis+SIL:wght@400;700&family=Lato:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261210b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Roboto:wght@700&family=Charis+SIL:wght@400;700&family=Lato:wght@700&family=Lora:wght@400;500;600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="style.css?v=20261210c">
 <script>
   // Language: ?lang=pt or a saved choice; English by default.
   (function () {
@@ -279,6 +279,7 @@
 
     <section id="claudia" class="plataforma claudia">
       <h2>Cláudia, de Públicas</h2>
+      <div class="cl-stripe" aria-hidden="true"></div>
       <p class="en">Cláudia is a realist policy-intelligence system: a public manager types a question and gets back, in seconds, a structured parecer that asks not only “does it work?” but “what works, for whom, in what circumstances, and why?”, as Pawson and Tilley teach. It layers impact estimates from more than 900 evaluations in Plataforma Impacto, context–mechanism–outcome maps from the realist-review literature and an implementation lens from research on street-level bureaucracy, and it answers five questions in order: what the problem is, what the evidence says works, whether it will work here, at what cost, and how we will know, following the seven components of Barros et al. (2019). Every assertion carries its source and a confidence level, missing evidence is shown rather than hidden, and the manager, not Cláudia, decides. Four pareceres are complete, a companion book for public servants is in preparation, and the work is joint with Imds and FGV CIPE. Method: <a href="toolkit/">Realist Review Toolkit</a>.</p>
       <p class="pt">Cláudia é um sistema de inteligência realista para políticas públicas: o gestor digita uma pergunta e recebe, em segundos, um parecer estruturado que pergunta não só “funciona?”, mas “o que funciona, para quem, em que circunstâncias e por quê?”, como ensinam Pawson e Tilley. Ela combina estimativas de impacto de mais de 900 avaliações da Plataforma Impacto, mapas de contexto–mecanismo–resultado da literatura de revisão realista e uma lente de implementação vinda da pesquisa sobre a burocracia de nível de rua, e responde a cinco perguntas, em ordem: qual é o problema, o que a evidência diz que funciona, se vai funcionar aqui, a que custo e como vamos saber, seguindo os sete componentes de Barros et al. (2019). Toda afirmação traz sua fonte e um nível de confiança, a evidência que falta aparece em vez de ficar escondida, e quem decide é o gestor, não a Cláudia. Quatro pareceres estão concluídos, um livro para servidores públicos está em preparação, e o trabalho é conjunto com o Imds e o FGV CIPE. Método: <a href="toolkit/">Realist Review Toolkit</a> (em inglês).</p>
 
@@ -349,18 +350,18 @@
               <rect width="200" height="14" rx="3" class="cl-c3"/><text x="212" y="12" class="cl-s en">high</text><text x="212" y="12" class="cl-s pt">alta</text>
               <rect y="26" width="140" height="14" rx="3" class="cl-c2"/><text x="152" y="38" class="cl-s en">moderate</text><text x="152" y="38" class="cl-s pt">moderada</text>
               <rect y="52" width="80" height="14" rx="3" class="cl-c1"/><text x="92" y="64" class="cl-s en">low</text><text x="92" y="64" class="cl-s pt">baixa</text>
-              <rect y="78" width="200" height="14" rx="3" class="cl-c0"/><text x="212" y="90" class="cl-s en">none: shown, not hidden</text><text x="212" y="90" class="cl-s pt">nenhuma: aparece</text>
+              <rect y="78" width="200" height="14" rx="3" class="cl-c0"/><text x="212" y="90" class="cl-s cl-mono en">[—] shown</text><text x="212" y="90" class="cl-s cl-mono pt">[—] aparece</text>
             </g>
           </svg>
         </figure>
         <figure class="cl-card">
           <svg viewBox="0 0 360 170" role="img" aria-labelledby="cl-net-t">
             <title id="cl-net-t">Cláudia at the centre of a network of evidence and partners</title>
-            <g class="cl-edges"><path d="M180 85L60 35M180 85L300 35M180 85L52 140M180 85L308 140M180 85L180 152"/></g>
+            <g class="cl-edges"><path d="M180 85L60 35M180 85L300 35M180 85L308 140M180 85L180 152"/><path d="M180 85L52 140" class="cl-gapline"/></g>
             <circle cx="180" cy="85" r="30" class="cl-hub"/><text x="180" y="90" class="cl-ht" text-anchor="middle">Cláudia</text>
             <circle cx="60" cy="35" r="6" class="cl-node"/><text x="72" y="25" class="cl-s">Plataforma Impacto</text>
             <circle cx="300" cy="35" r="6" class="cl-node"/><text x="288" y="25" class="cl-s" text-anchor="end">Pawson &amp; Tilley</text>
-            <circle cx="52" cy="140" r="6" class="cl-node"/><text x="16" y="162" class="cl-s">Imds</text>
+            <circle cx="52" cy="140" r="6" class="cl-node cl-gap"/><text x="16" y="162" class="cl-s cl-mono">[—]</text>
             <circle cx="308" cy="140" r="6" class="cl-node"/><text x="344" y="162" class="cl-s" text-anchor="end">FGV CIPE</text>
             <circle cx="180" cy="152" r="6" class="cl-node"/><text x="194" y="166" class="cl-s">Lipsky</text>
           </svg>

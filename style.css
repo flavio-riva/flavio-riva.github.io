@@ -568,3 +568,10 @@ h3.wp-group[hidden] { display: none; }
 h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-spacing: 0; }
 .filterbar .ftag { color: #fff; background: var(--c); border-radius: 999px; padding: 2px 10px; }
 .filterbar .ftag .area-k, .filterbar .ftag { font-size: 12.5px; }
+/* Softer area colours: tinted ground, light ink, thin rule in the Plataforma Impacto hue. */
+.area-k.area-in { color: color-mix(in srgb, var(--c) 38%, #f3efe8); background: color-mix(in srgb, var(--c) 16%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--c) 70%, transparent); border-radius: 3px; padding: 0 4px; }
+.area-k.area-in:hover { filter: none; background: color-mix(in srgb, var(--c) 28%, transparent); }
+.area-k.area-in.on { box-shadow: none; background: color-mix(in srgb, var(--c) 34%, transparent); color: #fff; }
+.filterbar .ftag { color: color-mix(in srgb, var(--c) 38%, #f3efe8); background: color-mix(in srgb, var(--c) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); }

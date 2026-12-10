@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cláudia das Públicas</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--sage:#4A6741;--sage-dark:#3a5234;--terra:#A85C36;--brown:#8B6E3F;--dark-brown:#5C3D2E;--sand:#C4B5A4;--warm-bg:#FAF7F3;--ink:#2C2418;--ink-mid:#5C4D3C;--ink-light:#8A7D6B;--mono:'JetBrains Mono',monospace}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--warm-bg);color:var(--ink);min-height:100vh}
+.app{max-width:620px;width:100%;margin:0 auto;padding:32px 20px}
+
+/* Hero */
+.hero{display:flex;align-items:flex-end;gap:24px;margin:0 0 32px}
+.hero-img{width:140px;flex-shrink:0}
+.hero-img img{width:100%;height:auto}
+.hero-text h1{font-family:'Lora',serif;font-size:24px;font-weight:600;color:var(--ink);margin:0 0 6px}
+.hero-text p{font-size:13px;color:var(--ink-mid);line-height:1.6}
+
+/* Confidence gradient — the brand */
+.conf-bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:16px 0 6px}
+.conf-bar .alta{flex:4;background:var(--sage)}
+.conf-bar .moderada{flex:3;background:var(--brown)}
+.conf-bar .baixa{flex:2;background:var(--terra)}
+.conf-bar .nenhuma{flex:1;background:var(--sand)}
+.conf-legend{display:flex;gap:12px;font-size:10px;color:var(--ink-light);font-family:var(--mono)}
+
+/* Thread */
+.thread{display:flex;flex-direction:column;gap:20px;margin:24px 0 0}
+.you{font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;color:var(--ink);padding:12px 16px;background:#fff;border:1px solid #e8e2d8;border-radius:8px;cursor:pointer;text-align:left;transition:border-color .15s;width:100%}
+.you:hover{border-color:var(--sage)}
+
+/* Cláudia's voice */
+.claudia{font-family:'Lora',serif;font-size:15px;line-height:1.78;color:var(--ink)}
+.claudia p{margin:0 0 10px}
+.claudia p:last-child{margin:0}
+.claudia em{font-style:italic}
+.claudia h2{font-family:'Lora',serif;font-size:16px;font-weight:600;color:var(--ink);margin:20px 0 8px}
+.claudia h2:first-child{margin-top:0}
+.claudia blockquote{font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink-mid);border-left:2px solid var(--sage);padding:0 0 0 12px;margin:10px 0}
+
+/* Inline references — confidence by color */
+.ref{font-family:var(--mono);font-size:11px;white-space:nowrap}
+.ref-alta{color:var(--sage)}
+.ref-mod{color:var(--brown)}
+.ref-baixa{color:var(--terra)}
+.gap{font-family:var(--mono);font-size:11px;color:var(--terra);white-space:nowrap;border-bottom:1px dashed var(--terra)}
+
+/* Source block */
+.claudia .source{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--ink-light);border-top:1px solid #e8e2d8;margin:16px 0 0;padding:10px 0 0;line-height:1.6}
+
+/* Parecer box */
+.parecer{margin:16px 0;padding:14px 16px;border-left:4px solid;border-radius:0 8px 8px 0;font-family:'Lora',serif;font-size:14px;line-height:1.7}
+.parecer.mixed{border-color:var(--brown);background:linear-gradient(90deg,rgba(139,110,63,.06),transparent)}
+
+/* Input */
+.prompt-area{margin:28px 0 0;display:flex;gap:8px}
+.prompt-area input{flex:1;font-family:'DM Sans',sans-serif;font-size:14px;padding:10px 14px;border:1px solid #d4cec4;border-radius:8px;background:#fff;color:var(--ink);outline:none}
+.prompt-area input:focus{border-color:var(--sage)}
+.prompt-area button{font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 16px;border:none;border-radius:8px;background:var(--sage);color:#fff;cursor:pointer}
+
+/* Colophon */
+.colophon{font-family:'DM Sans',sans-serif;font-size:11px;color:var(--ink-light);margin:40px 0 0;padding:16px 0 0;border-top:1px solid #e8e2d8;line-height:1.7}
+
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade{animation:fadeIn .4s ease}
+@media(max-width:480px){.hero{flex-direction:column;align-items:center;text-align:center}.hero-img{width:120px}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="hero">
+<div class="hero-img"><img src="claudia.png" alt="Cláudia das Públicas — servidora pública brasileira segurando uma ficha com o gradiente de confiança"></div>
+<div class="hero-text">
+<h1>Cláudia das Públicas</h1>
+<p>Leio a evidência para quem decide na ponta. Cada afirmação vem com sua fonte e seu grau de confiança — e digo quando não sei.</p>
+<div class="conf-bar"><div class="alta"></div><div class="moderada"></div><div class="baixa"></div><div class="nenhuma"></div></div>
+<div class="conf-legend"><span>alta</span><span>moderada</span><span>baixa</span><span>nenhuma</span></div>
+</div>
+</div>
+
+<div class="thread" id="thread">
+
+<div class="claudia">
+<p>Quem decide na ponta — a assistente social, o coordenador pedagógico, a gestora de saúde — toma decisões todos os dias que afetam a vida de pessoas. Gabriela Lotta mostrou que essa burocracia de nível de rua exerce discricionariedade que molda equidade. Dalson Figueiredo Filho e Rafael Sampaio mostraram que servidores públicos podem usar inteligência artificial com método.</p>
+<p>Eu sou o que acontece quando você combina isso com 3.000 avaliações de impacto e a pergunta de Pawson e Tilley: <em>o que funciona, para quem, em que circunstâncias, e por quê?</em></p>
+</div>
+
+<button class="you" onclick="startDemo('creche')">Queremos ampliar creche em Petrolina. Vale a pena?</button>
+<button class="you" onclick="startDemo('etrain')">Capacitação para jovens empreendedoras funciona?</button>
+<button class="you" onclick="startDemo('cct')">Transferência condicionada de renda reduz pobreza?</button>
+
+</div>
+
+<div class="prompt-area">
+<input type="text" id="user-input" placeholder="Ou pergunte outra coisa..." onkeydown="if(event.key==='Enter')handleInput()">
+<button onclick="handleInput()">Perguntar</button>
+</div>
+
+<div class="colophon">
+Construída sobre o trabalho de Gabriela Lotta (burocracia de nível de rua, equidade na implementação), Dalson Figueiredo Filho e Rafael Sampaio (IA para o serviço público), Pawson e Tilley (revisão realista, 1997), Dalkin et al. (mecanismo como recurso + raciocínio, 2015), Bates e Glennerster / J-PAL (framework de generalização, 2017), Jagosh (retrodução e efeito cascata, 2012–2020), Barros et al. (sete componentes, 2019) e o tratamento de Manski para decisão sob ambiguidade.<br><br><a href="../" style="color:inherit">Flávio Riva</a> · 2026 · protótipo de demonstração
+</div>
+</div>
+
+<script>
+var thread=document.getElementById('thread');
+var demos={
+creche:'<h2>Petrolina tem vagas suficientes — a pergunta é para quem</h2><p>Pelo Censo Escolar 2025, Petrolina já tem matrículas em creche equivalentes a cerca de 51,5% das crianças de 0 a 3 anos <span class="ref ref-mod">[A19·moderada]</span>, em torno da meta de 50% do PNE. A cobertura perto da meta muda a pergunta: não é quantas vagas faltam, e sim quem está fora.</p><p>Não temos a fila nem o perfil da demanda <span class="gap">[L1]</span>. Sem isso, não sabemos se quem está sem vaga é quem mais ganharia com ela.</p><h2>O mecanismo: não é a creche — é o raciocínio da família</h2><p>A creche oferece um recurso: um lugar seguro e regular para deixar a criança. Quando a família não tem alternativa de cuidado, esse recurso ativa um raciocínio: "posso trabalhar, posso estudar." É esse raciocínio — não a creche em si — que gera o resultado: emprego materno, renda, e, em alguns contextos, desenvolvimento infantil.</p><p>Esse mecanismo não é um interruptor. Funciona como um dimmer: quanto menor a alternativa de cuidado da família, mais forte a ativação. Por isso os ganhos se concentram nos mais vulneráveis <span class="ref ref-mod">[A6·moderada]</span> — em Oslo, nos filhos de mães menos escolarizadas; na Argentina, em municípios mais pobres; no Uruguai, em famílias mais vulneráveis.</p><h2>O que a evidência mostra — e o que não mostra</h2><p>No Rio de Janeiro, o melhor estudo brasileiro usou sorteio de vagas. Resultado: efeito nulo na aprendizagem do 3º ano — matemática −0,002 (erro-padrão 0,023) <span class="ref ref-mod">[A8·moderada]</span>. Mas menos faltas: −0,763 dia por ano aos 4 anos <span class="ref ref-mod">[A9·moderada]</span>.</p><p>Em Nairóbi, vales de creche aumentaram emprego materno em 0,074 sobre 0,489 e renda mensal em 555 xelins sobre 2.600 <span class="ref ref-mod">[A3·moderada]</span>. Na Índia, o ganho cognitivo foi de 0,4 desvio-padrão no conjunto e 1,4 entre crianças sem nenhuma alternativa <span class="ref ref-baixa">[A2·baixa]</span>.</p><p>Mas 30,3% das matrículas de Petrolina estão na zona rural — e a evidência brasileira vem de creches urbanas do Rio <span class="gap">[L6]</span>. Não temos custo por vaga <span class="gap">[L5]</span>. Sem ele, não há custo-efetividade.</p><h2>Implementação: a vaga não garante o uso</h2><p>No Rio, ganhar o sorteio aumentou apenas 0,402 ano o tempo em creche <span class="ref ref-alta">[A7·alta]</span>. A vaga existe, mas parte das famílias não usa. Monitorar frequência é mais urgente do que abrir vagas novas.</p><p>Há evidência local boa: em Petrolina, o Projeto Nova Semente (capoeira na educação infantil) foi avaliado com sorteio por turmas. Controle inibitório subiu 13% de um desvio-padrão; memória de trabalho, 12%. Efeitos maiores para crianças do Bolsa Família <span class="ref ref-mod">[A22·moderada]</span>.</p><p>Fundeb e Censo Escolar divergem sobre convênios: 74% das matrículas financiadas pelo Fundeb são classificadas como conveniadas; o Censo conta zero. Se parte relevante das vagas depende de convênios, as metas de qualidade precisam entrar neles <span class="ref ref-baixa">[A20·baixa]</span>.</p><div class="parecer mixed"><strong>Parecer.</strong> Novas vagas fazem mais sentido se forem para quem está na fila sem alternativa e vierem com medida de qualidade. Sem a fila, o custo por vaga e essa medida, o tamanho do ganho em Petrolina não pode ser estimado. Quem decide é quem tem o mandato.</div><div class="source">Carneiro et al. (2021), RJ, experimento · Clark et al. (2019), Nairóbi, experimento · Noboa-Hidalgo e Urzúa (2012), Chile, VI · Bernal e Fernández (2013), Colômbia, pareamento · IBGE Censo 2022, SIDRA 9514 · INEP Censo Escolar 2025, tabelas 1.8–2.10 · FNDE Fundeb 2024<br><br>Lacunas: fila e perfil da demanda <span class="gap">[L1]</span> · custo de não agir <span class="gap">[L2]</span> · mapeamento de atores <span class="gap">[L3]</span> · modelo de mecanismo para creche <span class="gap">[L4]</span> · custo por vaga <span class="gap">[L5]</span> · projeção a Petrolina <span class="gap">[L6]</span> · instrumento de qualidade <span class="gap">[L7]</span> · chave de ligação fila-avaliações <span class="gap">[L8]</span> · classificação de convênios <span class="gap">[L9]</span></div>',
+etrain:'<h2>Capacitação para empreendedoras: funciona, mas o mecanismo importa</h2><p>O corpus tem 139.ETRAIN como pasta de referência — mais de 20 estudos com extração completa. É a base mais densa do sistema.</p><p>O recurso é treinamento em gestão, mentoria e plano de negócios. O raciocínio que ativa: "aprendi técnicas que me permitem organizar melhor o negócio e acessar mercados." Quando o contexto é de jovem mulher com negócio informal e sem rede de contatos, esse raciocínio produz aumento de lucro, vendas e sobrevivência do negócio.</p><p>Mas o mecanismo varia: treinamento sozinho tende a aumentar conhecimento sem mudar comportamento. Quando combinado com mentoria e acesso a crédito, os efeitos em lucro são maiores e mais duradouros.</p><blockquote>Para o parecer completo, preciso saber: onde (município, estado) e para quem (faixa etária, perfil socioeconômico). Com isso, comparo as condições locais com os contextos dos estudos e estimo a distância.</blockquote>',
+cct:'<h2>Transferências condicionadas: a evidência mais densa que existe</h2><p>O corpus tem 098.CCT com 168 estudos em 30+ países — a maior base do sistema. Inclui Progresa/Oportunidades, Bolsa Família, e programas na Colômbia, Quênia, Indonésia e outros. J-PAL usa exatamente este tipo de programa como exemplo do framework de generalização.</p><p>O recurso é a transferência monetária condicionada à frequência escolar e visitas de saúde. O raciocínio: "o benefício reduz meu custo de oportunidade de mandar meu filho à escola em vez de trabalhar." Mas isso só funciona onde os serviços existem e são acessíveis — se não há escola ou posto de saúde perto, a condicionalidade pune sem mudar comportamento.</p><blockquote>Para o parecer completo, preciso o contexto municipal. Os 168 estudos permitem meta-análise robusta e busca de heterogeneidade — onde o mecanismo ativa mais forte e onde falha.</blockquote>'
+};
+
+function startDemo(key){
+document.querySelectorAll('.you').forEach(function(b){b.style.display='none'});
+var d=document.createElement('div');
+d.className='claudia fade';
+d.innerHTML=demos[key];
+thread.appendChild(d);
+d.scrollIntoView({behavior:'smooth'});
+}
+
+function handleInput(){
+var inp=document.getElementById('user-input');
+var v=inp.value.trim();
+if(!v)return;
+inp.value='';
+var q=document.createElement('div');
+q.className='fade';
+q.style.cssText='font-size:14px;font-weight:500;padding:12px 16px;background:#fff;border:1px solid #e8e2d8;border-radius:8px';
+q.textContent=v;
+thread.appendChild(q);
+var r=document.createElement('div');
+r.className='claudia fade';
+r.innerHTML='<p>Entendi: <em>“'+v.replace(/</g,'&lt;')+'”</em></p><p>Para responder com fontes e graus de confiança, preciso acessar o corpus — 3.000 PDFs, 631 registros da Plataforma Impacto, a biblioteca de mecanismos. Este é um protótipo. O sistema completo está em construção.</p><p>As três perguntas acima mostram como funciona com evidência real.</p>';
+setTimeout(function(){thread.appendChild(r);r.scrollIntoView({behavior:'smooth'})},300);
+}
+</script>
+</body>
+</html>

@@ -345,6 +345,9 @@
       document.querySelectorAll(".sections-flow > section, #earlier-work").forEach(function (s) {
         s.hidden = !!f && !s.querySelector("ol.papers > li:not([hidden])");
       });
+      // Plataforma Impacto and Cláudia are not papers: they step aside while a filter is on.
+      document.querySelectorAll("section.plataforma").forEach(function (s) { s.hidden = !!f; });
+      var wh = document.querySelector(".wip-h"); if (wh) wh.hidden = !!f && !wh.nextElementSibling.querySelector("li:not([hidden])");
       document.querySelectorAll("h3.wp-group").forEach(function (g) { g.hidden = !!f && !g.nextElementSibling.querySelector("li:not([hidden])"); });
       document.querySelectorAll(".tags > span, .legend .k, .area-k").forEach(function (t) {
         var on = !!f && ((f.type === "tag" && t.dataset.key === f.value) || (f.type === "area" && t.dataset.area === f.value));

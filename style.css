@@ -555,3 +555,7 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 @media (min-width: 640px) { #claudia .cl-stats { grid-template-columns: repeat(6, 1fr); } }
 #claudia .cl-hero img { width: auto; height: 300px; border-radius: 0; }
 @media (max-width: 560px) { #claudia .cl-hero img { height: 240px; } }
+/* Working-paper groups */
+h3.wp-group { font: 600 12.5px/1.3 var(--sans, system-ui, sans-serif); letter-spacing: .09em; text-transform: uppercase; color: var(--muted, #9a9a9a); margin: 34px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+section > h2 + h3.wp-group { margin-top: 8px; }
+h3.wp-group[hidden] { display: none; }

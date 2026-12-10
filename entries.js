@@ -11,7 +11,7 @@
   var CITES = [
     { match: "ai_writing_pedagogy", key: "FermanLimaRiva2025", type: "unpublished", authors: ["Ferman, Bruno", "Lima, Lycia", ME], year: 2025, note: "Working paper" },
     { match: "melo_riva_2026_pim", key: "MeloRiva2026", type: "unpublished", authors: ["Melo, Carolina", ME], year: 2026, note: "Working paper" },
-    { match: "riva_2026_owl_mothers.pdf", key: "Riva2026OwlMothers", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
+    { match: "riva_2026_identifying_a_demographic_transition", key: "Riva2026DemographicTransition", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
     { match: "riva_2026_who_learns_to_read", key: "Riva2026WhoLearns", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
     { match: "francoetal2026.pdf", key: "FrancoRiva2026", type: "unpublished", authors: ["Franco, Samuel", ME], year: 2026, note: "Working paper" },
     { match: "delivering_health_at_school.pdf", key: "BragaRivaRocha2026", type: "unpublished", authors: ["Braga, Lia", ME, "Rocha, Rudi"], year: 2026, note: "Working paper" },

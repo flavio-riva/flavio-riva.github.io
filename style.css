@@ -553,3 +553,5 @@ ol.papers > li { border-left: 1px solid var(--rule); }
 @media (max-width: 560px) { #claudia .cl-hero { flex-direction: column; text-align: center; } }
 @media (min-width: 640px) { #claudia .cl-q { grid-template-columns: repeat(5, 1fr); } }
 @media (min-width: 640px) { #claudia .cl-stats { grid-template-columns: repeat(6, 1fr); } }
+#claudia .cl-hero img { width: auto; height: 300px; border-radius: 0; }
+@media (max-width: 560px) { #claudia .cl-hero img { height: 240px; } }

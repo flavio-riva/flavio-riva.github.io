@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Realist Review Toolkit | Flávio Riva</title>
+<meta name="description" content="A reusable, step-by-step plan for running an LLM-assisted realist review of causal impact evidence on any policy domain.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* One document page: the method behind Cláudia, de Públicas. */
+  .doc { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
+  .doc .back { font: 500 14px/1.5 var(--sans); margin: 0 0 28px; }
+  .doc a { color: var(--title); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .doc a:hover { text-decoration: underline; }
+  .doc h1 { font: 500 36px/1.15 var(--day-serif, Georgia, serif); color: var(--ink); margin: 0 0 10px; }
+  .doc .sub { font: 500 17px/1.5 var(--sans); color: var(--text-old); margin: 0 0 8px; }
+  .doc h2 { font: 500 23px/1.25 var(--day-serif, Georgia, serif); color: var(--ink); letter-spacing: 0; text-transform: none; margin: 38px 0 10px; padding-top: 18px; border-top: 1px solid var(--rule); }
+  .doc p, .doc li { font: 400 16.5px/1.65 var(--sans); color: var(--text-old); }
+  .doc p { margin: 0 0 12px; }
+  .doc ul { margin: 0 0 12px; padding-left: 1.3em; }
+  .doc li { margin: 3px 0; }
+  .doc b { font-weight: 600; color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="doc">
+  <p class="back"><a href="../#claudia">← Flávio Riva · Cláudia, de Públicas</a></p>
+  <h1>Realist Review Toolkit: Adjustable Prompt Plan</h1>
+  <p class="sub">A reusable, step-by-step plan for running an LLM-assisted realist review of causal impact evidence on any policy domain.</p>
+
+  <h2>What this is</h2>
+  <p>A reusable, step-by-step plan for running an LLM-assisted realist (or systematic) review of causal impact evidence on any policy domain. It generalizes the pipeline built for the PIPE SDE/SP review at Imds, from PICO-based literature search through screening, structured data extraction, and synthesis, into adjustable prompts and templates you can adapt to a new policy, population, or intervention.</p>
+  <p>Each phase describes what to do, why, and which prompt to use. Placeholders marked [ADJUST] are the knobs you turn per project.</p>
+
+  <h2>Phase 0: Define the scope</h2>
+  <p>Before any search, nail down the four PICO blocks for your policy and write a theory of change.</p>
+  <p><b>Theory of change.</b> Map inputs → activities → outputs → short-term outcomes → long-term impact. This determines which interventions count as “similar” and which outcomes matter.</p>
+  <p><b>PICO framework.</b> Translate the theory of change into four Boolean building blocks:</p>
+  <ul>
+    <li><b>P (Population):</b> target groups and their markers</li>
+    <li><b>I (Intervention):</b> activities the policy delivers</li>
+    <li><b>O (Outcomes):</b> measurable results</li>
+    <li><b>C (Comparison):</b> causal identification methods</li>
+  </ul>
+  <p>Each block needs a long version (all synonyms, wildcards) and a short version (core terms only). Build parallel blocks in each relevant language (PT, ES, EN). If the policy has multiple components, define each separately.</p>
+
+  <h2>Phase 1: Literature search</h2>
+  <p>Cast a wide, reproducible net. Use the litsearchr R package to build structured Boolean queries as (P) AND (I) AND (O) AND (C), wrapped for each database's syntax. For a realist review, add a fifth block: T (Theory), terms for candidate middle-range theories (CMO vocabulary).</p>
+  <p>Database wrappers: Scopus (TITLE-ABS-KEY), Web of Science (TS=), BVS/LILACS (tw:), Google Scholar (plain, short version), OpenAlex (API). Add or remove databases per domain.</p>
+
+  <h2>Phase 2: Screening and adherence scoring</h2>
+  <p>Two-stage filter: title/abstract, then full text. A third step: a 0–100 adherence index measuring how closely the intervention maps onto the policy under review.</p>
+  <p>For a realist review, screening is theory-driven: a paper is included because it speaks to a candidate CMO configuration. A qualitative case study with thick description of mechanisms can be as valuable as an RCT.</p>
+
+  <h2>Phase 3: Data extraction (the three tracks)</h2>
+  <p>Each PDF goes through up to three parallel extraction tracks:</p>
+  <p><b>Track A: Policy narrative page (Plataforma Impacto style).</b> Structured summary for non-technical readers. Fields: <span lang="pt-BR">Título</span> (≤10 words), <span lang="pt-BR">Qual era o objetivo?</span> (1 sentence, ≤30 words), <span lang="pt-BR">Onde e quando?</span>, <span lang="pt-BR">Como era o desenho?</span>, <span lang="pt-BR">O que aprendemos?</span>. Tags from controlled vocabulary. Effects always as % using counterfactual mean. Never p-values. Null and negative effects reported, never omitted.</p>
+  <p><b>Track B: Impact estimate table.</b> One row per point estimate. Columns: treatment arm, outcome, point estimate, SE, CI, sample size, target group, identification strategy, take-up rate. Never invent numbers. Main text only.</p>
+  <p><b>Track C: CMO configuration extraction (the realist track).</b> For each paper, extract Context (conditions under which intervention operates), Mechanism split into resources (what the intervention introduces) and reasoning (the participant response), and Outcome. Key principles from Pawson, Jagosh, Wong, Manzano, Dalkin: same concept can be C, M, or O depending on temporal position; mechanisms activated by degrees; track the C1M1O1→C2 ripple effect; disconfirming cases are analytic assets.</p>
+
+  <h2>Phase 4: Targeted property extraction</h2>
+  <p>Dedicated passes for fields that cut across papers: dosage, cost per beneficiary, take-up rate, implementation fidelity. For the realist track: implementation chain length, adaptation events, unintended consequences.</p>
+
+  <h2>Phase 5: Consolidation and quality assurance</h2>
+  <p>Merge individual files into a single workbook per track. Every LLM-extracted field marked with confidence and provenance. Cross-validate 10–20% with a second model. New vocabulary terms go to a “proposed terms” queue, never imposed.</p>
+
+  <h2>Phase 6: Synthesis and analysis</h2>
+  <p><b>Quantitative (Tracks A+B):</b> Evidence aggregation (Ishihara-Kitagawa bounds), meta-analysis, forest/funnel plots.</p>
+  <p><b>Realist (Track C):</b> Programme theory refinement, CMO tables, if-then-because statements.</p>
+  <p><b>Mixed output, the parecer:</b> combines quantitative bounds with causal-mechanism narratives. Structure: (1) one-sentence answer with confidence, (2) quantitative evidence, (3) CMO configurations, (4) gaps, (5) policy implications.</p>
+
+  <h2>Time and cost estimate</h2>
+  <p>Per-paper processing (human + LLM):</p>
+  <ul>
+    <li>Track A (narrative): 15–25 min</li>
+    <li>Track B (estimates): 20–40 min</li>
+    <li>Track C (CMO): 30–60 min</li>
+    <li>Total all tracks: ~1.5–2.5 hours per paper</li>
+  </ul>
+  <p>Project-level:</p>
+  <ul>
+    <li>50 papers: 2–3 months, 2–3 person-months</li>
+    <li>200 papers: 4–6 months, 4–6 person-months</li>
+    <li>500 papers: 7–10 months, 8–12 person-months</li>
+    <li>900+ papers: 10–14 months, 12–18 person-months</li>
+  </ul>
+  <p>The LLM cuts per-paper time by 60–70% vs manual work. Human reviewer time is ~80% of total cost.</p>
+</main>
+</body>
+</html>

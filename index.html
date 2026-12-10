@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Roboto:wght@700&family=Charis+SIL:wght@400;700&family=Lato:wght@700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261206c">
+<link rel="stylesheet" href="style.css?v=20261210a">
 <script>
   // Language: ?lang=pt or a saved choice; English by default.
   (function () {
@@ -19,19 +19,8 @@
     document.documentElement.setAttribute("data-lang", l);
     document.documentElement.setAttribute("lang", l === "pt" ? "pt-BR" : "en");
   })();
-  // Daylight reading is the default; ?read=default or a saved choice turns it off. Its fonts load only when it is on.
-  function loadDayFonts() {
-    if (document.getElementById("day-fonts")) return;
-    var k = document.createElement("link");
-    k.id = "day-fonts"; k.rel = "stylesheet";
-    k.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap";
-    document.head.appendChild(k);
-  }
-  (function () {
-    var q = new URLSearchParams(location.search).get("read"), s = null;
-    try { s = localStorage.getItem("read"); } catch (e) {}
-    if (q === "day" || (q !== "default" && !(q === null && s === "default"))) { document.documentElement.setAttribute("data-read", "day"); loadDayFonts(); }
-  })();
+  // Night view for every visitor (10 Dec 2026): the daylight view and its button are switched off.
+  // The style sheet shows the night page whenever <html> carries no daylight attribute, whatever the computer's own setting.
 </script>
 </head>
 <body>
@@ -49,9 +38,9 @@
         <a href="#policy-reports" class="en-last"><span class="en">Policy Reports</span><span class="pt">Notas Técnicas</span></a>
         <a href="#earlier-work"><span class="en">Pre-PhD Work</span><span class="pt">Antes do Doutorado</span></a>
         <a href="#plataforma-impacto" class="pt">Plataforma Impacto</a>
+        <a href="#claudia">Cláudia, de Públicas</a>
       </nav>
       <button type="button" class="lang-toggle" id="lang-toggle"><span class="en">Em português</span><span class="pt">In English</span></button>
-      <button type="button" class="lang-toggle read-toggle" id="read-toggle" aria-pressed="false" title="Daylight reading / Leitura diurna"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="en">Daylight reading</span><span class="pt">Leitura diurna</span></button>
       <p class="updated"><span class="en">Updated November 2026</span><span class="pt">Atualizado em novembro de 2026</span></p>
     </div>
   </aside>
@@ -132,6 +121,21 @@
           <div class="panel" data-p="a" hidden><p class="abstract" lang="en">This paper studies Mãe Coruja Pernambucana, the "owl mother" program that since 2008 has enrolled pregnant women in Pernambuco's poorest municipalities, followed them through prenatal care and delivery and their children up to age five, and given a baby kit to women who attend seven or more prenatal visits. The program reached 103 of the state's 185 municipalities in 2008–2010, selected by a rule on infant mortality. We use the design and the checks of our evaluation of Rio Grande do Sul's Primeira Infância Melhor: staggered difference-in-differences on birth and death records and, for learning, 5th-grade test scores by years of exposure before age six. Children exposed for one to three years score about 0.1 standard deviations higher at ages 10 to 11 and are 4.6 points less likely to have repeated a grade, but the gains do not grow with exposure, as a model with increasing returns to reaching children early would imply.</p></div>
         </li>
 
+<li>
+          <p class="ptitle"><a href="papers/riva_2026_identifying_a_demographic_transition.pdf" target="_blank" rel="noopener">Identifying a Demographic Transition When Its Driving Force Cannot Be Measured: A Rule-Assigned Health Rollout in the Brazilian Sertão</a></p>
+          <p class="status"><span class="en">This version: December 2026. Preliminary draft.</span><span class="pt">Esta versão: dezembro de 2026. Rascunho preliminar.</span></p>
+          <div class="toggles"><button type="button" class="tg" aria-expanded="false" data-p="a"><span class="en">Abstract</span><span class="pt">Resumo completo, em inglês</span></button></div>
+          <div class="panel" data-p="a" hidden><p class="abstract" lang="en">In the mortality-transition theory of the demographic transition, a durable fall in child mortality lowers fertility and raises investment per child—but testing it requires measuring the mortality decline that drives it. We study Mãe Coruja Pernambucana, a maternal and child health program assigned by an infant-mortality rule to the poorest municipalities of Pernambuco, Brazil (103 of 185, 2008–2010), where that driving series cannot be measured: death registration completed fastest exactly where the program arrived, so measured mortality rises as counting improves and every mortality series fails its pre-trend test. We ask what can be identified from behavioral margins instead. The headline fall in the general fertility rate is largely a denominator and a region-wide trend; the model’s overidentifying restriction fails and, we show, was never a clean preference test. What survives is behavioral: prenatal care, hospital birth, and a 0.095 standard-deviation gain in fifth-grade learning. Where civil registration is still being built, the mortality decline a transition model needs may be the one series the econometrician cannot trust.</p></div>
+        </li>
+
+<li>
+          <p class="ptitle"><span class="nolink">Primary Care and Human Capital Accumulation: Evidence from Brazil's Family Health Program</span></p>
+          <p class="by"><span class="en">with</span><span class="pt">com</span> Letícia Nunes <span class="en">and</span><span class="pt">e</span> Pedro H. Chaves Maia</p>
+          <p class="status"><span class="en">Preliminary draft, December 2026. Draft available upon request by <a href="mailto:flaviorussoriva@gmail.com">e-mail</a>.</span><span class="pt">Rascunho preliminar, dezembro de 2026. Versão disponível mediante pedido por <a href="mailto:flaviorussoriva@gmail.com">e-mail</a>.</span></p>
+          <div class="toggles"><button type="button" class="tg" aria-expanded="false" data-p="a"><span class="en">Abstract</span><span class="pt">Resumo completo, em inglês</span></button></div>
+          <div class="panel" data-p="a" hidden><p class="abstract" lang="en">Access to primary health care in early life may shape children's human capital long before they reach a classroom. We study Brazil's Family Health Program (Programa Saúde da Família), which between the late 1990s and 2010 brought community-based primary care — household visits, antenatal care, and infant monitoring — to nearly every Brazilian municipality, and whose arrival sharply reduced infant and maternal mortality. We link the monthly municipal rollout of program coverage to the near-universe of public-school students observed in the Prova Brasil assessments (5th and 9th grade, 2007–2017), and measure each child's exposure to primary care in utero and in the first years of life. Exploiting variation in the timing and intensity of coverage across municipalities and birth cohorts, we find that greater early-life exposure to primary care modestly improves later learning, with gains concentrated among the most disadvantaged children — mirroring, in the classroom, the program's documented effects on early-life health.</p></div>
+        </li>
+
 <li class="a-edu">
           <p class="ptitle"><a href="papers/riva_2026_who_learns_to_read.pdf" target="_blank" rel="noopener">Identification in the Simple Model of Reading</a></p>
           <p class="mat"><b><span class="en">Materials:</span><span class="pt">Materiais:</span></b> <a href="papers/riva_2026_who_learns_to_read_slides.pdf" target="_blank" rel="noopener"><span class="en">Slides</span><span class="pt">Slides</span></a><span class="sep">|</span><a href="papers/riva_2026_who_learns_to_read_extended.pdf" target="_blank" rel="noopener" title="Who Learns to Read? The Production of Reading Skills and the Equity of Phonics"><span class="en">Extended version</span><span class="pt">Versão estendida</span></a><span class="sep">|</span><a href="papers/riva_2026_who_learns_to_read_extended_v2.pdf" target="_blank" rel="noopener" title="Who Learns to Read? Version 2, with an appendix estimating the technology as in Cunha, Heckman and Schennach (2010)"><span class="en">Extended version 2 (Dec 2026)</span><span class="pt">Versão estendida 2 (dez. 2026)</span></a></p>
@@ -140,7 +144,7 @@
           <div class="panel" data-p="a" hidden><p class="abstract" lang="en">In the simple model of reading, comprehension is the product of decoding and oral language, and phonics is the technology that produces decoding. I write that technology as a law of motion in which instruction and the child’s own practice produce decoding, practice is capped by the timetable during school years and free during vacations, and practice starts only above a threshold of decoding. The model separates two forms of dynamic complementarity that produce the same Matthew effects: between early skills and later instruction, and between early skills and the child’s own practice. I show that a randomized early program assessed at the end and the start of each school year identifies both. The profile of effects by initial skill over a school year measures the first; the change in the effect over a vacation, when neither arm is taught, measures the second, and its sign survives any increasing rescaling of the test when the effect crosses zero. The threshold adds a sharper prediction: vacation growth peaks where the program moved children across it, and the peak moves down the distribution as control children cross it too. Two experiments in the same schools of Manizales, Colombia, a grade-1 phonics program and grade-3 tutoring, give end-of-year effects that do not depend on initial skill and vacation effects on decoding that cross zero, growing for children who started behind and falling for those who started ahead, with growth that follows the threshold down the distribution.</p></div>
         </li>
 
-<li class="a-edu">
+        <li class="a-edu">
           <p class="ptitle"><a href="papers/francoetal2026.pdf" target="_blank" rel="noopener" class="emti">Cost-Effectiveness and -Benefit Analysis of Universal Full-Day High School</a></p>
           <p class="by"><span class="en">with</span><span class="pt">com</span> <a href="https://br.linkedin.com/in/samuel-franco-1108a021" target="_blank" rel="noopener">Samuel Franco</a></p>
           <p class="mat"><b><span class="en">Materials:</span><span class="pt">Materiais:</span></b> <a href="papers/francoetal2026_online_appendix.pdf" target="_blank" rel="noopener"><span class="en">Online appendix</span><span class="pt">Apêndice online</span></a><span class="sep">|</span><a href="papers/francoetal2026_slides.pdf" target="_blank" rel="noopener">Slides</a></p>
@@ -159,7 +163,6 @@
           <div class="panel" data-p="q" hidden><p class="blurb"><span class="en">What happens when the Family Health team walks into the primary school? When Brazilian municipalities joined the Health at School Program, dropout in grades 1–5 fell by 0.9 percentage point, two-fifths of the counterfactual, more so in vulnerable places, while test scores did not move. For policy, health at school works as a way to keep children in school, not to make them learn more.</span><span class="pt">O que acontece quando a equipe de Saúde da Família entra na escola? Nos municípios que aderiram ao Programa Saúde na Escola, o abandono do 1º ao 5º ano caiu 0,9 ponto percentual, dois quintos do contrafactual, mais nos lugares mais vulneráveis, e a proficiência não mudou. Para a política pública, saúde na escola funciona como instrumento de permanência, não de aprendizagem.</span></p></div>
           <div class="panel" data-p="a" hidden><p class="abstract" lang="en">This paper investigates the educational impacts of a policy-driven change in health services, ranging from anthropometric measurement, ophthalmological screening and referrals to specialized care to coordinated efforts to identify and fight endemic diseases, available to public school students in Brazil. Using imputation event studies on a panel of all Brazilian municipalities from 2007 to 2017, we find that adoption raised the share of public-school students covered by the program by 71 percentage points and reduced dropout in grades 1–5 by 0.89 percentage point (40% of the counterfactual mean) and evasion in grades 6–9 by 0.46 point. We find no gain in test scores and no effect in high school, which the program did not target. Effects are larger in more vulnerable municipalities and schools, and the gradient lines up with the control of endemic diseases rather than with screening services.</p></div>
         </li>
-
         <li class="a-lab">
           <p class="ptitle"><a href="papers/corbi_leal_riva_2026_from_apprentice_to_formal_worker.pdf" target="_blank" rel="noopener">From Apprentice to Formal Worker: Teenagers' Long-Run Careers under Brazil's Apprenticeship Mandate</a></p>
           <p class="by"><span class="en">with</span><span class="pt">com</span> <a href="https://sites.google.com/site/raphaelcorbi/" target="_blank" rel="noopener">Raphael Corbi</a> <span class="en">and</span><span class="pt">e</span> Matheus Leal</p>
@@ -170,8 +173,7 @@
           <div class="panel" data-p="q" hidden><p class="blurb"><span class="en">Is a teenage apprenticeship a door into formal work, or just cheap labor? After Brazil's 2000 apprenticeship mandate turned apprenticeships into the main first formal job at ages 15–17, an extra apprenticeship raised formal earnings at ages 25–29 by about a third of the pre-reform mean. The mandate looks less like a subsidy to firms and more like a stepping stone for workers.</span><span class="pt">Ser jovem aprendiz abre a porta do emprego formal ou é só mão de obra barata? Depois que a Lei da Aprendizagem de 2000 fez da aprendizagem o principal primeiro emprego formal aos 15–17 anos, cada contrato a mais elevou a renda formal aos 25–29 anos em cerca de um terço da média anterior à reforma. A cota parece menos um subsídio às empresas e mais um degrau para os trabalhadores.</span></p></div>
           <div class="panel" data-p="a" hidden><p class="abstract" lang="en">In December 2000, Brazil turned a dormant apprenticeship system into a mass entry route into formal employment for teenagers: within five years, apprenticeships went from 13.9% to 80.5% of first formal jobs under fixed-term contracts at ages 15–17. We follow the affected cohorts in linked employer–employee records until age 30. Comparing cohorts before and after the reform in microregions where take-up expanded a lot and a little, we find that an additional apprenticeship increased the share of time spent in formal employment at ages 25–29 by 0.131, almost entirely in open-ended jobs, and monthly formal earnings at those ages by 330.2 BRL, about a third of the pre-reform mean. The employment effect survives state-by-cohort fixed effects but not the most conservative heterogeneity-robust estimator, which instead finds a precisely estimated gain in earnings; effects on accumulated formal experience are positive but imprecise. We find no robust effects on hourly wages or schooling, and the gains concentrate among entrants with more than primary schooling. A second design, based on the age-18 eligibility limit, reaches similar conclusions in the late twenties once we net out the pre-program difference between 17- and 18-year-old entrants.</p></div>
         </li>
-
-<li class="a-lab">
+        <li class="a-lab">
           <p class="ptitle"><a href="papers/riva_2026_degree_of_an_identification_problem.pdf" target="_blank" rel="noopener">The Degree of an Identification Problem: Bringing Order to a Zoo?</a></p>
           <p class="tags"><span class="t-lab"><span class="en">Returns to schooling</span><span class="pt">Retornos à escolaridade</span></span></p>
           <div class="toggles"><button type="button" class="tg" aria-expanded="false" data-p="q"><span class="en">In short</span><span class="pt">Em resumo</span></button><button type="button" class="tg" aria-expanded="false" data-p="a"><span class="en">Abstract</span><span class="pt">Resumo completo, em inglês</span></button></div>
@@ -179,11 +181,12 @@
           <div class="panel" data-p="a" hidden><p class="abstract" lang="en">A structure is identified when no other structure generates the same distribution of observables. This note proposes a companion concept for the case in which that distribution is only estimated: the degree of an identification problem, the Brouwer degree of the identifying equations on a region of the parameter space, and its local version, the index of a component of the identified set. The concept has operational meaning. A nonzero index makes identification robust to small perturbations of the data and gives estimating equations consistent roots without a rank condition; under second-order identification the index is zero, and the sample equations have no root near the truth with probability one half. The degree is determined on the boundary of the region, so it can be tested; in triangular models the test reduces to Anderson–Rubin statistics locally and to the first stage globally. The concept changes conclusions. In Card's college-proximity data, the return to schooling is identified in (0, 0.5) but not in (0, 0.25), although the usual confidence interval lies inside the smaller region. Thirteen meanings of identification catalogued by Lewbel become statements about components, indices and margins.</p></div>
         </li>
         <li>
-          <p class="ptitle"><a href="papers/riva_2026_implementation_quality_function.pdf" target="_blank" rel="noopener">An Implementation Quality Function for Street-Level Bureaucracies</a></p>
+          <p class="ptitle"><a href="papers/riva_2026_implementation_quality_function_v3.pdf" target="_blank" rel="noopener">An Implementation Quality Function for Street-Level Bureaucracies</a></p>
           <p class="status"><span class="en">This version: December 2026. Preliminary draft.</span><span class="pt">Esta versão: dezembro de 2026. Rascunho preliminar.</span></p>
+          <p class="mat"><b><span class="en">Materials:</span><span class="pt">Materiais:</span></b> <a href="papers/riva_2026_implementation_quality_function.pdf" target="_blank" rel="noopener"><span class="en">Previous version</span><span class="pt">Versão anterior</span></a></p>
           <div class="toggles"><button type="button" class="tg" aria-expanded="false" data-p="q"><span class="en">In short</span><span class="pt">Em resumo</span></button><button type="button" class="tg" aria-expanded="false" data-p="a"><span class="en">Abstract</span><span class="pt">Resumo completo, em inglês</span></button></div>
           <div class="panel" data-p="q" hidden><p class="blurb"><span class="en">Public programs are delivered by frontline workers who ration scarce time and decide how closely to follow the rules. This paper builds an implementation quality function that turns a manager’s three levers—frontline staff, supervision and paperwork—into delivered quality, from the behavior of the people who do the work. Coverage follows from rationing; fidelity is an equilibrium that can be good or bad; and a temporary supervision surge can have permanent effects. The next step is to measure both margins in Brazilian administrative data.</span><span class="pt">Programas públicos são entregues por trabalhadores de linha de frente que racionam o tempo escasso e decidem o quanto seguir as regras. O artigo constrói uma função de qualidade da implementação que transforma as três alavancas de um gestor—equipe de linha de frente, supervisão e papelada—em qualidade entregue, a partir do comportamento de quem faz o trabalho. A cobertura decorre do racionamento; a fidelidade é um equilíbrio que pode ser bom ou ruim; e um aumento temporário de supervisão pode ter efeitos permanentes. O próximo passo é medir as duas margens em dados administrativos brasileiros.</span></p></div>
-          <div class="panel" data-p="a" hidden><p class="abstract" lang="en">Public programs are delivered by frontline workers who ration scarce time and decide how closely to follow protocol. What a citizen actually receives therefore depends on two things evaluations rarely measure: how much of the eligible population a program covers, and how faithfully workers deliver once they make contact. We build an implementation quality function that maps the levers a manager controls—how a budget splits between frontline staff, supervision and paperwork—into delivered quality, built up from the behavior of the people who do the work. Coverage follows from the rationing of frontline time and depends on the budget per client. Fidelity is an equilibrium: because supervision is congestible, one worker’s corner-cutting makes a colleague’s safer, so the same program and budget can support both a high- and a low-fidelity outcome, and a temporary supervision surge can have permanent effects. Paperwork crowds out coverage but is also what makes supervision possible, so the two must be set together. In an illustrative calibration, standard marginal analysis understates the return to supervision by an order of magnitude, and cutting paperwork is harmful alone but optimal when paired with more supervision. We then set out, in some detail, how the two margins could be measured and the model estimated with Brazilian administrative data.</p></div>
+          <div class="panel" data-p="a" hidden><p class="abstract" lang="en">The same public program often works in one place and fails in another, or works as a pilot and fails at scale. We build a model of frontline service delivery that explains why and says what to measure. A manager splits a budget between frontline staff, supervision and paperwork. Coverage follows from rationed frontline time. Fidelity is an equilibrium: supervisors busy with the cases they catch have less time to catch others, so one worker's corner-cutting makes a colleague's safer. Identical offices can settle into high- or low-fidelity regimes; whether they can depends on the product of two estimable slopes, deterrence and congestion. Temporary supervision surges can have permanent effects, returns to supervision are discontinuous, paperwork and supervision must be set jointly, and a program that expands with fixed supervision loses its fidelity abruptly and need not recover it by shrinking. Administrative data identify the model through two linear regressions.</p></div>
         </li>
       </ol>
     </section>
@@ -309,6 +312,58 @@
         </figure>
       </div>
     </section>
+
+    <section id="claudia" class="plataforma claudia">
+      <h2>Cláudia, de Públicas</h2>
+      <p class="en tagline">An AI to help you assess policy problems realistically in seconds.</p>
+      <p class="en">Cláudia is a realist policy intelligence system that reads evidence the way Pawson and Tilley say it should be read — not “does it work?” but “what works, for whom, in what circumstances, and why?” It combines three layers: quantitative impact estimates from 900+ evaluations (Plataforma Impacto), causal mechanism mapping (Context–Mechanism–Outcome configurations from the realist review literature), and an implementation lens informed by street-level bureaucracy research.</p>
+      <p class="en">A policymaker types a question. Cláudia returns a structured parecer following seven components (Barros et al. 2019): problem definition and dimension, mobilization, determinants, solution, justification, improvement, and certification. Every assertion carries its source and a confidence level (high, moderate, low, none). When the evidence is not enough, the parecer says so. Missing data are marked visibly — not hidden.</p>
+      <p class="en">Five questions, in order:</p>
+      <ol class="en">
+        <li>What is the problem? (dimension, who is affected, cost of inaction)</li>
+        <li>What does the evidence say works? (effect sizes, moderators, CMO configurations)</li>
+        <li>Will it work here? (contextual distance, implementation chain, equity)</li>
+        <li>At what cost? (cost per beneficiary, marginal value of public funds)</li>
+        <li>How will we know? (monitoring indicators, evaluation design, data gaps)</li>
+      </ol>
+      <p class="en">Operating principles:</p>
+      <ul class="en">
+        <li>Cláudia informs; the manager decides.</li>
+        <li>Every assertion carries its source and confidence level.</li>
+        <li>When the evidence is not enough, the parecer says so.</li>
+        <li>Problems come before solutions: never start with the program.</li>
+        <li>A result from another context only holds here if its mechanism also holds here.</li>
+        <li>Evidence used to justify a decision already taken is not evidence.</li>
+      </ul>
+      <p class="en">Built on the Claude Code for Policy architecture (42 specialized agents, 158 programme-type folders, 11-block structured extraction, bilingual ontology). Four pareceres completed: full-day high school universalization (EMTI), systematic phonics and teacher training, Programa Saúde na Escola (PSE), and the youth apprenticeship law (Lei da Aprendizagem).</p>
+      <p class="en">A companion book — a practical guide for public servants on using AI for realist policy assessment — is in development, structured around Cláudia's five questions.</p>
+      <p class="en">Joint work with Imds (Instituto Mobilidade e Desenvolvimento Social) and FGV CIPE (Centro de Estudos de Implementação de Políticas Educacionais).</p>
+      <p class="en">Method: <a href="toolkit/">Realist Review Toolkit</a>.</p>
+      <p class="pt tagline">Uma IA para ajudar você a avaliar problemas de política pública com realismo, em segundos.</p>
+      <p class="pt">Cláudia é um sistema de inteligência realista para políticas públicas que lê a evidência como Pawson e Tilley dizem que ela deve ser lida — não “funciona?”, mas “o que funciona, para quem, em que circunstâncias e por quê?”. Ela combina três camadas: estimativas quantitativas de impacto de mais de 900 avaliações (Plataforma Impacto), mapeamento de mecanismos causais (configurações Contexto–Mecanismo–Resultado da literatura de revisão realista) e uma lente de implementação informada pela pesquisa sobre burocracia de nível de rua.</p>
+      <p class="pt">O gestor digita uma pergunta. Cláudia devolve um parecer estruturado em sete componentes (Barros et al. 2019): definição e dimensão do problema, mobilização, determinantes, solução, justificativa, aprimoramento e certificação. Toda afirmação traz sua fonte e um nível de confiança (alto, moderado, baixo, nenhum). Quando a evidência não basta, o parecer diz isso. Dados ausentes ficam marcados à vista — não escondidos.</p>
+      <p class="pt">Cinco perguntas, em ordem:</p>
+      <ol class="pt">
+        <li>Qual é o problema? (dimensão, quem é afetado, custo da inação)</li>
+        <li>O que a evidência diz que funciona? (tamanhos de efeito, moderadores, configurações CMO)</li>
+        <li>Vai funcionar aqui? (distância contextual, cadeia de implementação, equidade)</li>
+        <li>A que custo? (custo por beneficiário, valor marginal dos recursos públicos)</li>
+        <li>Como vamos saber? (indicadores de monitoramento, desenho de avaliação, lacunas de dados)</li>
+      </ol>
+      <p class="pt">Princípios de operação:</p>
+      <ul class="pt">
+        <li>Cláudia informa; quem decide é o gestor.</li>
+        <li>Toda afirmação traz sua fonte e seu nível de confiança.</li>
+        <li>Quando a evidência não basta, o parecer diz isso.</li>
+        <li>Os problemas vêm antes das soluções: nunca comece pelo programa.</li>
+        <li>Um resultado de outro contexto só vale aqui se o seu mecanismo também valer aqui.</li>
+        <li>Evidência usada para justificar uma decisão já tomada não é evidência.</li>
+      </ul>
+      <p class="pt">Construída sobre a arquitetura Claude Code for Policy (42 agentes especializados, 158 pastas de tipos de programa, extração estruturada em 11 blocos, ontologia bilíngue). Quatro pareceres concluídos: universalização do ensino médio em tempo integral (EMTI), método fônico sistemático e formação de professores, Programa Saúde na Escola (PSE) e Lei da Aprendizagem.</p>
+      <p class="pt">Um livro que acompanha o sistema — um guia prático para servidores públicos sobre o uso de IA na avaliação realista de políticas — está em preparação, organizado em torno das cinco perguntas de Cláudia.</p>
+      <p class="pt">Trabalho conjunto com o Imds (Instituto Mobilidade e Desenvolvimento Social) e o FGV CIPE (Centro de Estudos de Implementação de Políticas Educacionais).</p>
+      <p class="pt">Método: <a href="toolkit/">Realist Review Toolkit</a> (em inglês).</p>
+    </section>
     <footer class="foot">© 2026 Flávio Riva<span class="sep">|</span><span class="en">Drawing after M. C. Escher (1898–1972).</span><span class="pt">Desenho inspirado em M. C. Escher (1898–1972).</span></footer>
   </main>
 </div>
@@ -387,17 +442,6 @@
     document.title = "Flávio Riva";
   });
   if (document.documentElement.getAttribute("data-lang") === "pt") document.title = "Flávio Riva";
-  // Daylight reading on and off; remembered in this browser.
-  (function () {
-    var b = document.getElementById("read-toggle"), root = document.documentElement;
-    b.setAttribute("aria-pressed", root.getAttribute("data-read") === "day" ? "true" : "false");
-    b.addEventListener("click", function () {
-      var on = root.getAttribute("data-read") !== "day";
-      if (on) { root.setAttribute("data-read", "day"); loadDayFonts(); } else { root.removeAttribute("data-read"); }
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      try { localStorage.setItem("read", on ? "day" : "default"); } catch (e) {}
-    });
-  })();
 </script>
 </body>
 </html>

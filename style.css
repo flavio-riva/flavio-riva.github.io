@@ -186,6 +186,10 @@ html[data-lang="en"] .sections a.pt-first, html[data-lang="pt"] .sections a.en-l
 .plataforma { margin-top: 40px; display: grid; gap: 10px; }
 .plataforma p { font: 400 15.5px/1.6 var(--sans); color: var(--text-old); margin: 0; }
 .plataforma a { font-weight: 600; color: var(--title); }
+/* Cláudia, de Públicas: the Plataforma Impacto text style, plus a tagline and lists. */
+.claudia .tagline { font-weight: 600; color: var(--ink); }
+.claudia ol, .claudia ul { font: 400 15.5px/1.6 var(--sans); color: var(--text-old); margin: 0; padding-left: 1.4em; }
+.claudia li { margin: 2px 0; }
 /* Two screenshots of Plataforma Impacto (landing page and one evaluation entry), side by side. */
 .plataforma-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
 .plataforma-figs figure { margin: 0; }

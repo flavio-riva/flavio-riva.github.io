@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Roboto:wght@700&family=Charis+SIL:wght@400;700&family=Lato:wght@700&family=Lora:wght@400;500;600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="style.css?v=20261211a">
+<link rel="stylesheet" href="style.css?v=20261211c">
 <script>
   // Language: ?lang=pt or a saved choice; English by default.
   (function () {
@@ -18,6 +18,9 @@
     var l = q === "pt" || q === "en" ? q : (s === "pt" ? "pt" : "en");
     document.documentElement.setAttribute("data-lang", l);
     document.documentElement.setAttribute("lang", l === "pt" ? "pt-BR" : "en");
+    // Day page by default; the night page (the older look) if the visitor chose it.
+    var r = null; try { r = localStorage.getItem("read"); } catch (e) {}
+    if (r === "night") document.documentElement.removeAttribute("data-read");
   })();
   // Night view for every visitor (10 Dec 2026): the daylight view and its button are switched off.
   // The style sheet shows the night page whenever <html> carries no daylight attribute, whatever the computer's own setting.
@@ -40,6 +43,7 @@
         <a href="#earlier-work"><span class="en">Pre-PhD Work</span><span class="pt">Antes do Doutorado</span></a>
       </nav>
       <button type="button" class="lang-toggle" id="lang-toggle"><span class="en">Em português</span><span class="pt">In English</span></button>
+      <button type="button" class="lang-toggle read-toggle" id="read-toggle" aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span><span class="en">Night mode</span><span class="pt">Modo noturno</span></span></button>
       <p class="updated"><span class="en">Updated December 2026</span><span class="pt">Atualizado em dezembro de 2026</span></p>
     </div>
   </aside>
@@ -56,10 +60,10 @@
 
     <section class="bio" aria-label="About">
       <figure class="portrait-top"><img class="portrait" src="photo.png" width="232" height="343" alt="Flávio Riva"></figure>
-      <p class="en">I am a postdoctoral researcher at the <a href="https://eaesp.fgv.br/centros/centro-estudos-implementacao-politicas-educacionais" target="_blank" rel="noopener">Center for Studies on the Implementation of Educational Policies (FGV CIPE)</a> in São Paulo, in a joint project with the <a href="https://ed.stanford.edu" target="_blank" rel="noopener">Stanford Graduate School of Education</a> and its <a href="https://lemanncenter.stanford.edu" target="_blank" rel="noopener">Lemann Center</a>. I study how <button type="button" class="area-k area-in" data-area="hea" style="--c: #006ea0">health</button>, <button type="button" class="area-k area-in" data-area="ec" style="--c: #eb1587">early childhood</button> and <button type="button" class="area-k area-in" data-area="edu" style="--c: #467a37">education</button> policies shape human capital and <button type="button" class="area-k area-in" data-area="lab" style="--c: #b52e2f">labor market</button> outcomes in Brazil, using large administrative data and the staggered rollout of public programs.</p>
+      <p class="en">I am a postdoctoral researcher at the <a href="https://eaesp.fgv.br/centros/centro-estudos-implementacao-politicas-educacionais" target="_blank" rel="noopener">Center for Studies on the Implementation of Educational Policies (FGV CIPE)</a> in São Paulo, in a joint project with the <a href="https://ed.stanford.edu" target="_blank" rel="noopener">Stanford Graduate School of Education</a> and its <a href="https://lemanncenter.stanford.edu" target="_blank" rel="noopener">Lemann Center</a>. I study how <button type="button" class="area-k area-in" data-area="hea" style="--c: #006ea0">health</button>, <button type="button" class="area-k area-in" data-area="ec" style="--c: #0e7c7b">early childhood</button> and <button type="button" class="area-k area-in" data-area="edu" style="--c: #467a37">education</button> policies shape human capital and <button type="button" class="area-k area-in" data-area="lab" style="--c: #b52e2f">labor market</button> outcomes in Brazil, using large administrative data and the staggered rollout of public programs.</p>
       <p class="en">I hold a PhD in Public Administration and Government from <a href="https://eaesp.fgv.br" target="_blank" rel="noopener">FGV EAESP</a> (2022) and an MA and a BA in Economics from <a href="https://eesp.fgv.br" target="_blank" rel="noopener">FGV EESP</a>. Before the postdoc, I was a researcher at the <a href="https://imdsbrasil.org/en" target="_blank" rel="noopener">Instituto Mobilidade e Desenvolvimento Social (Imds)</a> and at <a href="https://fgvclear.org" target="_blank" rel="noopener">FGV CLEAR</a>, and a consultant for the World Bank.</p>
       <p class="en"><b>Fields:</b> economics of education, health and early childhood, labor economics, applied econometrics.</p>
-      <p class="pt">Sou pesquisador de pós-doutorado no <a href="https://eaesp.fgv.br/centros/centro-estudos-implementacao-politicas-educacionais" target="_blank" rel="noopener">Centro de Estudos em Implementação de Políticas Educacionais (FGV CIPE)</a>, em São Paulo, em projeto conjunto com a <a href="https://ed.stanford.edu" target="_blank" rel="noopener">Stanford Graduate School of Education</a> e o seu <a href="https://lemanncenter.stanford.edu" target="_blank" rel="noopener">Lemann Center</a>. Estudo como políticas de <button type="button" class="area-k area-in" data-area="hea" style="--c: #006ea0">saúde</button>, <button type="button" class="area-k area-in" data-area="ec" style="--c: #eb1587">primeira infância</button> e <button type="button" class="area-k area-in" data-area="edu" style="--c: #467a37">educação</button> formam capital humano e afetam o <button type="button" class="area-k area-in" data-area="lab" style="--c: #b52e2f">mercado de trabalho</button> no Brasil, com grandes bases administrativas e a expansão escalonada de programas públicos.</p>
+      <p class="pt">Sou pesquisador de pós-doutorado no <a href="https://eaesp.fgv.br/centros/centro-estudos-implementacao-politicas-educacionais" target="_blank" rel="noopener">Centro de Estudos em Implementação de Políticas Educacionais (FGV CIPE)</a>, em São Paulo, em projeto conjunto com a <a href="https://ed.stanford.edu" target="_blank" rel="noopener">Stanford Graduate School of Education</a> e o seu <a href="https://lemanncenter.stanford.edu" target="_blank" rel="noopener">Lemann Center</a>. Estudo como políticas de <button type="button" class="area-k area-in" data-area="hea" style="--c: #006ea0">saúde</button>, <button type="button" class="area-k area-in" data-area="ec" style="--c: #0e7c7b">primeira infância</button> e <button type="button" class="area-k area-in" data-area="edu" style="--c: #467a37">educação</button> formam capital humano e afetam o <button type="button" class="area-k area-in" data-area="lab" style="--c: #b52e2f">mercado de trabalho</button> no Brasil, com grandes bases administrativas e a expansão escalonada de programas públicos.</p>
       <p class="pt">Sou doutor em Administração Pública e Governo pela <a href="https://eaesp.fgv.br" target="_blank" rel="noopener">FGV EAESP</a> (2022), mestre e bacharel em Economia pela <a href="https://eesp.fgv.br" target="_blank" rel="noopener">FGV EESP</a>. Antes do pós-doutorado, fui pesquisador do <a href="https://imdsbrasil.org/" target="_blank" rel="noopener">Instituto Mobilidade e Desenvolvimento Social (Imds)</a> e do <a href="https://fgvclear.org" target="_blank" rel="noopener">FGV CLEAR</a>, e consultor do Banco Mundial.</p>
       <p class="pt"><b>Áreas:</b> economia da educação, saúde e primeira infância, economia do trabalho, econometria aplicada.</p>
     </section>
@@ -349,6 +353,18 @@
     document.title = "Flávio Riva";
   });
   if (document.documentElement.getAttribute("data-lang") === "pt") document.title = "Flávio Riva";
+  // Night mode: the older dark page. The choice is remembered in this browser.
+  (function () {
+    var b = document.getElementById("read-toggle"), root = document.documentElement;
+    var sync = function () { b.setAttribute("aria-pressed", root.getAttribute("data-read") === "day" ? "false" : "true"); };
+    sync();
+    b.addEventListener("click", function () {
+      var night = root.getAttribute("data-read") === "day";
+      if (night) root.removeAttribute("data-read"); else root.setAttribute("data-read", "day");
+      try { localStorage.setItem("read", night ? "night" : "day"); } catch (e) {}
+      sync();
+    });
+  })();
 </script>
 </body>
 </html>

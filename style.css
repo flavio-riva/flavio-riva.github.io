@@ -643,3 +643,12 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 .agenda .ag-t { font-weight: 600; }
 .agenda[hidden] { display: none; }
 :root:not([data-read="day"]) .agenda, :root:not([data-read="day"]) .agenda .ag-h { color: #6f767d; }
+/* Work in progress: each idea with a grey [Abstract] that opens below it. */
+.agenda li { margin: 6px 0; }
+.agenda .ag-abs { display: inline; margin-left: 6px; }
+.agenda .ag-abs summary { display: inline; cursor: pointer; list-style: none; color: #9aa1a6; font-size: 13.5px; }
+.agenda .ag-abs summary::-webkit-details-marker { display: none; }
+.agenda .ag-abs summary::before { content: "["; } .agenda .ag-abs summary::after { content: "]"; }
+.agenda .ag-abs summary:hover { color: #6f777d; }
+.agenda .ag-abs[open] { display: block; margin-left: 0; }
+.agenda .ag-abs p { margin: 6px 0 10px; color: #858d93; font-size: 14px; line-height: 1.6; max-width: 46em; }

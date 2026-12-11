@@ -613,3 +613,7 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 .jtag.j-pub::before { content: "\2713\00a0"; }
 /* Journal tags take the colour of the paper's main area; the stronger outlets are filled in, the others stay in the light tint. */
 .jtag.j-top, .badge-rr.jtag.j-top, :root[data-read="day"] .jtag.j-top, :root[data-read="day"] .badge-rr.jtag.j-top { background: var(--c); color: #fff; }
+/* Journal tags: no check mark; light box, journal name in the same colour as the box. */
+.jtag.j-pub::before { content: none; }
+:root[data-read="day"] .jtag, :root[data-read="day"] .badge-rr.jtag, :root[data-read="day"] .jtag.j-top, :root[data-read="day"] .badge-rr.jtag.j-top { background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--c); }
+:root:not([data-read="day"]) .jtag.j-top, :root:not([data-read="day"]) .badge-rr.jtag.j-top { background: color-mix(in srgb, var(--c) 22%, transparent); color: color-mix(in srgb, var(--c) 38%, #f3efe8); }

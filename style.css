@@ -626,3 +626,6 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 /* Paper titles in the link blue on the light page. */
 :root[data-read="day"] .ptitle a { color: #24559f; }
 :root[data-read="day"] .ptitle a:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Less empty space between the Read more button and the first section. */
+#working-papers h2 { margin-top: 20px; }
+.bio details.before { margin-bottom: 0; }

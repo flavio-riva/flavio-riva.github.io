@@ -586,7 +586,6 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 :root[data-read="day"] .ptitle a { color: #121212; }
 :root[data-read="day"] .ptitle a:hover { color: #1a4f8b; }
 :root[data-read="day"] ol.papers > li { border-left: 0; padding-left: 0; }
-:root[data-read="day"] .badge-rr { background: none; border: 0; padding: 0; color: var(--ink); font-weight: 700; }
 .wip-h { font: 700 15px/1.4 var(--sans); margin: 34px 0 8px; color: var(--ink); }
 .wip { margin: 0; padding-left: 18px; }
 .wip li { margin: 5px 0; }
@@ -596,3 +595,7 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 :root[data-read="day"] .area-k.area-in { color: color-mix(in srgb, var(--c) 82%, #121212); background: color-mix(in srgb, var(--c) 11%, transparent); }
 :root[data-read="day"] .area-k.area-in:hover { background: color-mix(in srgb, var(--c) 20%, transparent); }
 :root[data-read="day"] .area-k.area-in.on { background: var(--c); color: #fff; }
+/* Journals in economics as tags, in the teal of the early childhood tag. */
+.jtag, .badge-rr.jtag { --c: #0e7c7b; display: inline-block; font: 600 0.92em/1.45 var(--sans); letter-spacing: 0; text-transform: none; padding: 0 7px; border-radius: 6px; border: 0;
+  color: color-mix(in srgb, var(--c) 38%, #f3efe8); background: color-mix(in srgb, var(--c) 22%, transparent); }
+:root[data-read="day"] .jtag, :root[data-read="day"] .badge-rr.jtag { color: color-mix(in srgb, var(--c) 82%, #121212); background: color-mix(in srgb, var(--c) 11%, transparent); }

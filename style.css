@@ -611,3 +611,5 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 .meta .status:has(> .jtag) { display: block; margin-top: 6px; margin-bottom: 2px; }
 .jtag, .badge-rr.jtag { padding: 3px 10px; line-height: 1.5; border-radius: 7px; }
 .jtag.j-pub::before { content: "\2713\00a0"; }
+/* Journal tags take the colour of the paper's main area; the stronger outlets are filled in, the others stay in the light tint. */
+.jtag.j-top, .badge-rr.jtag.j-top, :root[data-read="day"] .jtag.j-top, :root[data-read="day"] .badge-rr.jtag.j-top { background: var(--c); color: #fff; }

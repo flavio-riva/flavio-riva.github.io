@@ -633,3 +633,5 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 :root[data-read="day"] .ptitle a, :root[data-read="day"] .ptitle a:hover,
 :root[data-read="day"] .toggles .tg, :root[data-read="day"] .toggles a.chip,
 :root[data-read="day"] .toggles .tg:hover, :root[data-read="day"] .toggles a.chip:hover, :root[data-read="day"] .toggles .tg[aria-expanded="true"] { color: #17506a; }
+/* Paper titles: no line below, also on hover. */
+.ptitle a, .ptitle a:hover, :root[data-read="day"] .ptitle a, :root[data-read="day"] .ptitle a:hover { text-decoration: none; }

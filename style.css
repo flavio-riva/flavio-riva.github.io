@@ -654,3 +654,10 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 .agenda .ag-abs p { margin: 6px 0 10px; color: #858d93; font-size: 14px; line-height: 1.6; max-width: 46em; }
 /* A little more weight on links: the serif has no medium cut, so a thin stroke thickens the letters slightly. */
 .bio a, .toggles .tg, .toggles a.chip { -webkit-text-stroke: 0.3px currentColor; }
+/* All links on the light page in a dark orange: bio, paper titles and the links under each paper. */
+:root[data-read="day"] { --title: #a84a17; }
+:root[data-read="day"] .bio a,
+:root[data-read="day"] .ptitle a, :root[data-read="day"] .ptitle a:hover,
+:root[data-read="day"] .toggles .tg, :root[data-read="day"] .toggles a.chip,
+:root[data-read="day"] .toggles .tg:hover, :root[data-read="day"] .toggles a.chip:hover, :root[data-read="day"] .toggles .tg[aria-expanded="true"],
+:root[data-read="day"] .plataforma a { color: #a84a17; }

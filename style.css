@@ -629,3 +629,7 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 /* Less empty space between the Read more button and the first section. */
 #working-papers h2 { margin-top: 20px; }
 .bio details.before { margin-bottom: 0; }
+/* Papers: a darker blue with some green (petrol) for titles and the links under them. */
+:root[data-read="day"] .ptitle a, :root[data-read="day"] .ptitle a:hover,
+:root[data-read="day"] .toggles .tg, :root[data-read="day"] .toggles a.chip,
+:root[data-read="day"] .toggles .tg:hover, :root[data-read="day"] .toggles a.chip:hover, :root[data-read="day"] .toggles .tg[aria-expanded="true"] { color: #17506a; }

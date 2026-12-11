@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Roboto:wght@700&family=Charis+SIL:wght@400;700&family=Lato:wght@700&family=Lora:wght@400;500;600&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
-<link rel="stylesheet" href="style.css?v=20261211n">
+<link rel="stylesheet" href="style.css?v=20261211o">
 <script>
   // Language: ?lang=pt or a saved choice; English by default.
   (function () {
@@ -170,6 +170,16 @@
           <div class="panel" data-p="a" hidden><p class="abstract" lang="en">The same public program often works in one place and fails in another, or works as a pilot and fails at scale. We build a model of frontline service delivery that explains why and says what to measure. A manager splits a budget between frontline staff, supervision and paperwork. Coverage follows from rationed frontline time. Fidelity is an equilibrium: supervisors busy with the cases they catch have less time to catch others, so one worker's corner-cutting makes a colleague's safer. Identical offices can settle into high- or low-fidelity regimes; whether they can depends on the product of two estimable slopes, deterrence and congestion. Temporary supervision surges can have permanent effects, returns to supervision are discontinuous, paperwork and supervision must be set jointly, and a program that expands with fixed supervision loses its fidelity abruptly and need not recover it by shrinking. Administrative data identify the model through two linear regressions.</p></div>
         </li>
       </ol>
+      <div class="agenda">
+      <p class="ag-h"><span class="en">In preparation: Technology and the Reading Mind</span><span class="pt">Em preparação: Tecnologia e a formação da mente leitora</span></p>
+      <ul>
+        <li><span class="ag-t"><span class="en">Mobile Internet and Reading</span><span class="pt">Internet Móvel e Leitura</span></span> <span class="ag-d"><span class="en">Does reading fall behind maths when 3G and 4G reach a municipality?</span><span class="pt">A leitura perde para a matemática quando o 3G e o 4G chegam ao município?</span></span></li>
+        <li><span class="ag-t"><span class="en">Phones out of School</span><span class="pt">Celulares Fora da Escola</span></span> <span class="ag-d"><span class="en">School phone bans in Brazil and students’ reading.</span><span class="pt">A proibição de celulares nas escolas brasileiras e a leitura dos alunos.</span></span></li>
+        <li><span class="ag-t"><span class="en">Reading with AI</span><span class="pt">Ler com Inteligência Artificial</span></span> <span class="ag-d"><span class="en">Do students who write with AI read their sources less?</span><span class="pt">Alunos que escrevem com IA leem menos as fontes?</span></span></li>
+        <li><span class="ag-t"><span class="en">Screen versus Paper</span><span class="pt">Tela ou Papel</span></span> <span class="ag-d"><span class="en">A randomized test of the reading medium in public schools.</span><span class="pt">Um teste aleatorizado do meio de leitura em escolas públicas.</span></span></li>
+        <li><span class="ag-t"><span class="en">Technology in the Simple Model of Reading</span><span class="pt">Tecnologia no Modelo Simples de Leitura</span></span> <span class="ag-d"><span class="en">Which part of reading does technology affect, and what data can tell?</span><span class="pt">Que parte da leitura a tecnologia afeta, e que dados permitem saber?</span></span></li>
+      </ul>
+      </div>
     </section>
     <section id="publications">
       <h2><span class="en">Publications</span><span class="pt">Publicações</span></h2>
@@ -230,6 +240,13 @@
           <div class="panel" data-p="a" hidden><p class="abstract"><span class="en">This technical note contributes to characterizing the expansion of basic social protection in Brazil by studying the implementation of one of its main facilities, the Social Assistance Reference Centers (CRAS). Using data from the SUAS Census from 2007 to 2022 and the 2000 Demographic Census, it describes how CRAS were rolled out over time and space and identifies the characteristics of municipalities that adopted them more or less quickly.</span><span class="pt">Esta nota técnica contribui para a caracterização da expansão da proteção social básica no Brasil, por meio do estudo da implementação de um de seus principais equipamentos: os Centros de Referência da Assistência Social (CRAS). Com dados do Censo SUAS de 2007 a 2022 e do Censo Demográfico de 2000, descreve o processo de implantação dos CRAS no tempo e no espaço e identifica características dos municípios que adotaram os equipamentos de maneira mais ou menos célere.</span></p></div>
         </li>
       </ol>
+      <div class="agenda">
+      <p class="ag-h"><span class="en">In preparation: Technology and the Reading Mind</span><span class="pt">Em preparação: Tecnologia e a formação da mente leitora</span></p>
+      <ul>
+        <li><span class="ag-t"><span class="en">Reading Habits and Connectivity in Brazil</span><span class="pt">Hábitos de Leitura e Conectividade no Brasil</span></span> <span class="ag-d"><span class="en">Reading for pleasure where the internet arrived first.</span><span class="pt">A leitura por prazer onde a internet chegou primeiro.</span></span></li>
+        <li><span class="ag-t"><span class="en">A Long-Text Reading Module for School Assessments</span><span class="pt">Um Módulo de Leitura de Textos Longos para Avaliações Escolares</span></span> <span class="ag-d"><span class="en">A proposal to measure comprehension of long texts.</span><span class="pt">Uma proposta para medir a compreensão de textos longos.</span></span></li>
+      </ul>
+      </div>
     </section>
 
 
@@ -336,7 +353,7 @@
         s.hidden = !!f && !s.querySelector("ol.papers > li:not([hidden])");
       });
       // Plataforma Impacto and Cláudia are not papers: they step aside while a filter is on.
-      document.querySelectorAll("section.plataforma").forEach(function (s) { s.hidden = !!f; });
+      document.querySelectorAll("section.plataforma, .agenda").forEach(function (s) { s.hidden = !!f; });
       var wh = document.querySelector(".wip-h"); if (wh) wh.hidden = !!f && !wh.nextElementSibling.querySelector("li:not([hidden])");
       document.querySelectorAll("h3.wp-group").forEach(function (g) { g.hidden = !!f && !g.nextElementSibling.querySelector("li:not([hidden])"); });
       document.querySelectorAll(".tags > span, .legend .k, .area-k").forEach(function (t) {

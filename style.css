@@ -635,3 +635,11 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 :root[data-read="day"] .toggles .tg:hover, :root[data-read="day"] .toggles a.chip:hover, :root[data-read="day"] .toggles .tg[aria-expanded="true"] { color: #17506a; }
 /* Paper titles: no line below, also on hover. */
 .ptitle a, .ptitle a:hover, :root[data-read="day"] .ptitle a, :root[data-read="day"] .ptitle a:hover { text-decoration: none; }
+/* Research agenda in preparation: light grey, at the end of sections. */
+.agenda { margin-top: 22px; color: #9aa1a6; font-size: 14px; line-height: 1.55; }
+.agenda .ag-h { margin: 0 0 6px; font: 600 12px/1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: #9aa1a6; }
+.agenda ul { margin: 0; padding-left: 18px; }
+.agenda li { margin: 3px 0; }
+.agenda .ag-t { font-weight: 600; }
+.agenda[hidden] { display: none; }
+:root:not([data-read="day"]) .agenda, :root:not([data-read="day"]) .agenda .ag-h { color: #6f767d; }

@@ -599,3 +599,7 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 .jtag, .badge-rr.jtag { --c: #0e7c7b; display: inline-block; font: 600 0.92em/1.45 var(--sans); letter-spacing: 0; text-transform: none; padding: 0 7px; border-radius: 6px; border: 0;
   color: color-mix(in srgb, var(--c) 38%, #f3efe8); background: color-mix(in srgb, var(--c) 22%, transparent); }
 :root[data-read="day"] .jtag, :root[data-read="day"] .badge-rr.jtag { color: color-mix(in srgb, var(--c) 82%, #121212); background: color-mix(in srgb, var(--c) 11%, transparent); }
+/* Institution links in the bio: a more vivid blue, no line below. Coauthor links keep their line. */
+:root[data-read="day"] .bio a { color: #0b5fd6; text-decoration: none; }
+:root:not([data-read="day"]) .bio a { color: #8fbcff; text-decoration: none; }
+.bio a:hover { text-decoration: underline; text-underline-offset: 3px; }

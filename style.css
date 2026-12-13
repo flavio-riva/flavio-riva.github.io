@@ -656,3 +656,5 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 .bio a, .toggles .tg, .toggles a.chip { -webkit-text-stroke: 0.3px currentColor; }
 /* Bio links: a deeper, bluer blue; everything else stays orange. */
 :root[data-read="day"] .bio a { color: #123f8c; }
+/* Same gap before Plataforma Impacto and Claudia as between other sections. */
+.plataforma { margin-top: 0; }

@@ -1,364 +1,881 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cláudia das Públicas</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cláudia de Públicas</title>
+<meta name="claude:search" content="Cláudia de Públicas: parecer de evidência sobre ampliar vagas em creche em Petrolina (PE), em duas formas a partir do mesmo núcleo, um parecer para a gestão municipal e uma ficha para coordenadoras de creche. Cada afirmação traz grau de confiança e fonte, e cada lacuna aparece como campo em branco. Página em formato de documento público, com menu em sete componentes, mapa de confiança e registro de cada afirmação. Protótipo de pesquisa em revisão realista e evidência para políticas públicas.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
 :root{
---sage:#4A6741;--sage-dark:#3a5234;--sage-light:#e8f0e6;
---terra:#A85C36;--terra-light:#f5ece6;
---brown:#8B6E3F;--brown-light:#f2ede6;
---dark:#2C2418;--dark-brown:#5C3D2E;
---sand:#C4B5A4;--sand-light:#EDE8E0;
---warm-bg:#F5F2ED;--card:#FFFFFF;
---ink:#2C2418;--ink-mid:#5C4D3C;--ink-light:#8A7D6B;--ink-faint:#B5AA9A;
---border:#DDD5C8;--border-light:#E8E2D8;
---mono:'JetBrains Mono',monospace;
---sans:'DM Sans',system-ui,sans-serif;
---serif:'Lora',Georgia,serif;
+  /* Documento público em papel: faixa verde-escura no topo, cabeçalho com a pergunta e Cláudia de pé na linha,
+     trajetória I–VII à esquerda, folha de leitura ao centro, núcleo de evidência à direita. */
+  color-scheme:light;
+  --mesa:#F2EFE9;            /* fundo: a mesa */
+  --papel:#FFFEFB;           /* a folha */
+  --tinta:#27221B;           /* texto */
+  --tinta-2:#5E5648;         /* texto de apoio */
+  --tinta-3:#746B5C;         /* rótulos discretos */
+  --linha:#DCD5C8;           /* fios */
+  --verde:#20372A;           /* faixa, links e foco */
+  --sepia:#5C3D2E;           /* numerais, rótulos e carimbo */
+  /* escala de confiança: cor só quer dizer confiança */
+  --alta:#4A6741;      --alta-tinta:#3A5433;
+  --moderada:#C0902F;  --moderada-tinta:#76591A;
+  --baixa:#B5562F;     --baixa-tinta:#8C4222;
+  --nenhuma:#D5C9B6;   --nenhuma-tinta:#5E5648;
+  --titulo:'Lora','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --ui:'DM Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'Cascadia Mono',Consolas,monospace;
+  --largura:1240px;
+  --calha:20px;
 }
-body{font-family:var(--sans);background:var(--warm-bg);color:var(--ink);font-size:14px;line-height:1.55}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--mesa);color:var(--tinta);font:400 15px/1.55 var(--ui);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd,dt,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--verde);text-underline-offset:2px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit}
+img{max-width:100%}
+code{font:500 .86em/1 var(--mono);background:rgba(39,34,27,.06);padding:2px 5px;border-radius:3px}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px;border-radius:2px}
+[hidden]{display:none!important}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pular{position:absolute;left:12px;top:-60px;background:var(--papel);color:var(--verde);padding:8px 12px;border-radius:4px;font-weight:600;z-index:30}
+.pular:focus{top:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* === GOV.BR-INSPIRED TOP BAR === */
-.topbar{background:var(--sage-dark);padding:8px 24px;display:flex;align-items:center;justify-content:space-between}
-.topbar-left{display:flex;align-items:center;gap:12px}
-.topbar-logo{font-family:var(--serif);font-size:15px;font-weight:600;color:#fff;letter-spacing:-0.3px}
-.topbar-sep{width:1px;height:16px;background:rgba(255,255,255,.3)}
-.topbar-label{font-size:11px;color:rgba(255,255,255,.7);letter-spacing:.04em}
-.topbar-right{display:flex;gap:16px;font-size:11px}
-.topbar-right a{color:rgba(255,255,255,.7);text-decoration:none}
-.topbar-right a:hover{color:#fff}
+/* faixa institucional */
+.faixa{background:var(--verde);color:#F1EDE4}
+.faixa-in{max-width:var(--largura);margin:0 auto;padding:9px var(--calha);display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.marca{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.marca svg{flex:none;display:block}
+.marca b{font:600 17.5px/1 var(--titulo);letter-spacing:-.005em}
+.marca span{font:400 12.5px/1.25 var(--ui);color:#CBD5CA;padding-left:11px;border-left:1px solid rgba(241,237,228,.28)}
+.aviso{font:500 11.5px/1.3 var(--ui);letter-spacing:.02em;color:#DCE3DA}
 
-/* === HEADER === */
-.header{background:var(--sage);padding:20px 24px;display:flex;align-items:center;gap:20px}
-.header-img{width:80px;height:80px;border-radius:50%;overflow:hidden;flex-shrink:0;border:3px solid rgba(255,255,255,.3)}
-.header-img img{width:100%;height:100%;object-fit:cover;object-position:top}
-.header-text h1{font-family:var(--serif);font-size:20px;font-weight:600;color:#fff;margin:0 0 4px}
-.header-text p{font-size:12px;color:rgba(255,255,255,.85);line-height:1.5;max-width:500px}
-.conf-bar{display:flex;height:4px;border-radius:2px;overflow:hidden;margin:8px 0 0;max-width:200px}
-.conf-bar .c-alta{flex:4;background:rgba(255,255,255,.9)}
-.conf-bar .c-mod{flex:3;background:rgba(255,255,255,.6)}
-.conf-bar .c-baixa{flex:2;background:rgba(255,255,255,.35)}
-.conf-bar .c-nenh{flex:1;background:rgba(255,255,255,.15)}
+/* cabeçalho do documento */
+.cabecalho{background:var(--papel);border-bottom:1px solid var(--linha)}
+.cab-in{max-width:var(--largura);margin:0 auto;padding:20px var(--calha) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:36px;align-items:end}
+.cab-texto{max-width:800px;min-width:0}
+.trilha{font:400 12.5px/1.4 var(--ui);color:var(--tinta-3)}
+.trilha i{font-style:normal;margin:0 6px;color:var(--linha)}
+.trilha b{font-weight:500;color:var(--tinta-2)}
+.sobretitulo{font:600 11.5px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--sepia);margin-top:20px}
+h1{font:600 clamp(25px,3.1vw,35px)/1.17 var(--titulo);letter-spacing:-.012em;text-wrap:balance;margin-top:8px}
+.subpergunta{font:italic 400 clamp(16px,1.65vw,19px)/1.45 var(--titulo);color:var(--tinta-2);margin-top:10px;text-wrap:balance}
+.meta-linha{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:18px}
+.meta{font:400 13px/1.45 var(--ui);color:var(--tinta-2)}
+.carimbo{display:inline-flex;flex-direction:column;gap:4px;padding:8px 13px 7px;border:1.5px solid var(--sepia);border-radius:4px;color:var(--sepia);transform:rotate(-2deg);box-shadow:inset 0 0 0 2.5px var(--papel),inset 0 0 0 3.5px var(--sepia)}
+.carimbo b{font:600 11.5px/1 var(--ui);letter-spacing:.17em;text-transform:uppercase}
+.carimbo span{font:500 11px/1 var(--mono);letter-spacing:.01em}
+.claudia{margin:0;line-height:0;align-self:end}
+.claudia img{display:block;height:clamp(190px,23vw,292px);width:auto}
+.formas{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 6px;margin-top:22px}
+.forma{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px 10px;text-align:left;cursor:pointer;font:400 12.5px/1.3 var(--ui);color:var(--tinta-2);border-radius:4px 4px 0 0}
+.forma b{display:block;font:600 15px/1.25 var(--ui);color:var(--tinta)}
+.forma:hover{background:rgba(32,55,42,.05)}
+.forma[aria-selected="true"]{border-bottom-color:var(--verde)}
+.forma[aria-selected="true"] b{color:var(--verde)}
+.formas-nota{font:400 12.5px/1.4 var(--ui);color:var(--tinta-3);padding:0 0 13px 12px}
 
-/* === NARRATIVE CARD === */
-.narrative{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--terra);border-radius:0 8px 8px 0;padding:14px 18px;margin:16px 24px}
-.narr-chip{display:inline-block;background:var(--terra);color:#fff;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:2px;margin:0 6px 6px 0}
-.narr-title{font-family:var(--serif);font-size:14px;font-weight:500;color:var(--ink);margin:0 0 2px}
-.narr-where{font-size:11px;color:var(--ink-light);margin:0 0 6px}
-.narr-snippet{font-size:12px;color:var(--ink-mid);line-height:1.6;padding-left:10px;border-left:2px solid var(--sage);font-style:italic}
+/* corpo em três colunas */
+.corpo{max-width:var(--largura);margin:0 auto;padding:22px var(--calha) 64px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px 30px;align-items:start}
 
-/* === MAIN LAYOUT: THREE COLUMNS === */
-.main{display:grid;grid-template-columns:1fr 280px;max-width:1100px;margin:0 auto;padding:16px 24px;gap:16px}
-@media(max-width:768px){.main{grid-template-columns:1fr;padding:12px 16px}}
+/* trajetória (menu) */
+.trilho{font:400 13.5px/1.3 var(--ui);min-width:0}
+.tr-simples{display:block;padding:6px 0 6px 37px;color:var(--tinta-2);text-decoration:none;position:relative}
+.tr-simples::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-4px;border-radius:50%;border:1px solid var(--tinta-3);background:var(--mesa)}
+.tr-etapas{position:relative;margin:6px 0}
+.tr-etapas::before{content:"";position:absolute;left:13px;top:18px;bottom:18px;width:1px;background:#CFC6B6}
+.tr-etapas a{display:flex;align-items:center;gap:10px;padding:6px 0;color:var(--tinta-2);text-decoration:none;position:relative}
+.tr-num{flex:none;width:27px;height:27px;border-radius:50%;border:1px solid var(--sepia);background:var(--mesa);color:var(--sepia);display:grid;place-items:center;font:italic 500 12.5px/1 var(--titulo)}
+.trilho a:hover{color:var(--tinta)}
+.trilho a[aria-current="true"]{color:var(--tinta);font-weight:600}
+.trilho a[aria-current="true"] .tr-num{background:var(--sepia);color:#FFFEFB}
+.tr-simples[aria-current="true"]::before{background:var(--sepia);border-color:var(--sepia)}
 
-/* === PRODUCTS COLUMN === */
-.products{display:flex;flex-direction:column;gap:2px}
-.flap{background:var(--card);border:1px solid var(--border-light);border-radius:6px;overflow:hidden}
-.flap-head{padding:10px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .1s}
-.flap-head:hover{background:var(--warm-bg)}
-.flap-stage{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;white-space:nowrap}
-.flap-stage.formulacao{background:var(--sage-light);color:var(--sage-dark)}
-.flap-stage.projecao{background:#e6edf5;color:#2c5282}
-.flap-stage.sintese{background:var(--brown-light);color:var(--brown)}
-.flap-stage.desenho{background:var(--terra-light);color:var(--terra)}
-.flap-stage.implementacao{background:var(--sand-light);color:var(--dark-brown)}
-.flap-stage.decisao{background:#f0e6e6;color:#8B2E2E}
-.flap-stage.realista{background:var(--sage-light);color:var(--sage);border:1px solid var(--sage)}
-.flap-name{font-size:13px;font-weight:500;color:var(--ink);flex:1}
-.flap-arrow{font-size:11px;color:var(--ink-faint);transition:transform .2s}
-.flap.open .flap-arrow{transform:rotate(90deg)}
-.flap-body{display:none;padding:12px 14px;border-top:1px solid var(--border-light);font-family:var(--serif);font-size:14px;line-height:1.75;color:var(--ink)}
-.flap.open .flap-body{display:block}
-.flap-body p{margin:0 0 8px}
-.flap-body p:last-child{margin:0}
-.flap-body h3{font-family:var(--serif);font-size:14px;font-weight:600;margin:12px 0 6px}
-.flap-body h3:first-child{margin-top:0}
+/* folha de leitura */
+main{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:4px clamp(18px,3.3vw,42px) 10px;min-width:0}
+.sec{padding:30px 0 32px;border-top:1px solid var(--linha);scroll-margin-top:64px}
+.vista > .sec:first-child{border-top:0;padding-top:24px}
+.rotulo{font:600 11.5px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--sepia)}
+.etapa{display:flex;align-items:center;gap:10px}
+.etapa .tr-num{background:var(--papel)}
+h2{font:600 clamp(20px,2.2vw,24.5px)/1.27 var(--titulo);letter-spacing:-.008em;text-wrap:balance;margin-top:12px;max-width:31em}
+h2::first-letter{text-transform:uppercase}
+h3{font:600 15px/1.35 var(--ui);margin-top:26px}
+.guia{font:italic 400 15.5px/1.5 var(--titulo);color:var(--tinta-2);margin-top:8px;max-width:38em}
+.prosa{margin-top:18px}
+.prosa > * + *{margin-top:14px}
+.prosa > p{font:400 17px/1.72 var(--titulo);max-width:66ch}
+.entrada{font-weight:600}
+.resposta-texto{font:400 clamp(18px,1.9vw,20.5px)/1.62 var(--titulo);max-width:61ch;margin-top:12px}
+.apoio{font:400 14.5px/1.6 var(--ui);color:var(--tinta-2);max-width:68ch;margin-top:12px}
+.apoio + .apoio{margin-top:8px}
+.chave{display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px;margin-top:20px;font:400 12.5px/1.4 var(--ui);color:var(--tinta-2)}
+.chave span{display:inline-flex;align-items:center;gap:6px}
+.chave .k-alta{color:var(--alta-tinta)}.chave .k-moderada{color:var(--moderada-tinta)}.chave .k-baixa{color:var(--baixa-tinta)}
 
-/* References and gaps */
-.ref{font-family:var(--mono);font-size:10px;white-space:nowrap}
-.r-alta{color:var(--sage)}
-.r-mod{color:var(--brown)}
-.r-baixa{color:var(--terra)}
-.gap{font-family:var(--mono);font-size:10px;color:var(--terra);border-bottom:1px dashed var(--terra);white-space:nowrap}
+/* marcações de afirmação e de lacuna */
+.nivel{display:inline-block;flex:none;width:7px;height:11px;border:1px solid currentColor;border-radius:1px;background:linear-gradient(to top,currentColor var(--n,0%),transparent var(--n,0%))}
+.n3{--n:100%}.n2{--n:64%}.n1{--n:30%}.n0{--n:0%;border-style:dashed}
+.tag{appearance:none;display:inline-flex;align-items:center;gap:5px;padding:3px 6px 3px 5px;border:1px solid currentColor;border-radius:3px;background:transparent;cursor:pointer;font:500 11.5px/1 var(--mono);letter-spacing:-.01em;white-space:nowrap;vertical-align:.12em;transition:background .12s}
+.tag-alta{color:var(--alta-tinta)}
+.tag-moderada{color:var(--moderada-tinta)}
+.tag-baixa{color:var(--baixa-tinta)}
+.tag-nenhuma{color:var(--tinta-2)}
+.tag-lacuna{color:var(--tinta-2);border-style:dashed}
+.tag:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.cola{white-space:nowrap}
+.tag[aria-expanded="true"]{background:color-mix(in srgb,currentColor 16%,transparent);box-shadow:0 0 0 1px currentColor}
 
-/* CMO inline card */
-.cmo{background:var(--warm-bg);border-radius:4px;padding:8px 10px;margin:8px 0;font-family:var(--sans);font-size:12px;line-height:1.6}
-.cmo-row{display:flex;gap:6px;margin:2px 0}
-.cmo-label{font-weight:600;min-width:16px;flex-shrink:0}
-.cmo-label.c{color:var(--sage)}
-.cmo-label.m{color:var(--brown)}
-.cmo-label.r{color:var(--terra)}
+/* lacuna: campo em branco */
+.falta{position:relative;border:1.5px dashed #B6AC9A;border-radius:4px;padding:13px 15px 12px;max-width:66ch;margin-top:22px!important}
+.falta-rot{position:absolute;top:-9px;left:10px;background:var(--papel);padding:0 7px;font:600 11px/1.5 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-2)}
+.falta > p{font:400 14.5px/1.6 var(--ui);color:var(--tinta);max-width:none}
+.falta > p::first-letter{text-transform:uppercase}
+.preencheria b{font-weight:600}
+.conf-linha{font:400 13.5px/1.5 var(--ui)!important;color:var(--tinta-2);padding-top:12px;border-top:1px solid var(--linha);margin-top:22px!important}
+.conf-linha b{font-weight:600;color:var(--tinta)}
 
-/* Parecer box */
-.parecer{margin:12px 0;padding:10px 12px;border-left:3px solid var(--brown);border-radius:0 6px 6px 0;background:linear-gradient(90deg,rgba(139,110,63,.04),transparent);font-family:var(--serif);font-size:13px;line-height:1.7}
+/* registro de uma afirmação */
+.registro{--c:var(--tinta-2);--ct:var(--tinta);background:var(--papel);border:1px solid var(--linha);border-left:4px solid var(--c);border-radius:4px;padding:12px 15px 14px;margin-top:14px;font:400 13.5px/1.5 var(--ui);color:var(--tinta);text-align:left;outline-offset:3px}
+.reg-alta{--c:var(--alta);--ct:var(--alta-tinta)}
+.reg-moderada{--c:var(--moderada);--ct:var(--moderada-tinta)}
+.reg-baixa{--c:var(--baixa);--ct:var(--baixa-tinta)}
+.reg-lacuna{border-left-style:dashed}
+main .registro{background:#F8F5EF;margin:14px 0 6px;max-width:66ch}
+.reg-topo{display:flex;align-items:center;gap:10px}
+.reg-id{display:inline-flex;align-items:center;gap:6px;font:500 13px/1 var(--mono);color:var(--ct)}
+.reg-grau{font:500 12.5px/1 var(--ui);color:var(--tinta-2)}
+.reg-fechar{margin-left:auto;appearance:none;border:0;background:none;width:28px;height:28px;border-radius:4px;cursor:pointer;font:400 19px/1 var(--ui);color:var(--tinta-2)}
+.reg-fechar:hover{background:rgba(39,34,27,.07)}
+.reg-comp{font:600 11px/1.3 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--sepia);margin-top:8px}
+.reg-texto{font:400 15px/1.6 var(--titulo);margin-top:6px}
+.reg-sub{font:600 11px/1.3 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-3);margin-top:13px}
+.reg-cmo{margin-top:6px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px}
+.reg-cmo dt{font:500 12.5px/1.5 var(--ui);color:var(--tinta-3)}
+.reg-cmo dd{font:400 13.5px/1.5 var(--ui)}
+.reg-nums{margin-top:6px;display:grid;gap:7px}
+.reg-nums li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:11px;align-items:baseline;font-size:12.5px;line-height:1.45;padding:0!important}
+.reg-nums li::before{content:none!important}
+.reg-val{font:500 12.5px/1.45 var(--mono);font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+.reg-de{color:var(--tinta-2);min-width:0;overflow-wrap:anywhere}
+.reg-de .cod{font:500 11.5px/1 var(--mono);color:var(--tinta)}
+.reg-de .loc{display:block;color:var(--tinta-3)}
+.reg-lista{margin-top:5px;font-size:12.5px;line-height:1.5;color:var(--tinta-2)}
+.reg-uso{margin-top:12px;padding-top:9px;border-top:1px solid var(--linha);font-size:12.5px;color:var(--tinta-2)}
 
-/* === EVIDENCE BASE SIDEBAR === */
-.sidebar{display:flex;flex-direction:column;gap:12px}
-.side-card{background:var(--card);border:1px solid var(--border-light);border-radius:6px;padding:12px 14px}
-.side-title{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-light);margin:0 0 8px}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.stat{background:var(--warm-bg);border-radius:4px;padding:6px 8px;text-align:center}
-.stat-num{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--ink);display:block;line-height:1}
-.stat-lbl{font-size:9px;color:var(--ink-light);margin:2px 0 0;display:block;line-height:1.3}
-.conf-legend-side{display:flex;flex-direction:column;gap:4px;margin:4px 0 0}
-.conf-row{display:flex;align-items:center;gap:6px;font-size:11px}
-.conf-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.conf-dot.alta{background:var(--sage)}
-.conf-dot.mod{background:var(--brown)}
-.conf-dot.baixa{background:var(--terra)}
-.conf-dot.nenh{background:var(--sand)}
-.prod-list{display:flex;flex-wrap:wrap;gap:3px}
-.prod-pill{font-size:9px;padding:2px 6px;border-radius:8px;white-space:nowrap}
-.prod-pill.active{background:var(--sage-light);color:var(--sage-dark);border:1px solid rgba(74,103,65,.25)}
-.prod-pill.new{background:var(--terra-light);color:var(--terra);border:1px solid rgba(168,92,54,.25)}
-.sources-list{font-size:11px;color:var(--ink-mid);line-height:1.6}
-.sources-list div{padding:3px 0;border-bottom:1px solid var(--border-light)}
-.sources-list div:last-child{border:none}
+/* mecanismos: contexto, mecanismo, resultado */
+.cmo{margin-top:20px}
+.cmo-cab{display:none}
+.cmo-linha{--c:var(--tinta-2);display:grid;grid-template-columns:minmax(0,1fr);gap:8px 22px;padding:14px 0 14px 15px;border-left:4px solid var(--c);border-bottom:1px solid var(--linha)}
+.cmo-linha:first-of-type{border-top:1px solid var(--linha)}
+.cmo-rot{display:block;font:600 11px/1.5 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-3)}
+.cmo-c,.cmo-r{font:400 14.5px/1.5 var(--ui)}
+.cmo-m{font:italic 500 16.5px/1.38 var(--titulo)}
+.cmo-v{display:inline-block}
+.cmo-v::first-letter{text-transform:uppercase}
+.cmo-linha.c-alta{--c:var(--alta)}.cmo-linha.c-moderada{--c:var(--moderada)}.cmo-linha.c-baixa{--c:var(--baixa)}
+.cmo-linha .registro{grid-column:1/-1;margin-top:6px}
 
-/* === FOOTER === */
-.footer{max-width:1100px;margin:24px auto 0;padding:16px 24px;border-top:1px solid var(--border);font-size:10px;color:var(--ink-light);line-height:1.7}
+/* vale aqui? quatro perguntas */
+.vale{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.vale-c{border:1px solid var(--linha);border-radius:4px;padding:15px 16px 14px;background:#FCFAF5}
+.vale-q{display:flex;gap:11px;font:500 15.5px/1.4 var(--titulo)}
+.vale-n{flex:none;width:23px;height:23px;border:1px solid var(--sepia);border-radius:3px;color:var(--sepia);display:grid;place-items:center;font:600 12px/1 var(--ui)}
+.vale-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.vale-cont{font:400 12.5px/1.4 var(--ui);color:var(--tinta-3);margin-top:10px}
+.vale-fora{margin-top:14px;font:400 13.5px/1.9 var(--ui);color:var(--tinta-2)}
+
+/* cuidados (máximas) */
+.cuidados{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px 34px}
+.cuidados > li{border-left:2px solid var(--sepia);padding:1px 0 1px 13px;font:400 16px/1.5 var(--titulo)}
+
+/* fontes */
+.definicoes{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px 18px;font:400 14px/1.55 var(--ui);max-width:74ch}
+.definicoes dt{font:600 11px/1.9 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-3)}
+.definicoes dd::first-letter{text-transform:uppercase}
+.definicoes dd{margin-bottom:8px}
+.triagem{margin-top:10px;display:grid;gap:9px;font:400 13.5px/1.5 var(--ui);max-width:74ch}
+.triagem > li{display:grid;gap:1px}
+.triagem b{font:500 12.5px/1.5 var(--mono)}
+.triagem span{color:var(--tinta-2)}
+.rolagem{overflow-x:auto;margin-top:12px;border:1px solid var(--linha);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:560px;font:400 13.5px/1.45 var(--ui)}
+th{font:600 11px/1.3 var(--ui);letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--tinta-2);background:#F7F4EE;border-bottom:1.5px solid var(--tinta);padding:9px 11px;white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid var(--linha);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td.num small{display:block;font-size:11.5px;color:var(--tinta-3);white-space:normal;text-align:right;max-width:17em;margin-left:auto}
+td .cod,td.cod{font:500 12px/1.5 var(--mono);white-space:nowrap}
+td small{color:var(--tinta-3)}
+table.locais{min-width:420px}
+table.locais td{padding:7px 11px}
+table.locais td small{display:block;font-size:11.5px;line-height:1.4}
+table.locais td.num{white-space:normal;min-width:9.5em}
+table.locais td.num small{display:inline;margin-left:6px;max-width:none}
+tr.grupo th{background:var(--papel);border-bottom:1px solid var(--linha);border-top:1.5px solid var(--tinta);text-transform:none;letter-spacing:0;white-space:normal;font:600 13px/1.4 var(--ui);color:var(--tinta);padding:10px 11px 8px}
+tbody:first-of-type tr.grupo th{border-top:0}
+tr.grupo small{display:block;font:400 12px/1.4 var(--ui);color:var(--tinta-3);margin-top:2px}
+
+/* ficha da ponta */
+.ficha-doc{border:1px solid var(--linha);border-top:4px solid var(--sepia);border-radius:4px;background:#FCFAF5;padding:20px clamp(16px,3vw,30px) 24px;margin-top:18px;max-width:730px}
+.ficha-doc h2{margin-top:8px}
+.ficha-doc h3{font:600 11.5px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--sepia);margin-top:26px;scroll-margin-top:64px}
+.ficha-frase{font:400 clamp(17.5px,1.8vw,19.5px)/1.6 var(--titulo);margin-top:8px;max-width:60ch}
+.ficha-lista{margin-top:11px;display:grid;gap:13px}
+.ficha-lista > li{position:relative;padding-left:27px;font:400 16px/1.62 var(--titulo);max-width:62ch}
+.ficha-lista > li::before{content:"";position:absolute;left:0;top:.36em;width:13px;height:13px;border:1.5px solid var(--sepia);border-radius:2px}
+.ficha-lista.nao-sabe > li::before{border-style:dashed;border-color:var(--tinta-2)}
+.ficha-doc .simples{font:400 15px/1.6 var(--ui);margin-top:8px}
+
+/* sobre */
+.sobre-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 30px;align-items:start;margin-top:20px}
+.sobre-grade figure{line-height:0}
+.sobre-grade img{height:196px;width:auto;display:block}
+.sobre-texto p{font:400 15px/1.65 var(--ui);max-width:66ch}
+.sobre-texto p + p{margin-top:11px}
+.sobre-texto b{font-weight:600}
+
+/* núcleo de evidência (coluna da direita) */
+.nucleo{min-width:0;font:400 13.5px/1.5 var(--ui)}
+.nucleo-num{font:600 21px/1.25 var(--titulo);margin-top:6px;letter-spacing:-.005em}
+.nucleo-frase{color:var(--tinta-2);margin-top:6px;max-width:44ch}
+.mapa-caixa{margin-top:14px;background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:13px 14px 13px}
+.mapa{display:grid;gap:7px}
+.mapa-linha{display:grid;grid-template-columns:26px minmax(0,1fr);gap:9px;align-items:start}
+.mapa-num{font:italic 500 13.5px/23px var(--titulo);color:var(--sepia);text-align:right}
+.mapa-tiles{display:flex;flex-wrap:wrap;gap:4px}
+.tile{appearance:none;padding:0;width:23px;height:23px;border-radius:3px;border:1.5px solid var(--ct);background:linear-gradient(to top,var(--c) var(--n),var(--papel) var(--n));cursor:pointer;transition:opacity .15s,transform .1s}
+.tile:hover{transform:translateY(-1px)}
+.tile.lacuna{border:1.5px dashed var(--tinta-2);background:transparent;margin-left:5px}
+.tile.lacuna + .tile.lacuna{margin-left:0}
+.tile.fora{opacity:.26}
+.tile.ativo{outline:2px solid var(--tinta);outline-offset:2px}
+.mapa-nota{margin-top:11px;color:var(--tinta-2);font-size:12.5px;line-height:1.45}
+.legenda{margin-top:12px;padding-top:11px;border-top:1px solid var(--linha);display:grid;gap:8px}
+.legenda > li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;font-size:12.5px;line-height:1.42;color:var(--tinta-2)}
+.legenda .nivel{width:10px;height:15px;margin-top:2px;border-width:1.5px;border-radius:2px;color:var(--ct);background:linear-gradient(to top,var(--c) var(--n),transparent var(--n))}
+.legenda b{font-weight:600;color:var(--tinta)}
+.conferencia{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--tinta-2)}
+
+/* rodapé */
+.rodape{background:var(--verde);color:#DCE3DA;font:400 13.5px/1.55 var(--ui)}
+.rodape-in{max-width:var(--largura);margin:0 auto;padding:30px var(--calha) 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px 40px}
+.rodape h2{font:600 11px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:#AFC0B0;margin:0 0 8px;max-width:none}
+.rodape .marca b{font-size:19px;color:#F1EDE4}
+.rodape p{max-width:46ch}
+.rodape li + li{margin-top:5px}
+.rodape-fim{grid-column:1/-1;border-top:1px solid rgba(241,237,228,.2);padding-top:14px;font-size:12.5px;color:#BFCBBF}
+.rodape-fim p{max-width:none}
+
+@media (max-width:639px){
+  .marca span{display:none}
+  .claudia{display:none}
+  .cab-in{grid-template-columns:minmax(0,1fr)}
+  .formas-nota{display:none}
+  .formas{display:grid;grid-template-columns:1fr 1fr;gap:0 6px;align-items:stretch}
+  .forma{padding:9px 10px 10px}
+}
+@media (max-width:899px){
+  .trilho{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:4px;overflow-x:auto;background:var(--mesa);margin:-22px calc(-1*var(--calha)) 0;padding:9px var(--calha);border-bottom:1px solid var(--linha);scrollbar-width:none}
+  .trilho::-webkit-scrollbar{display:none}
+  .tr-etapas{display:flex;gap:4px;margin:0 6px}
+  .tr-etapas::before{display:none}
+  .tr-etapas a{padding:0}
+  .tr-nome{display:none}
+  .tr-simples{flex:none;padding:6px 11px;border:1px solid var(--linha);border-radius:999px;background:var(--papel);white-space:nowrap;font-size:13px}
+  .tr-simples::before{content:none}
+  .tr-simples[aria-current="true"]{border-color:var(--sepia)}
+}
+@media (min-width:700px){
+  .cmo{margin-top:0}
+  .cmo-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr) 104px;gap:26px;margin-top:24px;padding:0 0 9px 19px;font:600 11px/1.3 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tinta-3)}
+  .cmo-linha{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr) 104px;gap:8px 26px;align-items:center}
+  .cmo-rot{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .cmo-c,.cmo-m{position:relative}
+  .cmo-c::after,.cmo-m::after{content:"\2192";position:absolute;right:-21px;top:50%;transform:translateY(-52%);font:400 14px/1 var(--ui);color:var(--tinta-3)}
+  .cmo-t{justify-self:end}
+  .vale{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cuidados{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .definicoes{grid-template-columns:150px minmax(0,1fr)}
+  .definicoes dd{margin-bottom:6px}
+  .triagem > li{grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:16px}
+  .sobre-grade{grid-template-columns:auto minmax(0,1fr)}
+  .rodape-in{grid-template-columns:1.25fr 1fr 1fr}
+}
+@media (min-width:900px){
+  .corpo{grid-template-columns:186px minmax(0,1fr)}
+  .trilho{position:sticky;top:18px}
+  .nucleo{grid-column:2}
+}
+@media (min-width:1180px){
+  .corpo{grid-template-columns:186px minmax(0,1fr) 312px}
+  .nucleo{grid-column:3;position:sticky;top:18px;max-height:calc(100vh - 36px);overflow-y:auto;scrollbar-width:thin;padding-right:2px}
+}
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
-<!-- TOP BAR (gov.br style) -->
-<div class="topbar">
-<div class="topbar-left">
-<span class="topbar-logo">Cláudia</span>
-<span class="topbar-sep"></span>
-<span class="topbar-label">Evidência para Políticas Públicas</span>
-</div>
-<div class="topbar-right">
-<a href="#sobre">Sobre</a>
-<a href="#metodologia">Metodologia</a>
-<a href="#fontes">Fontes</a>
-</div>
-</div>
+<header class="faixa">
+  <div class="faixa-in">
+    <a class="marca" href="#resposta" aria-label="Cláudia de Públicas, início do parecer">
+      <svg width="21" height="25" viewBox="0 0 24 28" aria-hidden="true"><rect x="1" y="1" width="22" height="26" rx="3" fill="#FFFEFB"/><rect x="4.5" y="4.6" width="15" height="3.8" rx="1" fill="#4A6741"/><rect x="4.5" y="9.7" width="15" height="3.8" rx="1" fill="#C0902F"/><rect x="4.5" y="14.8" width="15" height="3.8" rx="1" fill="#B5562F"/><rect x="4.5" y="19.9" width="15" height="3.8" rx="1" fill="#D5C9B6"/></svg>
+      <b>Cláudia de Públicas</b>
+      <span>Evidência para quem decide e para quem aplica</span>
+    </a>
+    <span class="aviso">Protótipo de pesquisa. Não é um serviço oficial.</span>
+  </div>
+</header>
 
-<!-- HEADER -->
-<div class="header">
-<div class="header-img"><img src="claudia.png" alt="Cláudia das Públicas"></div>
-<div class="header-text">
-<h1>Cláudia das Públicas</h1>
-<p>Leio a evidência para quem decide na ponta. Cada afirmação vem com sua fonte e seu grau de confiança — e digo quando não sei.</p>
-<div class="conf-bar"><div class="c-alta"></div><div class="c-mod"></div><div class="c-baixa"></div><div class="c-nenh"></div></div>
-</div>
-</div>
-
-<!-- NARRATIVE -->
-<div class="narrative">
-<span class="narr-chip">Creche · Petrolina/PE</span>
-<div class="narr-title">Coordenadora Pedagógica, Secretaria Municipal de Educação</div>
-<div class="narr-where">Petrolina, PE · dados: IBGE, INEP, FNDE · sem dados internos da prefeitura</div>
-<p class="narr-snippet">Queremos ampliar creche em Petrolina. A meta do PNE é 50% de cobertura. Estamos perto, mas não sabemos quem está fora. Vale a pena abrir novas vagas?</p>
-</div>
-
-<!-- THREE-COLUMN LAYOUT -->
-<div class="main">
-
-<!-- PRODUCTS -->
-<div class="products">
-
-<!-- REALIST PRODUCTS (new) -->
-<div class="flap open" onclick="toggleFlap(this)">
-<div class="flap-head">
-<span class="flap-stage realista">realista</span>
-<span class="flap-name">Configuração Contexto–Mecanismo–Resultado</span>
-<span class="flap-arrow">&#9654;</span>
-</div>
-<div class="flap-body">
-<h3>O mecanismo: não é a creche — é o raciocínio da família</h3>
-<p>A creche oferece um recurso: um lugar seguro e regular para deixar a criança. Quando a família não tem alternativa de cuidado, esse recurso ativa um raciocínio: "posso trabalhar, posso estudar." É esse raciocínio — não a creche em si — que gera o resultado.</p>
-<div class="cmo">
-<div class="cmo-row"><span class="cmo-label c">C</span> Famílias sem alternativa de cuidado; mães fora do mercado por falta de vaga</div>
-<div class="cmo-row"><span class="cmo-label m">M</span> Recurso: vaga regular → Raciocínio: "posso trabalhar/estudar"</div>
-<div class="cmo-row"><span class="cmo-label r">R</span> ↑ emprego materno, ↑ renda, ↑ desenvolvimento infantil (contexto-dependente)</div>
-</div>
-<p>Esse mecanismo não é um interruptor — funciona como um dimmer. Quanto menor a alternativa de cuidado da família, mais forte a ativação. Por isso os ganhos se concentram nos mais vulneráveis <span class="ref r-mod">[A6·moderada]</span>.</p>
-<p style="font-size:12px;color:var(--ink-light)">Dalkin et al. (2015): M(Recurso) + C → M(Raciocínio) = R</p>
-</div>
+<div class="cabecalho">
+  <div class="cab-in">
+    <div class="cab-texto">
+      <p class="trilha">Pareceres<i aria-hidden="true">/</i><b>Creche em Petrolina (PE)</b></p>
+      <p class="sobretitulo">Parecer · novembro de 2026</p>
+      <h1>Petrolina (PE) deve ampliar vagas em creche (0 a 3 anos) para famílias de baixa renda?</h1>
+      <p class="subpergunta">O que esperar para as crianças e para as famílias, para quem, e com que confiança?</p>
+      <div class="meta-linha">
+        <p class="meta">Dados públicos (IBGE, INEP, FNDE); sem dados internos da prefeitura.</p>
+        <div class="carimbo" role="img" aria-label="Parecer e ficha conferidos com o núcleo de evidência em 27/11/2026. Resultado: aprovado."><b>Confere com o núcleo</b><span>fidelidade · 27 nov 2026 · aprovado</span></div>
+      </div>
+      <div class="formas" role="tablist" aria-label="Formas do mesmo núcleo">
+        <button type="button" class="forma" role="tab" id="aba-parecer" data-vista="parecer" aria-selected="true" aria-controls="parecer"><b>Parecer</b>para a gestão municipal</button>
+        <button type="button" class="forma" role="tab" id="aba-ficha" data-vista="ficha" aria-selected="false" aria-controls="ficha" tabindex="-1"><b>Ficha</b>para coordenadoras de creche</button>
+        <span class="formas-nota">A forma muda; o conteúdo e a confiança não mudam.</span>
+      </div>
+    </div>
+    <figure class="claudia"><img src="claudia.png" width="720" height="900" alt="Ilustração de Cláudia, servidora pública de crachá, segurando uma ficha com quatro faixas de cor."></figure>
+  </div>
 </div>
 
-<div class="flap" onclick="toggleFlap(this)">
-<div class="flap-head">
-<span class="flap-stage realista">j-pal</span>
-<span class="flap-name">Avaliação de Generalização</span>
-<span class="flap-arrow">&#9654;</span>
+<div class="corpo">
+  <nav class="trilho" data-vista="parecer" aria-label="Seções do parecer">
+<a class="tr-simples" href="#resposta">Resposta</a>
+<ol class="tr-etapas">
+<li><a href="#c1" aria-label="I. Definição e dimensão" title="I. Definição e dimensão"><span class="tr-num" aria-hidden="true">I</span><span class="tr-nome">Definição e dimensão</span></a></li>
+<li><a href="#c2" aria-label="II. Mobilização" title="II. Mobilização"><span class="tr-num" aria-hidden="true">II</span><span class="tr-nome">Mobilização</span></a></li>
+<li><a href="#c3" aria-label="III. Determinantes" title="III. Determinantes"><span class="tr-num" aria-hidden="true">III</span><span class="tr-nome">Determinantes</span></a></li>
+<li><a href="#c4" aria-label="IV. Solução" title="IV. Solução"><span class="tr-num" aria-hidden="true">IV</span><span class="tr-nome">Solução</span></a></li>
+<li><a href="#c5" aria-label="V. Justificativa" title="V. Justificativa"><span class="tr-num" aria-hidden="true">V</span><span class="tr-nome">Justificativa</span></a></li>
+<li><a href="#c6" aria-label="VI. Aprimoramento" title="VI. Aprimoramento"><span class="tr-num" aria-hidden="true">VI</span><span class="tr-nome">Aprimoramento</span></a></li>
+<li><a href="#c7" aria-label="VII. Certificação" title="VII. Certificação"><span class="tr-num" aria-hidden="true">VII</span><span class="tr-nome">Certificação</span></a></li>
+</ol>
+<a class="tr-simples" href="#mecanismos">Mecanismos</a>
+<a class="tr-simples" href="#vale-aqui">Vale em Petrolina?</a>
+<a class="tr-simples" href="#cuidados">Cuidados</a>
+<a class="tr-simples" href="#fontes">Fontes</a>
+<a class="tr-simples" href="#sobre">Sobre</a>
+  </nav>
+  <nav class="trilho" data-vista="ficha" aria-label="Seções da ficha" hidden>
+<a class="tr-simples" href="#ficha-1">O que a evidência diz, em uma frase</a>
+<a class="tr-simples" href="#ficha-2">O que observar na sua unidade</a>
+<a class="tr-simples" href="#ficha-3">O que a evidência ainda não sabe</a>
+<a class="tr-simples" href="#ficha-4">Para saber mais</a>
+<a class="tr-simples" href="#sobre">Sobre</a>
+  </nav>
+
+  <main id="conteudo">
+    <div class="vista" id="parecer" role="tabpanel" aria-labelledby="aba-parecer">
+<section class="sec resposta" id="resposta" data-espia>
+<p class="rotulo">Resposta</p>
+<p class="resposta-texto">Pelo Censo Escolar 2025, Petrolina já tem matrículas em creche equivalentes a cerca de 51,5% das crianças de 0 a 3 anos, em torno da meta de 50% do PNE; a pergunta deixa de ser só quantas vagas e passa a ser para quem <span class="cola"><button type="button" class="tag tag-moderada" data-id="A19" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A19, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A19·moderada</button>.</span> A melhor evidência brasileira não mostra efeito médio da creche nas notas do 3º ano, mas mostra menos faltas; os ganhos maiores aparecem para crianças sem outro cuidado e de famílias mais pobres <button type="button" class="tag tag-moderada" data-id="A8" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A8, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A8·moderada</button> <button type="button" class="tag tag-moderada" data-id="A9" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A9, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A9·moderada</button> <button type="button" class="tag tag-moderada" data-id="A1" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A1, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A1·moderada</button> <span class="cola"><button type="button" class="tag tag-moderada" data-id="A6" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A6, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A6·moderada</button>.</span> Novas vagas fazem mais sentido se forem para quem está na fila sem alternativa e se vierem com medida de qualidade; sem a fila, o custo por vaga e essa medida, o tamanho do ganho em Petrolina não pode ser estimado <button type="button" class="tag tag-lacuna" data-id="L1" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L1. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L1</button> <button type="button" class="tag tag-lacuna" data-id="L5" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L5. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L5</button> <button type="button" class="tag tag-lacuna" data-id="L6" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L6. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L6</button> <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L7" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L7. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L7</button>.</span></p>
+<p class="chave"><span class="k-alta"><i class="nivel n3" aria-hidden="true"></i>alta</span><span class="k-moderada"><i class="nivel n2" aria-hidden="true"></i>moderada</span><span class="k-baixa"><i class="nivel n1" aria-hidden="true"></i>baixa</span><span><i class="nivel n0" aria-hidden="true"></i>lacuna</span><span>Toque em uma marcação para ver o registro e a fonte.</span></p>
+</section>
+<section class="sec componente" id="c1" data-espia>
+<header class="comp-cab">
+<p class="rotulo etapa"><span class="tr-num" aria-hidden="true">I</span><span><span class="so-leitor">Componente I: </span>Definição e dimensão</span></p>
+<h2>matrículas em creche equivalem a cerca de 51,5% das crianças de 0 a 3 anos <button type="button" class="tag tag-moderada" data-id="A19" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A19, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A19·moderada</button></h2>
+<p class="guia">Qual é o problema, qual o seu tamanho, e quanto custa não agir?</p>
+</header>
+<div class="prosa">
+<p>Em 2022, Petrolina tinha 23.091 crianças de 0 a 3 anos: 5.525 com menos de 1 ano, 5.488 com 1, 5.850 com 2 e 6.228 com 3 <span class="cola"><button type="button" class="tag tag-alta" data-id="A18" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A18, confiança alta. Abrir registro."><i class="nivel n3" aria-hidden="true"></i>A18·alta</button>.</span></p>
+<p>No Censo Escolar 2025, Petrolina tem 11.900 matrículas em creche: 10.545 na rede municipal e 1.355 na rede privada. Isso equivale a cerca de 51,5% das 23.091 crianças de 0 a 3 anos, ou 45,7% só na rede pública, em torno da meta do PNE de 50%. As bases são de anos diferentes e contam matrículas, não crianças <span class="cola"><button type="button" class="tag tag-moderada" data-id="A19" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A19, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A19·moderada</button>.</span></p>
+<div class="falta"><span class="falta-rot">Falta</span><p>a fila e o perfil da demanda (renda, bairro). Com a cobertura perto da meta, saber quem está fora vale mais do que contar vagas. <span class="preencheria"><b>Preencheria:</b> cadastro da fila da Secretaria de Educação, cruzado com o CadÚnico <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L1" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L1. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L1</button>.</span></span></p></div>
+<div class="falta"><span class="falta-rot">Falta</span><p>Fundeb e Censo Escolar divergem sobre quantas vagas dependem de convênio. <span class="preencheria"><b>Preencheria:</b> lista de unidades conveniadas, com código INEP <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L9" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L9. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L9</button>.</span></span></p></div>
+<div class="falta"><span class="falta-rot">Falta</span><p>o custo de não agir; nenhuma fonte consultada o estima para o Brasil <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L2" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L2. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L2</button>.</span></p></div>
+<p class="conf-linha"><b>Confiança:</b> alta para a população; moderada para a cobertura.</p>
 </div>
-<div class="flap-body">
-<h3>Passo 1: teoria desagregada</h3>
-<p>Três mecanismos precisam funcionar juntos: (a) substituição de cuidado — a vaga precisa substituir um arranjo pior, não complementar um bom; (b) liberação de tempo — a mãe precisa estar fora do mercado por falta de opção, não por escolha; (c) qualidade do ambiente — a creche precisa oferecer estímulo que a criança não teria em casa.</p>
-<h3>Passo 2: condições locais</h3>
-<p>Cobertura em Petrolina: ~51,5% <span class="ref r-mod">[A19·moderada]</span>. Perto da meta. Mas não temos a fila <span class="gap">[L1]</span> — sem ela, não sabemos se quem está fora é quem mais ganharia. 30,3% das matrículas estão na zona rural; a evidência brasileira vem de creches urbanas do Rio <span class="gap">[L6]</span>.</p>
-<h3>Passo 3: evidência comportamental</h3>
-<p>Resposta a preço: forte evidência global de que demanda por cuidado preventivo é sensível a custo. No Rio, sorteio aumentou apenas 0,402 ano o uso efetivo <span class="ref r-alta">[A7·alta]</span> — a vaga existe mas parte não usa. Consistente com J-PAL: incentivos importam mais que oferta.</p>
-<h3>Passo 4: implementação</h3>
-<p>Fundeb e Censo Escolar divergem sobre convênios (74% vs 0%) <span class="ref r-baixa">[A20·baixa]</span>. Se a rede depende de convênios, qualidade precisa estar nos contratos. Evidência local boa: Projeto Nova Semente em Petrolina <span class="ref r-mod">[A22·moderada]</span>.</p>
-<p style="font-size:12px;color:var(--ink-light)">Bates & Glennerster / J-PAL (2017): framework de generalização em 4 passos</p>
+</section>
+<section class="sec componente" id="c2" data-espia>
+<header class="comp-cab">
+<p class="rotulo etapa"><span class="tr-num" aria-hidden="true">II</span><span><span class="so-leitor">Componente II: </span>Mobilização</span></p>
+<h2>os “20 mil em creches” do prefeito correspondem à educação infantil pública, não à creche <button type="button" class="tag tag-baixa" data-id="A21" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A21, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A21·baixa</button></h2>
+<p class="guia">Quem precisa concordar, e o que cada ator espera?</p>
+</header>
+<div class="prosa">
+<p>Em setembro de 2024, o prefeito, candidato à reeleição, prometeu 30 novas unidades entre escolas e creches em tempo integral e anunciou 2.720 vagas na rede municipal. Disse atender 20 mil crianças em creches; o Censo Escolar 2025 conta 11.900 matrículas em creche e 20.658 na educação infantil pública (creche e pré-escola), número mais próximo do citado <span class="cola"><button type="button" class="tag tag-baixa" data-id="A21" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A21, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A21·baixa</button>.</span> Antes de fixar metas, convém acertar com a Secretaria qual número é o oficial.</p>
+<div class="falta"><span class="falta-rot">Falta</span><p>mapeamento de atores: Secretaria de Educação, assistência social, unidades conveniadas, conselho tutelar e famílias da fila <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L3" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L3. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L3</button>.</span></p></div>
+<p class="conf-linha"><b>Confiança:</b> baixa (declarações de campanha, não verificadas).</p>
 </div>
+</section>
+<section class="sec componente" id="c3" data-espia>
+<header class="comp-cab">
+<p class="rotulo etapa"><span class="tr-num" aria-hidden="true">III</span><span><span class="so-leitor">Componente III: </span>Determinantes</span></p>
+<h2>o efeito depende do cuidado que a criança teria sem a vaga</h2>
+<p class="guia">Que causas explicam o problema aqui, e quais o programa alcança?</p>
+</header>
+<div class="prosa">
+<p><span class="entrada">Substituição de cuidado.</span> No experimento do Head Start, 31,5% do grupo de comparação frequentava outra pré-escola; o efeito compara dois tipos de cuidado, não cuidado contra nada <span class="cola"><button type="button" class="tag tag-moderada" data-id="A1" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A1, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A1·moderada</button>.</span> Na Índia, o ganho cognitivo foi de 0,4 desvio-padrão no conjunto e de 1,4 entre crianças sem nenhuma alternativa, sem erros-padrão na extração <span class="cola"><button type="button" class="tag tag-baixa" data-id="A2" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A2, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A2·baixa</button>.</span></p>
+<p><span class="entrada">Tempo das mães.</span> Em Nairóbi, vales de creche aumentaram o emprego materno em 0,074 sobre 0,489 e a renda mensal em 555 xelins sobre 2600 <span class="cola"><button type="button" class="tag tag-moderada" data-id="A3" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A3, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A3·moderada</button>.</span> No Rio, a renda domiciliar subiu 0,1 desvio-padrão aos 48 meses e o emprego dos avós, 0,2, sem erros-padrão <span class="cola"><button type="button" class="tag tag-baixa" data-id="A4" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A4, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A4·baixa</button>.</span></p>
+<div class="falta"><span class="falta-rot">Falta</span><p>a biblioteca de mecanismos do policy2 não tem modelo para creche <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L4" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L4. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L4</button>.</span></p></div>
+<p class="conf-linha"><b>Confiança:</b> moderada para os mecanismos; baixa para sua força em Petrolina.</p>
+</div>
+</section>
+<section class="sec componente" id="c4" data-espia>
+<header class="comp-cab">
+<p class="rotulo etapa"><span class="tr-num" aria-hidden="true">IV</span><span><span class="so-leitor">Componente IV: </span>Solução</span></p>
+<h2>priorizar quem não tem alternativa, e saber por onde passa a qualidade</h2>
+<p class="guia">A estratégia age sobre essas causas? Com que metas?</p>
+</header>
+<div class="prosa">
+<p><span class="entrada">Convênios.</span> As fontes divergem sobre o peso dos convênios. O Fundeb de 2024 classifica 7.092 matrículas em creche de Petrolina como conveniadas, 74,2% das 9.558 que financia; o Censo Escolar 2025 registra 10.545 na rede municipal e nenhuma em escolas privadas comunitárias ou filantrópicas. Pode ter havido mudança de vínculo das unidades ou diferença de classificação. Se parte relevante das vagas depende de convênios, as metas de qualidade precisam entrar neles <span class="cola"><button type="button" class="tag tag-baixa" data-id="A20" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A20, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A20·baixa</button>.</span></p>
+<p><span class="entrada">Focalização.</span> Os ganhos se concentram nas crianças mais vulneráveis: em Oslo, nos filhos de mães menos escolarizadas e de baixa renda; na Argentina, em municípios mais pobres; no Uruguai, em famílias mais vulneráveis <span class="cola"><button type="button" class="tag tag-moderada" data-id="A6" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A6, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A6·moderada</button>.</span> Isso favorece prioridade na fila por renda e por ausência de outro cuidado.</p>
+<p><span class="entrada">Qualidade.</span> No Chile, salas-cuna públicas melhoraram a motricidade fina (0,366 desvio-padrão) e a alimentação (0,559), mas pioraram a interação com adultos (-0,422) e a memória (-0,286) <span class="cola"><button type="button" class="tag tag-baixa" data-id="A5" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A5, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A5·baixa</button>.</span></p>
+<p class="conf-linha"><b>Confiança:</b> moderada para focalização; baixa para o papel da qualidade e para o peso dos convênios.</p>
+</div>
+</section>
+<section class="sec componente" id="c5" data-espia>
+<header class="comp-cab">
+<p class="rotulo etapa"><span class="tr-num" aria-hidden="true">V</span><span><span class="so-leitor">Componente V: </span>Justificativa</span></p>
+<h2>no Rio, efeito nulo no 3º ano (-0,002 em matemática) e menos faltas; em Petrolina, não estimado <button type="button" class="tag tag-moderada" data-id="A8" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A8, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A8·moderada</button></h2>
+<p class="guia">Quanto impacto esperar aqui, e a que custo?</p>
+</header>
+<div class="prosa">
+<p><span class="entrada">A vaga muda pouco o uso.</span> No Rio, ganhar o sorteio aumentou em 0,402 ano o tempo em creche entre 0 e 4 anos <span class="cola"><button type="button" class="tag tag-alta" data-id="A7" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A7, confiança alta. Abrir registro."><i class="nivel n3" aria-hidden="true"></i>A7·alta</button>.</span></p>
+<p><span class="entrada">Aprendizagem no 3º ano: sem efeito.</span> Matemática -0,002 (erro-padrão 0,023), português 0,021 (erro-padrão 0,025), com perda de amostra de 0,36 <span class="cola"><button type="button" class="tag tag-moderada" data-id="A8" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A8, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A8·moderada</button>.</span></p>
+<p><span class="entrada">Frequência: menos faltas.</span> Redução de 0,763 dia por ano aos 4 anos, sobre média de 4,73; aos 12 anos, 0,736 dia (p = 0,069) <span class="cola"><button type="button" class="tag tag-moderada" data-id="A9" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A9, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A9·moderada</button>.</span></p>
+<p><span class="entrada">Subgrupos e saúde, com cautela.</span> Meninos: notas aos 7 anos 0,074 desvio-padrão maiores <span class="cola"><button type="button" class="tag tag-baixa" data-id="A10" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A10, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A10·baixa</button>.</span> Aos 48 meses, altura-para-idade 0,16, peso-para-idade 0,2 e índice cognitivo 0,07, sem erros-padrão <span class="cola"><button type="button" class="tag tag-baixa" data-id="A11" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A11, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A11·baixa</button>.</span></p>
+<p><span class="entrada">Outros contextos.</span> Em Moçambique rural, pré-escola de 3 a 5 anos: cognição 0,37 desvio-padrão e matrícula no fundamental 0,212 maior, sobre 0,73 <span class="cola"><button type="button" class="tag tag-moderada" data-id="A12" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A12, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A12·moderada</button>.</span> Na Colômbia, vocabulário 4,797 pontos maior (base 89,48) e desnutrição crônica 0,023 menor, com desenho mais fraco <span class="cola"><button type="button" class="tag tag-baixa" data-id="A13" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A13, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A13·baixa</button>.</span> No Head Start, o ganho cognitivo cai de 0,247 após 12 meses para 0,081 (erro-padrão 0,06) após 36 meses <span class="cola"><button type="button" class="tag tag-moderada" data-id="A14" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A14, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A14·moderada</button>.</span> Expansões no Uruguai, em Oslo e na Argentina mostram ganhos tardios: de 0,79 a 1,03 ano de estudo aos 15 anos; de 16% a 17% de um desvio-padrão em alfabetização; de 13% a 29% de um desvio-padrão em língua por ano de matrícula <span class="cola"><button type="button" class="tag tag-moderada" data-id="A15" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A15, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A15·moderada</button>.</span></p>
+<div class="falta"><span class="falta-rot">Falta</span><p>custo por vaga, pública e conveniada; sem ele não há custo-efetividade <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L5" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L5. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L5</button>.</span></p></div>
+<p><span class="entrada">Distância de contexto.</span> No Censo Escolar 2025, 30,3% das matrículas em creche de Petrolina estão na zona rural (3.606); os estudos brasileiros consultados vêm de creches urbanas do Rio de Janeiro <span class="cola"><button type="button" class="tag tag-alta" data-id="A23" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A23, confiança alta. Abrir registro."><i class="nivel n3" aria-hidden="true"></i>A23·alta</button>.</span></p>
+<div class="falta"><span class="falta-rot">Falta</span><p>projeção a Petrolina. A melhor evidência vem de creches públicas urbanas de uma capital <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L6" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L6. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L6</button>.</span></p></div>
+<p class="conf-linha"><b>Confiança:</b> moderada que o efeito médio de curto prazo na aprendizagem é pequeno; baixa sobre o tamanho dos ganhos em Petrolina.</p>
+</div>
+</section>
+<section class="sec componente" id="c6" data-espia>
+<header class="comp-cab">
+<p class="rotulo etapa"><span class="tr-num" aria-hidden="true">VI</span><span><span class="so-leitor">Componente VI: </span>Aprimoramento</span></p>
+<h2>acompanhar uso, frequência e qualidade, nas públicas e nas conveniadas</h2>
+<p class="guia">O que monitorar para corrigir o rumo?</p>
+</header>
+<div class="prosa">
+<p>Uso e frequência primeiro: no Rio, a vaga ganha virou apenas 0,402 ano a mais de creche, e as faltas responderam à vaga (0,763 dia por ano a menos aos 4 anos) <span class="cola"><button type="button" class="tag tag-moderada" data-id="A16" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A16, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A16·moderada</button>.</span></p>
+<p>Há evidência local sobre o que fazer dentro da creche. Em Petrolina, aulas de capoeira na educação infantil (Projeto Nova Semente), avaliadas com sorteio por turmas, elevaram o controle inibitório em 13% de um desvio-padrão e a memória de trabalho em 12%, com efeitos maiores para crianças do Bolsa Família <span class="cola"><button type="button" class="tag tag-moderada" data-id="A22" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A22, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A22·moderada</button>.</span></p>
+<p>Um primeiro indicador, grosseiro: o Censo Escolar 2025 conta 757 docentes de creche para 11.900 matrículas, cerca de 15,7 matrículas por docente. Conta pessoas, não turmas nem jornada, e não substitui a razão criança por adulto em sala <span class="cola"><button type="button" class="tag tag-baixa" data-id="A24" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A24, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A24·baixa</button>.</span></p>
+<div class="falta"><span class="falta-rot">Falta</span><p>instrumento de qualidade aplicado em creches públicas e conveniadas <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L7" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L7. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L7</button>.</span></p></div>
+<p class="conf-linha"><b>Confiança:</b> moderada.</p>
+</div>
+</section>
+<section class="sec componente" id="c7" data-espia>
+<header class="comp-cab">
+<p class="rotulo etapa"><span class="tr-num" aria-hidden="true">VII</span><span><span class="so-leitor">Componente VII: </span>Certificação</span></p>
+<h2>se houver fila, sortear as novas vagas permite saber se funcionou</h2>
+<p class="guia">Como saber, ao final, se o programa entregou?</p>
+</header>
+<div class="prosa">
+<p>Quando há fila, o sorteio de vagas permite avaliar o efeito com desenho experimental, como fez o Rio de Janeiro <span class="cola"><button type="button" class="tag tag-alta" data-id="A17" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A17, confiança alta. Abrir registro."><i class="nivel n3" aria-hidden="true"></i>A17·alta</button>.</span></p>
+<div class="falta"><span class="falta-rot">Falta</span><p>chave de ligação entre a fila, o Censo Escolar e as avaliações de aprendizagem <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L8" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L8. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L8</button>.</span></p></div>
+<p class="conf-linha"><b>Confiança:</b> alta para o desenho; depende dos dados para a execução.</p>
+</div>
+</section>
+
+      <section class="sec" id="mecanismos" data-espia>
+        <p class="rotulo">Leitura realista</p>
+        <h2>Seis configurações de contexto, mecanismo e resultado</h2>
+        <p class="apoio">A revisão realista pergunta o que funciona, para quem, em que circunstâncias e por quê (Pawson e Tilley, 1997). No núcleo, seis afirmações já trazem essa leitura. A cor da margem é a confiança de cada uma.</p>
+        <div class="cmo-cab" aria-hidden="true"><span>Contexto</span><span>Mecanismo</span><span>Resultado</span><span></span></div>
+        <ol class="cmo">
+<li class="cmo-linha c-moderada"><div class="cmo-c"><span class="cmo-rot">Contexto</span><span class="cmo-v">oferta alternativa de cuidado próxima</span></div><div class="cmo-m"><span class="cmo-rot">Mecanismo</span><span class="cmo-v">substituição de cuidado</span></div><div class="cmo-r"><span class="cmo-rot">Resultado</span><span class="cmo-v">efeito médio menor quando a alternativa é boa</span></div><div class="cmo-t"><button type="button" class="tag tag-moderada" data-id="A1" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A1, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A1·moderada</button></div></li>
+<li class="cmo-linha c-baixa"><div class="cmo-c"><span class="cmo-rot">Contexto</span><span class="cmo-v">crianças sem alternativa de cuidado</span></div><div class="cmo-m"><span class="cmo-rot">Mecanismo</span><span class="cmo-v">estímulo que não existiria em casa</span></div><div class="cmo-r"><span class="cmo-rot">Resultado</span><span class="cmo-v">efeito maior</span></div><div class="cmo-t"><button type="button" class="tag tag-baixa" data-id="A2" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A2, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A2·baixa</button></div></li>
+<li class="cmo-linha c-moderada"><div class="cmo-c"><span class="cmo-rot">Contexto</span><span class="cmo-v">mães pobres urbanas sem cuidado para os filhos</span></div><div class="cmo-m"><span class="cmo-rot">Mecanismo</span><span class="cmo-v">tempo liberado para trabalho remunerado</span></div><div class="cmo-r"><span class="cmo-rot">Resultado</span><span class="cmo-v">mais emprego e renda das mães</span></div><div class="cmo-t"><button type="button" class="tag tag-moderada" data-id="A3" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A3, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A3·moderada</button></div></li>
+<li class="cmo-linha c-baixa"><div class="cmo-c"><span class="cmo-rot">Contexto</span><span class="cmo-v">famílias de baixa renda no Rio</span></div><div class="cmo-m"><span class="cmo-rot">Mecanismo</span><span class="cmo-v">tempo liberado de mães e avós</span></div><div class="cmo-r"><span class="cmo-rot">Resultado</span><span class="cmo-v">mais renda no domicílio</span></div><div class="cmo-t"><button type="button" class="tag tag-baixa" data-id="A4" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A4, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A4·baixa</button></div></li>
+<li class="cmo-linha c-baixa"><div class="cmo-c"><span class="cmo-rot">Contexto</span><span class="cmo-v">bebês em creche pública de qualidade variável</span></div><div class="cmo-m"><span class="cmo-rot">Mecanismo</span><span class="cmo-v">menos interação individual com adulto</span></div><div class="cmo-r"><span class="cmo-rot">Resultado</span><span class="cmo-v">ganhos motores, perdas em interação e memória</span></div><div class="cmo-t"><button type="button" class="tag tag-baixa" data-id="A5" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A5, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A5·baixa</button></div></li>
+<li class="cmo-linha c-moderada"><div class="cmo-c"><span class="cmo-rot">Contexto</span><span class="cmo-v">famílias com menos recursos em casa</span></div><div class="cmo-m"><span class="cmo-rot">Mecanismo</span><span class="cmo-v">a creche compensa estímulos que faltam em casa</span></div><div class="cmo-r"><span class="cmo-rot">Resultado</span><span class="cmo-v">efeitos maiores</span></div><div class="cmo-t"><button type="button" class="tag tag-moderada" data-id="A6" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A6, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A6·moderada</button></div></li>
+        </ol>
+<div class="falta"><span class="falta-rot">Falta</span><p>A biblioteca de mecanismos do policy2 não tem modelo para creche; os elos cuidado → desenvolvimento e cuidado → emprego materno não estão mapeados. <span class="preencheria"><b>Preencheria:</b> um modelo de mecanismo para cuidado infantil em centros, com referências graduadas</span> <button type="button" class="tag tag-lacuna" data-id="L4" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L4. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L4</button></p></div>
+      </section>
+
+      <section class="sec" id="vale-aqui" data-espia>
+        <p class="rotulo">Generalização</p>
+        <h2>Vale em Petrolina? As mesmas afirmações em quatro perguntas</h2>
+        <p class="apoio">O framework de generalização do J-PAL (Bates e Glennerster, 2017) divide a dúvida sobre transportar um resultado em quatro perguntas. Cada afirmação e cada lacuna do núcleo aparece uma vez, na pergunta a que mais responde. Nenhuma afirmação nova entra.</p>
+        <p class="apoio">Esta distribuição é uma leitura feita para esta página e ainda não passou por verificação própria.</p>
+        <ol class="vale">
+<li class="vale-c"><p class="vale-q"><span class="vale-n" aria-hidden="true">1</span><span>Qual é a teoria por trás do programa, passo a passo?</span></p><p class="vale-tags"><button type="button" class="tag tag-moderada" data-id="A1" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A1, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A1·moderada</button><button type="button" class="tag tag-moderada" data-id="A3" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A3, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A3·moderada</button><button type="button" class="tag tag-moderada" data-id="A6" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A6, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A6·moderada</button><button type="button" class="tag tag-baixa" data-id="A2" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A2, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A2·baixa</button><button type="button" class="tag tag-baixa" data-id="A4" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A4, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A4·baixa</button><button type="button" class="tag tag-baixa" data-id="A5" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A5, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A5·baixa</button><button type="button" class="tag tag-lacuna" data-id="L4" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L4. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L4</button></p><p class="vale-cont">6 afirmações, 1 lacuna</p></li>
+<li class="vale-c"><p class="vale-q"><span class="vale-n" aria-hidden="true">2</span><span>As condições locais valem para essa teoria?</span></p><p class="vale-tags"><button type="button" class="tag tag-alta" data-id="A18" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A18, confiança alta. Abrir registro."><i class="nivel n3" aria-hidden="true"></i>A18·alta</button><button type="button" class="tag tag-alta" data-id="A23" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A23, confiança alta. Abrir registro."><i class="nivel n3" aria-hidden="true"></i>A23·alta</button><button type="button" class="tag tag-moderada" data-id="A19" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A19, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A19·moderada</button><button type="button" class="tag tag-baixa" data-id="A20" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A20, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A20·baixa</button><button type="button" class="tag tag-lacuna" data-id="L1" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L1. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L1</button><button type="button" class="tag tag-lacuna" data-id="L6" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L6. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L6</button><button type="button" class="tag tag-lacuna" data-id="L9" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L9. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L9</button></p><p class="vale-cont">4 afirmações, 3 lacunas</p></li>
+<li class="vale-c"><p class="vale-q"><span class="vale-n" aria-hidden="true">3</span><span>Quão forte é a evidência da mudança de comportamento que o programa exige?</span></p><p class="vale-tags"><button type="button" class="tag tag-alta" data-id="A7" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A7, confiança alta. Abrir registro."><i class="nivel n3" aria-hidden="true"></i>A7·alta</button><button type="button" class="tag tag-moderada" data-id="A8" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A8, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A8·moderada</button><button type="button" class="tag tag-moderada" data-id="A9" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A9, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A9·moderada</button><button type="button" class="tag tag-moderada" data-id="A12" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A12, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A12·moderada</button><button type="button" class="tag tag-moderada" data-id="A14" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A14, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A14·moderada</button><button type="button" class="tag tag-moderada" data-id="A15" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A15, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A15·moderada</button><button type="button" class="tag tag-baixa" data-id="A10" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A10, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A10·baixa</button><button type="button" class="tag tag-baixa" data-id="A11" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A11, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A11·baixa</button><button type="button" class="tag tag-baixa" data-id="A13" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A13, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A13·baixa</button></p><p class="vale-cont">9 afirmações, nenhuma lacuna</p></li>
+<li class="vale-c"><p class="vale-q"><span class="vale-n" aria-hidden="true">4</span><span>Há evidência de que a implementação pode ser bem feita?</span></p><p class="vale-tags"><button type="button" class="tag tag-alta" data-id="A17" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A17, confiança alta. Abrir registro."><i class="nivel n3" aria-hidden="true"></i>A17·alta</button><button type="button" class="tag tag-moderada" data-id="A16" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A16, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A16·moderada</button><button type="button" class="tag tag-moderada" data-id="A22" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A22, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A22·moderada</button><button type="button" class="tag tag-baixa" data-id="A24" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A24, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A24·baixa</button><button type="button" class="tag tag-lacuna" data-id="L7" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L7. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L7</button><button type="button" class="tag tag-lacuna" data-id="L8" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L8. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L8</button></p><p class="vale-cont">4 afirmações, 2 lacunas</p></li>
+        </ol>
+<p class="vale-fora">Ficam fora das quatro perguntas, porque tratam de mobilização e de custo: <button type="button" class="tag tag-baixa" data-id="A21" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A21, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A21·baixa</button> <button type="button" class="tag tag-lacuna" data-id="L2" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L2. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L2</button> <button type="button" class="tag tag-lacuna" data-id="L3" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L3. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L3</button> <button type="button" class="tag tag-lacuna" data-id="L5" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L5. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L5</button></p>
+      </section>
+
+      <section class="sec" id="cuidados" data-espia>
+        <p class="rotulo">Para usar com cuidado</p>
+        <h2>Cuidados na utilização de evidência</h2>
+        <ul class="cuidados">
+<li>Cláudia informa; quem decide é quem tem o mandato.</li>
+<li>Toda afirmação traz a sua fonte e o seu grau de confiança.</li>
+<li>Quando a evidência não basta, o parecer diz que não basta.</li>
+<li>Problemas antes de soluções: este parecer começa pela cobertura, não pela promessa.</li>
+<li>Quando duas fontes oficiais divergem, o parecer mostra as duas.</li>
+<li>Um resultado de outro contexto só vale aqui se o mecanismo também valer.</li>
+<li>Evidência usada para justificar uma decisão já tomada não é evidência.</li>
+        </ul>
+      </section>
+
+      <section class="sec" id="fontes" data-espia>
+        <p class="rotulo">Fontes</p>
+        <h2>De onde vem cada número</h2>
+        <h3>Contexto-alvo</h3>
+        <dl class="definicoes">
+<dt>População</dt><dd>crianças de 0 a 3 anos de Petrolina, com prioridade às de baixa renda</dd>
+<dt>Lugar</dt><dd>Petrolina (PE), município do sertão do São Francisco, 386.791 habitantes em 2022; creche majoritariamente na rede municipal segundo o Censo Escolar 2025, com parte relevante em zona rural</dd>
+<dt>Dados disponíveis</dt><dd>públicos: IBGE (Censo 2022), INEP (Sinopse Estatística do Censo Escolar 2025), FNDE (matrículas do Fundeb 2024), Lei do PNE, declarações do prefeito na imprensa; sem fila nem custo por vaga</dd>
+<dt>Pressupostos</dt><dd>população de 2022 comparada a matrículas de 2025; matrículas não são crianças: uma criança conta uma vez por matrícula</dd>
+        </dl>
+        <h3>Triagem dos estudos</h3>
+<p class="apoio">9 registros de estudo entraram. 7 itens ficaram de fora, cada um com o motivo anotado.</p>
+<ul class="triagem">
+<li><b>PREKA.alderman2006_1</b><span>choque nutricional por guerra e seca; não avalia oferta de cuidado (rótulo de programa errado na extração)</span></li>
+<li><b>PREKA.lochner2006_1</b><span>crédito às famílias, não oferta de creche</span></li>
+<li><b>PREKA.shapiro2008_1</b><span>televisão na pré-escola, não oferta de creche</span></li>
+<li><b>PREKA.griffen2018_1</b><span>modelo estrutural com uma estimativa; fora do escopo do MVP</span></li>
+<li><b>Head Start, quase-experimentos de longo prazo (barr, bayley, carneiro, currie, deming, garces, haan, johnson, ludwig)</b><span>pré-escola de 3 a 4 anos nos EUA, décadas de 1960 a 1990; MVP usa só o experimento (kline2016)</span></li>
+<li><b>PREKA.bitler2014_*, gelber2013_1, walters2015_1</b><span>mesmo experimento do Head Start de kline2016; evitar dupla contagem</span></li>
+<li><b>PREKA.cattan2022_1</b><span>Sure Start (Reino Unido), centros de apoio às famílias, não vaga em creche</span></li>
+</ul>
+        <h3>Estudos e registros usados</h3>
+        <div class="rolagem">
+<table>
+<thead><tr><th scope="col">Estudo (chave no policy2)</th><th scope="col">Desenho</th><th scope="col">País</th></tr></thead>
+<tbody>
+<tr><td>Carneiro et al. (2021), creches municipais do Rio (<span class="cod">PREKA.bettinger2021_1</span>)</td><td>experimento (sorteio)</td><td>Brasil</td></tr>
+<tr><td>Attanasio et al. (2022), creches municipais do Rio, working paper (<span class="cod">PREKA.attanasio2022_1</span>)</td><td>experimento (sorteio)</td><td>Brasil</td></tr>
+<tr><td>Noboa-Hidalgo e Urzúa (2012), salas-cuna JUNJI (<span class="cod">PREKA.noboa2012_1</span>)</td><td>variável instrumental</td><td>Chile</td></tr>
+<tr><td>Bernal e Fernández (2013); Bernal et al. (2009), Hogares Comunitarios (<span class="cod">PREKA.bernal2013_1</span>, <span class="cod">PREKA.puma2009_1</span>)</td><td>pareamento</td><td>Colômbia</td></tr>
+<tr><td>Clark et al. (2019), creche em Korogocho (<span class="cod">PREKA.rossin2019_1</span>)</td><td>experimento</td><td>Quênia</td></tr>
+<tr><td>Martinez, Naudeau e Pereira (2017), pré-escola comunitária (<span class="cod">PREKA.martinez2017_1</span>)</td><td>experimento</td><td>Moçambique</td></tr>
+<tr><td>Dean e Jayachandran (2020), Hippocampus Learning Centers (<span class="cod">PREKA.drange2020_1</span>)</td><td>experimento</td><td>Índia</td></tr>
+<tr><td>Kline e Walters (2016), Head Start (<span class="cod">PREKA.kline2016_1</span>)</td><td>experimento</td><td>EUA</td></tr>
+<tr><td>Plataforma Impacto: capoeira no Projeto Nova Semente, Petrolina (<span class="cod">P026</span>); creches em Oslo (<span class="cod">P001</span>); pré-escola no Uruguai (<span class="cod">P025</span>); educação infantil na Argentina (<span class="cod">P031</span>)</td><td>vários</td><td>Brasil, Noruega, Uruguai, Argentina</td></tr>
+</tbody>
+</table>
+        </div>
+        <h3>Dados de Petrolina</h3>
+        <p class="apoio">23 números públicos, consultados em 27/11/2026. Cada linha leva à fonte original. Não há dados internos da prefeitura.</p>
+        <div class="rolagem">
+<table class="locais">
+<thead><tr><th scope="col">Código</th><th scope="col">Indicador</th><th scope="col">Valor</th></tr></thead>
+<tbody>
+<tr class="grupo"><th colspan="3" scope="colgroup"><a href="https://apisidra.ibge.gov.br/values/t/9514/n6/2611101/v/93/p/2022/c2/6794/c287/all/f/n">IBGE, Censo Demográfico 2022, SIDRA tabela 9514</a> <small>2022</small></th></tr>
+<tr><td class="cod">M001</td><td>população residente com menos de 1 ano</td><td class="num">5.525<small>pessoas</small></td></tr>
+<tr><td class="cod">M002</td><td>população residente com 1 ano</td><td class="num">5.488<small>pessoas</small></td></tr>
+<tr><td class="cod">M003</td><td>população residente com 2 anos</td><td class="num">5.850<small>pessoas</small></td></tr>
+<tr><td class="cod">M004</td><td>população residente com 3 anos</td><td class="num">6.228<small>pessoas</small></td></tr>
+</tbody>
+<tbody>
+<tr class="grupo"><th colspan="3" scope="colgroup"><a href="https://www.gov.br/fnde/pt-br/acesso-a-informacao/acoes-e-programas/financiamento/fundeb/matriculas-da-educacao-basica/media/copy_of_PE.pdf">FNDE, Fundeb, matrículas da educação básica, Pernambuco</a> <small>Fundeb 2024 (documento de 29/04/2024; o ano do Censo Escolar não está impresso)</small></th></tr>
+<tr><td class="cod">M005</td><td>matrículas em creche integral, rede pública, consideradas no Fundeb</td><td class="num">1.341<small>matrículas</small></td></tr>
+<tr><td class="cod">M006</td><td>matrículas em creche parcial, rede pública, consideradas no Fundeb</td><td class="num">1.125<small>matrículas</small></td></tr>
+<tr><td class="cod">M007</td><td>matrículas em creche integral, rede conveniada, consideradas no Fundeb</td><td class="num">7.067<small>matrículas</small></td></tr>
+<tr><td class="cod">M008</td><td>matrículas em creche parcial, rede conveniada, consideradas no Fundeb</td><td class="num">25<small>matrículas</small></td></tr>
+<tr><td class="cod">M009</td><td>matrículas em pré-escola parcial, rede pública, consideradas no Fundeb</td><td class="num">9.392<small>matrículas</small></td></tr>
+<tr><td class="cod">M010</td><td>matrículas em pré-escola parcial, rede conveniada, consideradas no Fundeb</td><td class="num">73<small>matrículas</small></td></tr>
+</tbody>
+<tbody>
+<tr class="grupo"><th colspan="3" scope="colgroup"><a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13005.htm">Lei 13.005/2014, Anexo, Meta 1</a> <small>PNE 2014 (Lei 13.005/2014), até o fim da vigência</small></th></tr>
+<tr><td class="cod">M011</td><td>meta de atendimento em creche, crianças de até 3 anos</td><td class="num">50<small>% mínimo</small></td></tr>
+</tbody>
+<tbody>
+<tr class="grupo"><th colspan="3" scope="colgroup"><a href="https://www.folhape.com.br/colunistas/blogdafolha/eleicoes-petrolina-2024-simao-garante-que-vai-construir-30-escolas-e-creches-em-tempo-integral/46152/">Folha de Pernambuco, Blog da Folha, 11/09/2024 (declaração do prefeito candidato à reeleição)</a></th></tr>
+<tr><td class="cod">M012</td><td>novas unidades prometidas, entre escolas e creches em tempo integral<small>promessa de campanha, 11/09/2024, sem prazo</small></td><td class="num">30<small>unidades</small></td></tr>
+<tr><td class="cod">M013</td><td>ampliação de vagas na rede municipal anunciada<small>declaração de 11/09/2024</small></td><td class="num">2.720<small>vagas</small></td></tr>
+<tr><td class="cod">M014</td><td>crianças atendidas em creches, segundo o prefeito<small>declaração de 11/09/2024</small></td><td class="num">20.000<small>crianças (declaração, não verificada)</small></td></tr>
+</tbody>
+<tbody>
+<tr class="grupo"><th colspan="3" scope="colgroup"><a href="https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip">INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 1.10</a> <small>Censo Escolar 2025</small></th></tr>
+<tr><td class="cod">M015</td><td>matrículas em creche, total</td><td class="num">11.900<small>matrículas</small></td></tr>
+<tr><td class="cod">M016</td><td>matrículas em creche, rede pública municipal</td><td class="num">10.545<small>matrículas</small></td></tr>
+<tr><td class="cod">M017</td><td>matrículas em creche, rede privada</td><td class="num">1.355<small>matrículas</small></td></tr>
+<tr><td class="cod">M018</td><td>matrículas em creche, rede privada comunitária</td><td class="num">0<small>matrículas</small></td></tr>
+<tr><td class="cod">M019</td><td>matrículas em creche, rede privada filantrópica</td><td class="num">0<small>matrículas</small></td></tr>
+<tr><td class="cod">M020</td><td>matrículas em creche, zona rural</td><td class="num">3.606<small>matrículas</small></td></tr>
+</tbody>
+<tbody>
+<tr class="grupo"><th colspan="3" scope="colgroup"><a href="https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip">INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 2.10</a> <small>Censo Escolar 2025</small></th></tr>
+<tr><td class="cod">M021</td><td>docentes da creche, total</td><td class="num">757<small>docentes (pessoas, não turmas nem carga horária)</small></td></tr>
+</tbody>
+<tbody>
+<tr class="grupo"><th colspan="3" scope="colgroup"><a href="https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip">INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 1.8</a> <small>Censo Escolar 2025</small></th></tr>
+<tr><td class="cod">M022</td><td>matrículas na educação infantil, rede pública</td><td class="num">20.658<small>matrículas (creche e pré-escola)</small></td></tr>
+</tbody>
+<tbody>
+<tr class="grupo"><th colspan="3" scope="colgroup"><a href="https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip">INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 1.15</a> <small>Censo Escolar 2025</small></th></tr>
+<tr><td class="cod">M023</td><td>matrículas na pré-escola, total</td><td class="num">12.370<small>matrículas</small></td></tr>
+</tbody>
+</table>
+        </div>
+      </section>
+    </div>
+
+    <div class="vista" id="ficha" role="tabpanel" aria-labelledby="aba-ficha" hidden>
+      <section class="sec">
+        <p class="rotulo">Ficha, uma página</p>
+        <p class="apoio">Para quem aplica a política todos os dias. Palavras do dia a dia, e as mesmas marcações de confiança do parecer.</p>
+<article class="ficha-doc">
+<h2>Ficha para coordenadoras de creche em Petrolina, públicas e conveniadas</h2>
+<h3 id="ficha-1" data-espia>O que a evidência diz, em uma frase</h3>
+<p class="ficha-frase">A creche ajuda mais as crianças das famílias mais pobres e as que ficariam sem nenhum cuidado; no Rio de Janeiro, ela não mudou, em média, as notas no 3º ano, mas as crianças faltaram menos <button type="button" class="tag tag-moderada" data-id="A6" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A6, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A6·moderada</button> <button type="button" class="tag tag-moderada" data-id="A8" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A8, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A8·moderada</button> <span class="cola"><button type="button" class="tag tag-moderada" data-id="A9" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A9, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A9·moderada</button>.</span></p>
+<h3 id="ficha-2" data-espia>O que observar na sua unidade</h3>
+<ul class="ficha-lista">
+<li><span class="entrada">Quem está fora.</span> Em Petrolina, as matrículas em creche já equivalem a cerca de metade das crianças de 0 a 3 anos. Agora importa saber quem ainda espera: anote as famílias que procuram vaga e não conseguem <button type="button" class="tag tag-moderada" data-id="A19" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A19, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A19·moderada</button> <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L1" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L1. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L1</button>.</span></li>
+<li><span class="entrada">Unidades rurais.</span> Cerca de 30% das matrículas em creche de Petrolina estão na zona rural, e a evidência brasileira vem de creches urbanas. Se a sua unidade é rural, registre o que muda na rotina e na frequência <span class="cola"><button type="button" class="tag tag-alta" data-id="A23" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A23, confiança alta. Abrir registro."><i class="nivel n3" aria-hidden="true"></i>A23·alta</button>.</span></li>
+<li><span class="entrada">Faltas.</span> No Rio, as crianças com vaga faltaram cerca de 0,763 dia a menos por ano aos 4 anos. Conte as faltas todo mês e procure a família quando elas se acumulam <span class="cola"><button type="button" class="tag tag-moderada" data-id="A9" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A9, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A9·moderada</button>.</span></li>
+<li><span class="entrada">Quem desiste.</span> No Rio, ganhar a vaga rendeu, em média, só 0,4 ano a mais de creche. Anote quem não ocupa a vaga ou sai, e por quê <span class="cola"><button type="button" class="tag tag-alta" data-id="A7" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A7, confiança alta. Abrir registro."><i class="nivel n3" aria-hidden="true"></i>A7·alta</button>.</span></li>
+<li><span class="entrada">Conversa com os adultos.</span> Num estudo no Chile, bebês em creche ganharam em coordenação motora e alimentação, mas perderam em interação com adultos. A evidência é fraca, mas aponta um cuidado: cada bebê precisa de tempo de conversa individual com uma educadora <span class="cola"><button type="button" class="tag tag-baixa" data-id="A5" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A5, confiança baixa. Abrir registro."><i class="nivel n1" aria-hidden="true"></i>A5·baixa</button>.</span></li>
+<li><span class="entrada">Atividades que já funcionaram aqui.</span> Em Petrolina, aulas de capoeira na educação infantil melhoraram atenção e memória das crianças, mais ainda entre as do Bolsa Família <span class="cola"><button type="button" class="tag tag-moderada" data-id="A22" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A22, confiança moderada. Abrir registro."><i class="nivel n2" aria-hidden="true"></i>A22·moderada</button>.</span></li>
+</ul>
+<h3 id="ficha-3" data-espia>O que a evidência ainda não sabe</h3>
+<ul class="ficha-lista nao-sabe">
+<li>Se a qualidade das creches, públicas ou conveniadas, muda o efeito; ninguém mediu isso em Petrolina <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L7" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L7. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L7</button>.</span></li>
+<li>Quantas crianças esperam vaga e quem são elas <span class="cola"><button type="button" class="tag tag-lacuna" data-id="L1" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L1. Abrir registro."><i class="nivel n0" aria-hidden="true"></i>L1</button>.</span></li>
+</ul>
+<h3 id="ficha-4" data-espia>Para saber mais</h3>
+<p class="simples">O parecer completo para a gestão está em <code>parecer.md</code>, com fontes e graus de confiança.</p>
+</article>
+      </section>
+    </div>
+
+    <section class="sec" id="sobre" data-espia>
+      <p class="rotulo">Sobre</p>
+      <h2>Um núcleo de evidência, mais de uma forma</h2>
+      <div class="sobre-grade">
+        <figure><img src="claudia.png" width="720" height="900" alt="" loading="lazy"></figure>
+        <div class="sobre-texto">
+          <p>Cláudia de Públicas escreve revisões realistas de políticas públicas para mais de um público. Um núcleo guarda o que a evidência diz e com que confiança. Cada forma traduz esse núcleo para um público, e uma verificação confere se nenhum produto muda o que o núcleo diz.</p>
+          <p><b>O propósito é emancipatório.</b> Quem aplica a política decide todos os dias com muita discricionariedade, tema da literatura de burocracia de nível de rua (Lipsky; Gabriela Lotta). A ficha leva a essas pessoas a mesma evidência, com a mesma confiança, que o parecer leva à gestão. A aposta de que servidoras e servidores podem usar IA com método vem dos guias de prompts de Rafael Cardoso Sampaio e de Dalson Figueiredo Filho.</p>
+          <p>Esta página é um protótipo. Mostra o parecer e a ficha de novembro de 2026 sobre creche em Petrolina, sem consulta ao vivo ao acervo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="nucleo" aria-label="Núcleo de evidência">
+    <p class="rotulo">Núcleo de evidência</p>
+    <p class="nucleo-num">24 afirmações, 9 lacunas</p>
+    <p class="nucleo-frase">O parecer e a ficha só podem dizer o que está aqui. Toque em um quadro, ou em uma marcação do texto, para abrir o registro.</p>
+    <div class="mapa-caixa">
+      <div class="mapa" role="group" aria-label="Afirmações e lacunas por componente">
+<div class="mapa-linha"><span class="mapa-num" title="Definição e dimensão"><span class="so-leitor">Componente </span>I</span><span class="mapa-tiles"><button type="button" class="tile" data-id="A18" style="--c:var(--alta);--ct:var(--alta-tinta);--n:100%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A18, confiança alta" title="A18 · alta"></button><button type="button" class="tile" data-id="A19" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A19, confiança moderada" title="A19 · moderada"></button><button type="button" class="tile lacuna" data-id="L1" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L1" title="L1 · lacuna"></button><button type="button" class="tile lacuna" data-id="L2" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L2" title="L2 · lacuna"></button><button type="button" class="tile lacuna" data-id="L9" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L9" title="L9 · lacuna"></button></span></div>
+<div class="mapa-linha"><span class="mapa-num" title="Mobilização"><span class="so-leitor">Componente </span>II</span><span class="mapa-tiles"><button type="button" class="tile" data-id="A21" style="--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A21, confiança baixa" title="A21 · baixa"></button><button type="button" class="tile lacuna" data-id="L3" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L3" title="L3 · lacuna"></button></span></div>
+<div class="mapa-linha"><span class="mapa-num" title="Determinantes"><span class="so-leitor">Componente </span>III</span><span class="mapa-tiles"><button type="button" class="tile" data-id="A1" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A1, confiança moderada" title="A1 · moderada"></button><button type="button" class="tile" data-id="A3" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A3, confiança moderada" title="A3 · moderada"></button><button type="button" class="tile" data-id="A2" style="--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A2, confiança baixa" title="A2 · baixa"></button><button type="button" class="tile" data-id="A4" style="--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A4, confiança baixa" title="A4 · baixa"></button><button type="button" class="tile lacuna" data-id="L4" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L4" title="L4 · lacuna"></button></span></div>
+<div class="mapa-linha"><span class="mapa-num" title="Solução"><span class="so-leitor">Componente </span>IV</span><span class="mapa-tiles"><button type="button" class="tile" data-id="A6" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A6, confiança moderada" title="A6 · moderada"></button><button type="button" class="tile" data-id="A5" style="--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A5, confiança baixa" title="A5 · baixa"></button><button type="button" class="tile" data-id="A20" style="--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A20, confiança baixa" title="A20 · baixa"></button></span></div>
+<div class="mapa-linha"><span class="mapa-num" title="Justificativa"><span class="so-leitor">Componente </span>V</span><span class="mapa-tiles"><button type="button" class="tile" data-id="A7" style="--c:var(--alta);--ct:var(--alta-tinta);--n:100%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A7, confiança alta" title="A7 · alta"></button><button type="button" class="tile" data-id="A23" style="--c:var(--alta);--ct:var(--alta-tinta);--n:100%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A23, confiança alta" title="A23 · alta"></button><button type="button" class="tile" data-id="A8" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A8, confiança moderada" title="A8 · moderada"></button><button type="button" class="tile" data-id="A9" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A9, confiança moderada" title="A9 · moderada"></button><button type="button" class="tile" data-id="A12" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A12, confiança moderada" title="A12 · moderada"></button><button type="button" class="tile" data-id="A14" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A14, confiança moderada" title="A14 · moderada"></button><button type="button" class="tile" data-id="A15" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A15, confiança moderada" title="A15 · moderada"></button><button type="button" class="tile" data-id="A10" style="--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A10, confiança baixa" title="A10 · baixa"></button><button type="button" class="tile" data-id="A11" style="--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A11, confiança baixa" title="A11 · baixa"></button><button type="button" class="tile" data-id="A13" style="--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A13, confiança baixa" title="A13 · baixa"></button><button type="button" class="tile lacuna" data-id="L5" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L5" title="L5 · lacuna"></button><button type="button" class="tile lacuna" data-id="L6" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L6" title="L6 · lacuna"></button></span></div>
+<div class="mapa-linha"><span class="mapa-num" title="Aprimoramento"><span class="so-leitor">Componente </span>VI</span><span class="mapa-tiles"><button type="button" class="tile" data-id="A16" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A16, confiança moderada" title="A16 · moderada"></button><button type="button" class="tile" data-id="A22" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A22, confiança moderada" title="A22 · moderada"></button><button type="button" class="tile" data-id="A24" style="--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A24, confiança baixa" title="A24 · baixa"></button><button type="button" class="tile lacuna" data-id="L7" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L7" title="L7 · lacuna"></button></span></div>
+<div class="mapa-linha"><span class="mapa-num" title="Certificação"><span class="so-leitor">Componente </span>VII</span><span class="mapa-tiles"><button type="button" class="tile" data-id="A17" style="--c:var(--alta);--ct:var(--alta-tinta);--n:100%" aria-expanded="false" aria-controls="registro" aria-label="Afirmação A17, confiança alta" title="A17 · alta"></button><button type="button" class="tile lacuna" data-id="L8" aria-expanded="false" aria-controls="registro" aria-label="Lacuna L8" title="L8 · lacuna"></button></span></div>
+      </div>
+      <p class="mapa-nota" id="mapa-nota" aria-live="polite"></p>
+      <ul class="legenda">
+<li><i class="nivel" style="--c:var(--alta);--ct:var(--alta-tinta);--n:100%" aria-hidden="true"></i><span><b>Alta</b> (4): desenho aleatorizado ou igualmente crível, estimativa precisa, contexto próximo do alvo.</span></li>
+<li><i class="nivel" style="--c:var(--moderada);--ct:var(--moderada-tinta);--n:64%" aria-hidden="true"></i><span><b>Moderada</b> (11): desenho crível com contexto distante, ou contexto próximo com desenho mais fraco.</span></li>
+<li><i class="nivel" style="--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%" aria-hidden="true"></i><span><b>Baixa</b> (9): desenho fraco, amostra pequena, resultado de subgrupo ou sem erro-padrão.</span></li>
+<li><i class="nivel n0" style="--ct:var(--tinta-2)" aria-hidden="true"></i><span><b>Lacuna</b> (9): dado que falta. O registro diz o que preencheria.</span></li>
+      </ul>
+    </div>
+    <div class="registro" id="registro" tabindex="-1" role="region" aria-label="Registro no núcleo" hidden></div>
+    <p class="conferencia">Conferência de fidelidade de 27/11/2026: parecer com 33 marcações, ficha com 10, slides com 28. Resultado: aprovado. O deck de slides não aparece nesta página.</p>
+  </aside>
 </div>
 
-<!-- EXISTING PRODUCTS (from policy2) -->
-<div class="flap" onclick="toggleFlap(this)">
-<div class="flap-head">
-<span class="flap-stage formulacao">formulação</span>
-<span class="flap-name">Definição e dimensão do problema</span>
-<span class="flap-arrow">&#9654;</span>
-</div>
-<div class="flap-body">
-<p>Em 2022, Petrolina tinha 23.091 crianças de 0 a 3 anos <span class="ref r-alta">[A18·alta]</span>. No Censo Escolar 2025, 11.900 matrículas em creche: 10.545 na rede municipal e 1.355 privada. Cobertura: ~51,5% <span class="ref r-mod">[A19·moderada]</span>.</p>
-<p>A pergunta muda: não é quantas vagas faltam, e sim quem está fora. O prefeito citou "20 mil em creches" — o Censo conta 20.658 na educação infantil pública (creche + pré-escola), não só creche <span class="ref r-baixa">[A21·baixa]</span>.</p>
-<p>Falta: fila e perfil da demanda <span class="gap">[L1]</span>. Custo de não agir <span class="gap">[L2]</span>. Mapeamento de atores <span class="gap">[L3]</span>.</p>
-</div>
-</div>
+<footer class="rodape">
+  <div class="rodape-in">
+    <div>
+      <p class="marca"><svg width="21" height="25" viewBox="0 0 24 28" aria-hidden="true"><rect x="1" y="1" width="22" height="26" rx="3" fill="#FFFEFB"/><rect x="4.5" y="4.6" width="15" height="3.8" rx="1" fill="#4A6741"/><rect x="4.5" y="9.7" width="15" height="3.8" rx="1" fill="#C0902F"/><rect x="4.5" y="14.8" width="15" height="3.8" rx="1" fill="#B5562F"/><rect x="4.5" y="19.9" width="15" height="3.8" rx="1" fill="#D5C9B6"/></svg><b>Cláudia de Públicas</b></p>
+      <p style="margin-top:10px">Revisões realistas de políticas públicas, escritas para quem decide e para quem aplica.</p>
+    </div>
+    <div>
+      <h2>Método</h2>
+      <ul>
+        <li>Revisão realista: Pawson e Tilley (1997)</li>
+        <li>Sete componentes: Barros et al. (2019)</li>
+        <li>Generalização: Bates e Glennerster (2017)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Acervo deste parecer</h2>
+      <ul>
+        <li>Estudos de creche e pré-escola da pasta 032.PREKA do policy2</li>
+        <li>Registros da Plataforma Impacto</li>
+        <li>Dados públicos de IBGE, INEP e FNDE</li>
+      </ul>
+    </div>
+    <div class="rodape-fim"><p>Protótipo de pesquisa de Flávio Riva, 2026. Não é um serviço oficial e não fala por nenhum órgão público.</p></div>
+  </div>
+</footer>
 
-<div class="flap" onclick="toggleFlap(this)">
-<div class="flap-head">
-<span class="flap-stage projecao">projeção</span>
-<span class="flap-name">Base de evidências</span>
-<span class="flap-arrow">&#9654;</span>
-</div>
-<div class="flap-body">
-<p>Carneiro et al. (2021), Rio de Janeiro, experimento por sorteio: efeito nulo em aprendizagem 3º ano — matemática −0,002 (EP 0,023). Menos faltas: −0,763 dia/ano aos 4 anos <span class="ref r-mod">[A8·mod] [A9·mod]</span>.</p>
-<p>Clark et al. (2019), Nairóbi, experimento: emprego materno +0,074 sobre 0,489; renda +555 KES/mês sobre 2.600 <span class="ref r-mod">[A3·moderada]</span>.</p>
-<p>Subgrupos: na Índia, 0,4σ no conjunto vs 1,4σ sem alternativa <span class="ref r-baixa">[A2·baixa]</span>. Oslo/Argentina/Uruguai: efeitos nos mais pobres e menos escolarizados <span class="ref r-mod">[A6·moderada]</span>. Head Start: ganho cognitivo 0,247 aos 12 meses → 0,081 aos 36 meses <span class="ref r-mod">[A14·moderada]</span>.</p>
-<p>Falta: custo por vaga <span class="gap">[L5]</span>. Projeção a Petrolina <span class="gap">[L6]</span>. Modelo de mecanismo para creche <span class="gap">[L4]</span>.</p>
-</div>
-</div>
-
-<div class="flap" onclick="toggleFlap(this)">
-<div class="flap-head">
-<span class="flap-stage sintese">síntese</span>
-<span class="flap-name">Meta-análise e heterogeneidade</span>
-<span class="flap-arrow">&#9654;</span>
-</div>
-<div class="flap-body">
-<p>Efeito médio de curto prazo na aprendizagem: próximo de zero (Rio). Efeitos em frequência: negativos e consistentes. Emprego materno: positivos em múltiplos contextos. Desenvolvimento infantil: positivo, mas heterogêneo — maior nos sem alternativa.</p>
-<p>A heterogeneidade não é ruído — é o mecanismo falando. Onde a família tem alternativa de cuidado boa, a creche substitui algo bom por algo equivalente. Onde não tem, a creche é transformadora. Dalkin: o dimmer está no contexto, não na intervenção.</p>
-<p>Efeitos de longo prazo (Oslo, Uruguai, Argentina): 0,79–1,03 ano de estudo; 13%–29% σ em aprendizagem por ano de matrícula <span class="ref r-mod">[A15·moderada]</span>.</p>
-</div>
-</div>
-
-<div class="flap" onclick="toggleFlap(this)">
-<div class="flap-head">
-<span class="flap-stage implementacao">implementação</span>
-<span class="flap-name">Monitoramento e qualidade</span>
-<span class="flap-arrow">&#9654;</span>
-</div>
-<div class="flap-body">
-<p>No Rio, ganhar o sorteio aumentou apenas 0,402 ano o tempo em creche <span class="ref r-alta">[A7·alta]</span>. A vaga não garante o uso. Monitorar frequência é mais urgente do que abrir vagas.</p>
-<p>Evidência local: Projeto Nova Semente (capoeira na educação infantil), sorteio por turmas. Controle inibitório +13% σ; memória de trabalho +12% σ. Maiores para Bolsa Família <span class="ref r-mod">[A22·moderada]</span>.</p>
-<p>Indicador bruto: 757 docentes para 11.900 matrículas = 15,7 por docente <span class="ref r-baixa">[A24·baixa]</span>. Falta: instrumento de qualidade <span class="gap">[L7]</span>.</p>
-</div>
-</div>
-
-<div class="flap" onclick="toggleFlap(this)">
-<div class="flap-head">
-<span class="flap-stage desenho">desenho</span>
-<span class="flap-name">Focalização e convênios</span>
-<span class="flap-arrow">&#9654;</span>
-</div>
-<div class="flap-body">
-<p>Focalização: os ganhos se concentram nos mais vulneráveis <span class="ref r-mod">[A6·moderada]</span>. Prioridade na fila por renda e por ausência de outro cuidado faz sentido com a evidência.</p>
-<p>Convênios: Fundeb classifica 74,2% como conveniadas; Censo conta zero <span class="ref r-baixa">[A20·baixa]</span>. Se parte relevante depende de convênios, metas de qualidade entram neles. Falta: classificação de convênios <span class="gap">[L9]</span>.</p>
-</div>
-</div>
-
-<div class="flap" onclick="toggleFlap(this)">
-<div class="flap-head">
-<span class="flap-stage decisao">decisão</span>
-<span class="flap-name">Parecer</span>
-<span class="flap-arrow">&#9654;</span>
-</div>
-<div class="flap-body">
-<div class="parecer">Novas vagas fazem mais sentido se forem para quem está na fila sem alternativa e vierem com medida de qualidade. Sem a fila, o custo por vaga e essa medida, o tamanho do ganho em Petrolina não pode ser estimado. <strong>Quem decide é quem tem o mandato.</strong></div>
-<p style="font-size:12px;color:var(--ink-light);margin:8px 0 0">Claudia informa; a pessoa com o mandato decide. Evidência usada para justificar decisão já tomada não é evidência.</p>
-</div>
-</div>
-
-</div>
-
-<!-- EVIDENCE BASE SIDEBAR -->
-<div class="sidebar">
-
-<div class="side-card">
-<div class="side-title">Base de evidências</div>
-<div class="stats-grid">
-<div class="stat"><span class="stat-num">8</span><span class="stat-lbl">estudos consultados</span></div>
-<div class="stat"><span class="stat-num">24</span><span class="stat-lbl">afirmações</span></div>
-<div class="stat"><span class="stat-num">9</span><span class="stat-lbl">lacunas</span></div>
-<div class="stat"><span class="stat-num">6</span><span class="stat-lbl">países</span></div>
-</div>
-</div>
-
-<div class="side-card">
-<div class="side-title">Confiança</div>
-<div class="conf-legend-side">
-<div class="conf-row"><span class="conf-dot alta"></span><span>Alta — 3 afirmações</span></div>
-<div class="conf-row"><span class="conf-dot mod"></span><span>Moderada — 15 afirmações</span></div>
-<div class="conf-row"><span class="conf-dot baixa"></span><span>Baixa — 6 afirmações</span></div>
-</div>
-</div>
-
-<div class="side-card">
-<div class="side-title">Produtos</div>
-<div class="prod-list">
-<span class="prod-pill active">CMO</span>
-<span class="prod-pill active">J-PAL</span>
-<span class="prod-pill active">Definição</span>
-<span class="prod-pill active">Evidências</span>
-<span class="prod-pill active">Meta-análise</span>
-<span class="prod-pill active">Monitoramento</span>
-<span class="prod-pill active">Focalização</span>
-<span class="prod-pill active">Parecer</span>
-<span class="prod-pill new">Mecanismos</span>
-<span class="prod-pill new">Cadeia temporal</span>
-</div>
-<p style="font-size:10px;color:var(--ink-faint);margin:6px 0 0">Verde: implementado · Laranja: aporte realista (novo)</p>
-</div>
-
-<div class="side-card">
-<div class="side-title">Fontes de Petrolina</div>
-<div class="sources-list">
-<div>IBGE Censo 2022, SIDRA 9514</div>
-<div>INEP Censo Escolar 2025</div>
-<div>FNDE Fundeb 2024</div>
-<div>Projeto Nova Semente, Petrolina</div>
-</div>
-</div>
-
-<div class="side-card">
-<div class="side-title">Estudos internacionais</div>
-<div class="sources-list">
-<div>Carneiro et al. (2021) · RJ · Sorteio</div>
-<div>Attanasio et al. (2022) · RJ · Sorteio</div>
-<div>Clark et al. (2019) · Nairóbi · Exp.</div>
-<div>Noboa-Hidalgo (2012) · Chile · VI</div>
-<div>Bernal (2013) · Colômbia · Paream.</div>
-<div>Martinez (2017) · Moçambique · Exp.</div>
-<div>Kline & Walters (2016) · EUA · Exp.</div>
-<div>Dean & Jayachandran (2020) · Índia · Exp.</div>
-</div>
-</div>
-
-<div class="side-card" style="background:var(--sage-light);border-color:var(--sage)">
-<div class="side-title" style="color:var(--sage-dark)">Trabalho emancipatório</div>
-<p style="font-size:11px;color:var(--sage-dark);line-height:1.6">Lotta: burocracia de nível de rua molda equidade. Dalson e Sampaio: servidores podem usar IA com método. Uma servidora em Petrolina merece a mesma qualidade de análise que um pesquisador do MIT.</p>
-</div>
-
-</div>
-</div>
-
-<div class="footer">
-Cláudia das Públicas · Construída sobre Pawson & Tilley (1997), Dalkin et al. (2015), Bates & Glennerster / J-PAL (2017), Jagosh (2012–2020), Barros et al. (2019), Manski. Inspirada por Gabriela Lotta e Dalson Figueiredo Filho & Rafael Sampaio. Corpus: 3.000+ avaliações de impacto, 631 registros Plataforma Impacto, 149 tipos de programa.<br><a href="../" style="color:inherit">Flávio Riva</a> · 2026 · protótipo de demonstração
-</div>
-
+<script type="application/json" id="dados">{"afirmacoes":{"A1":{"comp":"III","conf":"moderada","texto":"O efeito de uma vaga depende do que a criança teria sem ela. No experimento do Head Start, 31,5% do grupo de comparação frequentava outra pré-escola: o efeito medido compara dois tipos de cuidado, não cuidado contra nada.","cmo":{"contexto":"oferta alternativa de cuidado próxima","mecanismo":"substituição de cuidado","resultado":"efeito médio menor quando a alternativa é boa"},"nums":[{"v":"31,5%","f":"PREKA.kline2016_1"}],"origens":["Kline e Walters (2016), Head Start"]},"A2":{"comp":"III","conf":"baixa","texto":"Na Índia, a bolsa para pré-escola elevou o índice cognitivo em 0,4 desvio-padrão no conjunto e em 1,4 entre crianças que não teriam frequentado pré-escola alguma. A extração não traz erros-padrão.","cmo":{"contexto":"crianças sem alternativa de cuidado","mecanismo":"estímulo que não existiria em casa","resultado":"efeito maior"},"nums":[{"v":"0,4","f":"E105"},{"v":"1,4","f":"E117"}],"origens":["Dean e Jayachandran (2020), Hippocampus Learning Centers"]},"A3":{"comp":"III","conf":"moderada","texto":"Creche libera tempo das mães. Em Nairóbi (Quênia), vales de creche aumentaram o emprego materno em 0,074 sobre uma taxa de 0,489 no grupo de comparação, e a renda mensal em 555 xelins sobre 2600.","cmo":{"contexto":"mães pobres urbanas sem cuidado para os filhos","mecanismo":"tempo liberado para trabalho remunerado","resultado":"mais emprego e renda das mães"},"nums":[{"v":"0,074","f":"E073"},{"v":"0,489","f":"E073"},{"v":"555","f":"E080"},{"v":"2600","f":"E080"}],"origens":["Clark et al. (2019), creche em Korogocho"]},"A4":{"comp":"III","conf":"baixa","texto":"No Rio de Janeiro, a vaga em creche elevou a renda domiciliar em 0,1 desvio-padrão aos 48 meses, e o emprego dos avós em 0,2. A extração não traz erros-padrão e o estudo é um working paper.","cmo":{"contexto":"famílias de baixa renda no Rio","mecanismo":"tempo liberado de mães e avós","resultado":"mais renda no domicílio"},"nums":[{"v":"0,1","f":"E002"},{"v":"0,2","f":"E007"},{"v":"48","f":"E002"}],"origens":["Attanasio et al. (2022), creches municipais do Rio, working paper"]},"A5":{"comp":"IV","conf":"baixa","texto":"Creche de qualidade incerta pode trocar ganhos por perdas. No Chile, a frequência a salas-cuna públicas melhorou a motricidade fina (0,366 desvio-padrão) e a alimentação (0,559), mas piorou a interação com adultos (-0,422) e a memória (-0,286).","cmo":{"contexto":"bebês em creche pública de qualidade variável","mecanismo":"menos interação individual com adulto","resultado":"ganhos motores, perdas em interação e memória"},"nums":[{"v":"0,366","f":"E025"},{"v":"0,559","f":"E032"},{"v":"-0,422","f":"E030"},{"v":"-0,286","f":"E028"}],"origens":["Noboa-Hidalgo e Urzúa (2012), salas-cuna JUNJI"]},"A6":{"comp":"IV","conf":"moderada","texto":"Os ganhos se concentram nas crianças mais vulneráveis. Em Oslo, nos filhos de mães menos escolarizadas e de baixa renda; na Argentina, em municípios com mais pobreza; no Uruguai, em famílias mais vulneráveis.","cmo":{"contexto":"famílias com menos recursos em casa","mecanismo":"a creche compensa estímulos que faltam em casa","resultado":"efeitos maiores"},"nums":[],"origens":["Plataforma Impacto: creches em Oslo","Plataforma Impacto: educação infantil na Argentina","Plataforma Impacto: pré-escola no Uruguai"]},"A7":{"comp":"V","conf":"alta","texto":"No Rio de Janeiro, ganhar o sorteio de vaga aumentou em 0,402 ano o tempo em creche entre 0 e 4 anos. Muitos sorteados não usam a vaga ou não ficam, e muitos não sorteados acham vaga depois.","cmo":null,"nums":[{"v":"0,402","f":"E015"}],"origens":["Carneiro et al. (2021), creches municipais do Rio"]},"A8":{"comp":"V","conf":"moderada","texto":"No Rio de Janeiro, ganhar a vaga não mudou a proficiência no 3º ano: matemática -0,002 (erro-padrão 0,023) e português 0,021 (erro-padrão 0,025). A perda de amostra foi alta (0,36).","cmo":null,"nums":[{"v":"-0,002","f":"E016"},{"v":"0,023","f":"E016"},{"v":"0,021","f":"E017"},{"v":"0,025","f":"E017"},{"v":"0,36","f":"PREKA.bettinger2021_1"}],"origens":["Carneiro et al. (2021), creches municipais do Rio"]},"A9":{"comp":"V","conf":"moderada","texto":"No Rio de Janeiro, a vaga reduziu as faltas aos 4 anos em 0,763 dia por ano, sobre uma média de 4,73; aos 12 anos, a redução foi de 0,736 dia (p = 0,069).","cmo":null,"nums":[{"v":"-0,763","f":"E019"},{"v":"4,73","f":"E019"},{"v":"-0,736","f":"E020"},{"v":"0,069","f":"E020"},{"v":"12","f":"E020"}],"origens":["Carneiro et al. (2021), creches municipais do Rio"]},"A10":{"comp":"V","conf":"baixa","texto":"No Rio de Janeiro, entre os meninos, a vaga elevou as notas gerais aos 7 anos em 0,074 desvio-padrão. É um resultado de subgrupo.","cmo":null,"nums":[{"v":"0,074","f":"E021"}],"origens":["Carneiro et al. (2021), creches municipais do Rio"]},"A11":{"comp":"V","conf":"baixa","texto":"No Rio de Janeiro, aos 48 meses, a vaga elevou altura-para-idade em 0,16 desvio-padrão, peso-para-idade em 0,2 e um índice cognitivo em 0,07. Sem erros-padrão na extração.","cmo":null,"nums":[{"v":"0,16","f":"E003"},{"v":"0,2","f":"E004"},{"v":"0,07","f":"E008"},{"v":"48","f":"E003"}],"origens":["Attanasio et al. (2022), creches municipais do Rio, working paper"]},"A12":{"comp":"V","conf":"moderada","texto":"Em Moçambique rural, pré-escola comunitária para crianças de 3 a 5 anos elevou o desenvolvimento cognitivo em 0,37 desvio-padrão e a matrícula no ensino fundamental em 0,212 sobre 0,73.","cmo":null,"nums":[{"v":"0,37","f":"E085"},{"v":"0,212","f":"E092"},{"v":"0,73","f":"E092"}],"origens":["Martinez, Naudeau e Pereira (2017), pré-escola comunitária"]},"A13":{"comp":"V","conf":"baixa","texto":"Na Colômbia, nos Hogares Comunitarios, a exposição longa se associou a vocabulário receptivo 4,797 pontos maior (base 89,48) e a desnutrição crônica 0,023 menor.","cmo":null,"nums":[{"v":"4,797","f":"E047"},{"v":"89,48","f":"E047"},{"v":"-0,023","f":"E064"}],"origens":["Bernal e Fernández (2013); Bernal et al. (2009), Hogares Comunitarios"]},"A14":{"comp":"V","conf":"moderada","texto":"Ganhos cognitivos de curto prazo podem esmaecer. No experimento do Head Start, o efeito foi de 0,247 desvio-padrão após 12 meses e de 0,081 (erro-padrão 0,06) após 36 meses.","cmo":null,"nums":[{"v":"0,247","f":"E119"},{"v":"0,081","f":"E123"},{"v":"0,06","f":"E123"},{"v":"12","f":"E119"},{"v":"36","f":"E123"}],"origens":["Kline e Walters (2016), Head Start"]},"A15":{"comp":"V","conf":"moderada","texto":"Expansões de educação infantil em outros países mostram ganhos que aparecem anos depois: de 0,79 a 1,03 ano de estudo aos 15 anos no Uruguai; de 16% a 17% de um desvio-padrão em habilidades de alfabetização aos 6 a 7 anos em Oslo; de 13% a 29% de um desvio-padrão em língua por ano de matrícula na Argentina.","cmo":null,"nums":[{"v":"0,79","f":"P025"},{"v":"1,03","f":"P025"},{"v":"16%","f":"P001"},{"v":"17%","f":"P001"},{"v":"13%","f":"P031"},{"v":"29%","f":"P031"},{"v":"15","f":"P025"}],"origens":["Plataforma Impacto: pré-escola no Uruguai","Plataforma Impacto: creches em Oslo","Plataforma Impacto: educação infantil na Argentina"]},"A16":{"comp":"VI","conf":"moderada","texto":"Uso e frequência são os primeiros indicadores a acompanhar: no Rio, a vaga ganha virou apenas 0,402 ano a mais de creche, e as faltas responderam à vaga (-0,763 dia por ano aos 4 anos).","cmo":null,"nums":[{"v":"0,402","f":"E015"},{"v":"-0,763","f":"E019"}],"origens":["Carneiro et al. (2021), creches municipais do Rio"]},"A17":{"comp":"VII","conf":"alta","texto":"Quando há fila, o sorteio de vagas permite avaliar o efeito com um desenho experimental, como fez o Rio de Janeiro.","cmo":null,"nums":[],"origens":["Carneiro et al. (2021), creches municipais do Rio","Attanasio et al. (2022), creches municipais do Rio, working paper"]},"A18":{"comp":"I","conf":"alta","texto":"Petrolina tinha 23.091 crianças de 0 a 3 anos em 2022: 5.525 com menos de 1 ano, 5.488 com 1, 5.850 com 2 e 6.228 com 3.","cmo":null,"nums":[{"v":"5.525","f":"M001"},{"v":"5.488","f":"M002"},{"v":"5.850","f":"M003"},{"v":"6.228","f":"M004"},{"v":"23.091","c":"M001 + M002 + M003 + M004"}],"origens":["IBGE, Censo Demográfico 2022, SIDRA tabela 9514"]},"A19":{"comp":"I","conf":"moderada","texto":"No Censo Escolar 2025, Petrolina tem 11.900 matrículas em creche: 10.545 na rede municipal e 1.355 na rede privada. Isso equivale a cerca de 51,5% das 23.091 crianças de 0 a 3 anos contadas em 2022, ou 45,7% só na rede pública, em torno da meta do PNE de 50%. As bases são de anos diferentes e contam matrículas, não crianças.","cmo":null,"nums":[{"v":"11.900","f":"M015"},{"v":"10.545","f":"M016"},{"v":"1.355","f":"M017"},{"v":"51,5%","c":"M015 / (M001 + M002 + M003 + M004)"},{"v":"45,7%","c":"M016 / (M001 + M002 + M003 + M004)"},{"v":"23.091","c":"M001 + M002 + M003 + M004"},{"v":"50%","f":"M011"}],"origens":["INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 1.10","Lei 13.005/2014, Anexo, Meta 1","IBGE, Censo Demográfico 2022, SIDRA tabela 9514"]},"A20":{"comp":"IV","conf":"baixa","texto":"As fontes divergem sobre o peso dos convênios. O Fundeb de 2024 classifica 7.092 matrículas em creche de Petrolina como conveniadas, 74,2% das 9.558 que financia; o Censo Escolar 2025 registra 10.545 na rede municipal e nenhuma em escolas privadas comunitárias ou filantrópicas. Pode ter havido mudança de vínculo das unidades ou diferença de classificação. Se parte relevante das vagas depende de convênios, as metas de qualidade precisam entrar neles.","cmo":null,"nums":[{"v":"7.092","c":"M007 + M008"},{"v":"74,2%","c":"(M007 + M008) / (M005 + M006 + M007 + M008)"},{"v":"9.558","c":"M005 + M006 + M007 + M008"},{"v":"10.545","f":"M016"}],"origens":["FNDE, Fundeb, matrículas da educação básica, Pernambuco","INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 1.10"]},"A21":{"comp":"II","conf":"baixa","texto":"Em setembro de 2024, o prefeito, candidato à reeleição, prometeu 30 novas unidades entre escolas e creches em tempo integral e anunciou 2.720 vagas na rede municipal. Disse atender 20 mil crianças em creches; o Censo Escolar 2025 conta 11.900 matrículas em creche e 20.658 na educação infantil pública (creche e pré-escola), número mais próximo do citado.","cmo":null,"nums":[{"v":"30","f":"M012"},{"v":"2.720","f":"M013"},{"v":"20.000","f":"M014"},{"v":"11.900","f":"M015"},{"v":"20.658","f":"M022"}],"origens":["Folha de Pernambuco, Blog da Folha, 11/09/2024 (declaração do prefeito candidato à reeleição)","INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 1.10","INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 1.8"]},"A22":{"comp":"VI","conf":"moderada","texto":"Em Petrolina mesmo, aulas de capoeira na educação infantil (Projeto Nova Semente), avaliadas com sorteio por turmas, elevaram o controle inibitório em 13% de um desvio-padrão e a memória de trabalho em 12%, com efeitos maiores para crianças de famílias do Bolsa Família.","cmo":null,"nums":[{"v":"13%","f":"P026"},{"v":"12%","f":"P026"}],"origens":["Plataforma Impacto: capoeira no Projeto Nova Semente, Petrolina"]},"A23":{"comp":"V","conf":"alta","texto":"No Censo Escolar 2025, 30,3% das matrículas em creche de Petrolina estão na zona rural (3.606). Os estudos brasileiros consultados vêm de creches urbanas do Rio de Janeiro.","cmo":null,"nums":[{"v":"30,3%","c":"M020 / M015"},{"v":"3.606","f":"M020"}],"origens":["INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 1.10","Carneiro et al. (2021), creches municipais do Rio","Attanasio et al. (2022), creches municipais do Rio, working paper"]},"A24":{"comp":"VI","conf":"baixa","texto":"O Censo Escolar 2025 conta 757 docentes de creche em Petrolina para 11.900 matrículas, cerca de 15,7 matrículas por docente. É uma medida grosseira: conta pessoas, não turmas nem jornada, e não substitui a razão criança por adulto em sala.","cmo":null,"nums":[{"v":"757","f":"M021"},{"v":"11.900","f":"M015"},{"v":"15,7","c":"M015 / M021"}],"origens":["INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 2.10","INEP, Sinopse Estatística da Educação Básica 2025 (V2, atualizada em julho de 2026), tabela 1.10"]}},"lacunas":{"L1":{"comp":"I","texto":"Fila e perfil da demanda: quantas crianças esperam vaga, de que renda e em que bairros.","pre":"cadastro da fila da Secretaria de Educação de Petrolina, cruzado com o CadÚnico"},"L2":{"comp":"I","texto":"Custo de não agir: nenhuma fonte consultada estima, para o Brasil, o que se perde com a fila.","pre":"trajetória escolar e de emprego materno de famílias que ficaram na fila, com registros administrativos"},"L3":{"comp":"II","texto":"Mobilização: a evidência não diz quem precisa concordar. Os dados indicam que as instituições conveniadas são atores centrais, mas não há mapeamento de suas expectativas.","pre":"mapeamento de atores pela gestão: Secretaria de Educação, assistência social, conveniadas, conselho tutelar, famílias da fila"},"L4":{"comp":"III","texto":"A biblioteca de mecanismos do policy2 não tem modelo para creche; os elos cuidado → desenvolvimento e cuidado → emprego materno não estão mapeados.","pre":"um modelo de mecanismo para cuidado infantil em centros, com referências graduadas"},"L5":{"comp":"V","texto":"Custo por vaga: nenhuma fonte consultada traz custo por criança atendida; sem ele não há comparação de custo-efetividade.","pre":"custo-aluno de creche da rede municipal (SIOPE ou orçamento da secretaria)"},"L6":{"comp":"V","texto":"Projeção a Petrolina: a melhor evidência vem de creches públicas urbanas do Rio de Janeiro, uma capital; Petrolina é do interior, com parte relevante das matrículas na zona rural. O piloto não calcula o efeito esperado aqui.","pre":"perfil das famílias da fila e da oferta alternativa de cuidado em Petrolina, para descontar os efeitos pela distância de contexto"},"L7":{"comp":"VI","texto":"Qualidade: nenhum estudo consultado mede a qualidade das creches brasileiras como moderador do efeito, e não há medida de qualidade das creches de Petrolina.","pre":"instrumento de observação de qualidade aplicado em creches públicas e conveniadas (interações, rotina, razão criança por adulto)"},"L8":{"comp":"VII","texto":"Acompanhamento de longo prazo exige ligar a fila aos registros escolares.","pre":"chave de ligação entre cadastro da fila, Censo Escolar e avaliações de aprendizagem (SAEB ou avaliação municipal)"},"L9":{"comp":"I","texto":"Fundeb e Censo Escolar divergem sobre quantas vagas em creche dependem de convênio; sem isso não se sabe por onde passam as metas de qualidade.","pre":"lista de unidades conveniadas da Secretaria de Educação, com o código INEP de cada uma, cruzada com o Censo Escolar"}},"fontes":{"PREKA.kline2016_1":{"t":"S","nome":"Kline e Walters (2016), Head Start"},"E105":{"t":"E","estudo":"Dean e Jayachandran (2020), Hippocampus Learning Centers","local":"Table 3, column 3 (reduced form)"},"E117":{"t":"E","estudo":"Dean e Jayachandran (2020), Hippocampus Learning Centers","local":"Table 8, column 3 - subgroup: would not have attended KG"},"E073":{"t":"E","estudo":"Clark et al. (2019), creche em Korogocho","local":"Table 3, Model 2"},"E080":{"t":"E","estudo":"Clark et al. (2019), creche em Korogocho","local":"Table 5, Model 2"},"E002":{"t":"E","estudo":"Attanasio et al. (2022), creches municipais do Rio, working paper","local":"Table 4, 2012 Income/assets index"},"E007":{"t":"E","estudo":"Attanasio et al. (2022), creches municipais do Rio, working paper","local":"Section 4.1, relative to 50% employment rate in control"},"E025":{"t":"E","estudo":"Noboa-Hidalgo e Urzúa (2012), salas-cuna JUNJI","local":"Table 5, Control Function approach, column DATE"},"E032":{"t":"E","estudo":"Noboa-Hidalgo e Urzúa (2012), salas-cuna JUNJI","local":"Table 5, Control Function approach, column DATE"},"E030":{"t":"E","estudo":"Noboa-Hidalgo e Urzúa (2012), salas-cuna JUNJI","local":"Table 5, Control Function approach, column DATE"},"E028":{"t":"E","estudo":"Noboa-Hidalgo e Urzúa (2012), salas-cuna JUNJI","local":"Table 5, Control Function approach, column DATE"},"E015":{"t":"E","estudo":"Carneiro et al. (2021), creches municipais do Rio","local":"Table 4, column 6, Panel A"},"E016":{"t":"E","estudo":"Carneiro et al. (2021), creches municipais do Rio","local":"Table 9, column 1, Panel A"},"E017":{"t":"E","estudo":"Carneiro et al. (2021), creches municipais do Rio","local":"Table 9, column 2, Panel A"},"PREKA.bettinger2021_1":{"t":"S","nome":"Carneiro et al. (2021), creches municipais do Rio"},"E019":{"t":"E","estudo":"Carneiro et al. (2021), creches municipais do Rio","local":"Table 8, column 1, Panel A"},"E020":{"t":"E","estudo":"Carneiro et al. (2021), creches municipais do Rio","local":"Table 8, column 9, Panel A"},"E021":{"t":"E","estudo":"Carneiro et al. (2021), creches municipais do Rio","local":"Table 5.1, column 2, Panel A"},"E003":{"t":"E","estudo":"Attanasio et al. (2022), creches municipais do Rio, working paper","local":"Section 4, four years after lottery"},"E004":{"t":"E","estudo":"Attanasio et al. (2022), creches municipais do Rio, working paper","local":"Section 4, four years after lottery"},"E008":{"t":"E","estudo":"Attanasio et al. (2022), creches municipais do Rio, working paper","local":"Section 4, four years after lottery"},"E085":{"t":"E","estudo":"Martinez, Naudeau e Pereira (2017), pré-escola comunitária","local":"Table 3, Panel A, row 'Cognitive', column 'LATE'"},"E092":{"t":"E","estudo":"Martinez, Naudeau e Pereira (2017), pré-escola comunitária","local":"Table 4, row 'Enrolled in primary school', column 'ITT'"},"E047":{"t":"E","estudo":"Bernal e Fernández (2013); Bernal et al. (2009), Hogares Comunitarios","local":"Table 4, 49+ mo, 16+ mo exposure"},"E064":{"t":"E","estudo":"Bernal e Fernández (2013); Bernal et al. (2009), Hogares Comunitarios","local":"Table 6, row '37-48 meses' under 'Desnutrición crónica', column '5-15 meses'"},"E119":{"t":"E","estudo":"Kline e Walters (2016), Head Start","local":"Table II, Year 1, Pooled, IV column (3)"},"E123":{"t":"E","estudo":"Kline e Walters (2016), Head Start","local":"Table II, Year 3, 4-year-olds (first grade), IV column (9)"},"P025":{"t":"P","nome":"pré-escola no Uruguai"},"P001":{"t":"P","nome":"creches em Oslo"},"P031":{"t":"P","nome":"educação infantil na Argentina"},"M001":{"t":"M","ind":"população residente com menos de 1 ano","ref":"2022","url":"https://apisidra.ibge.gov.br/values/t/9514/n6/2611101/v/93/p/2022/c2/6794/c287/all/f/n"},"M002":{"t":"M","ind":"população residente com 1 ano","ref":"2022","url":"https://apisidra.ibge.gov.br/values/t/9514/n6/2611101/v/93/p/2022/c2/6794/c287/all/f/n"},"M003":{"t":"M","ind":"população residente com 2 anos","ref":"2022","url":"https://apisidra.ibge.gov.br/values/t/9514/n6/2611101/v/93/p/2022/c2/6794/c287/all/f/n"},"M004":{"t":"M","ind":"população residente com 3 anos","ref":"2022","url":"https://apisidra.ibge.gov.br/values/t/9514/n6/2611101/v/93/p/2022/c2/6794/c287/all/f/n"},"M015":{"t":"M","ind":"matrículas em creche, total","ref":"Censo Escolar 2025","url":"https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip"},"M016":{"t":"M","ind":"matrículas em creche, rede pública municipal","ref":"Censo Escolar 2025","url":"https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip"},"M017":{"t":"M","ind":"matrículas em creche, rede privada","ref":"Censo Escolar 2025","url":"https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip"},"M011":{"t":"M","ind":"meta de atendimento em creche, crianças de até 3 anos","ref":"PNE 2014 (Lei 13.005/2014), até o fim da vigência","url":"https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13005.htm"},"M012":{"t":"M","ind":"novas unidades prometidas, entre escolas e creches em tempo integral","ref":"promessa de campanha, 11/09/2024, sem prazo","url":"https://www.folhape.com.br/colunistas/blogdafolha/eleicoes-petrolina-2024-simao-garante-que-vai-construir-30-escolas-e-creches-em-tempo-integral/46152/"},"M013":{"t":"M","ind":"ampliação de vagas na rede municipal anunciada","ref":"declaração de 11/09/2024","url":"https://www.folhape.com.br/colunistas/blogdafolha/eleicoes-petrolina-2024-simao-garante-que-vai-construir-30-escolas-e-creches-em-tempo-integral/46152/"},"M014":{"t":"M","ind":"crianças atendidas em creches, segundo o prefeito","ref":"declaração de 11/09/2024","url":"https://www.folhape.com.br/colunistas/blogdafolha/eleicoes-petrolina-2024-simao-garante-que-vai-construir-30-escolas-e-creches-em-tempo-integral/46152/"},"M022":{"t":"M","ind":"matrículas na educação infantil, rede pública","ref":"Censo Escolar 2025","url":"https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip"},"P026":{"t":"P","nome":"capoeira no Projeto Nova Semente, Petrolina"},"M020":{"t":"M","ind":"matrículas em creche, zona rural","ref":"Censo Escolar 2025","url":"https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip"},"M021":{"t":"M","ind":"docentes da creche, total","ref":"Censo Escolar 2025","url":"https://download.inep.gov.br/dados_abertos/sinopses_estatisticas/sinopse_estatistica_censo_escolar_2025.zip"}},"componentes":{"I":"Definição e dimensão","II":"Mobilização","III":"Determinantes","IV":"Solução","V":"Justificativa","VI":"Aprimoramento","VII":"Certificação"},"uso":{"parecer":["A1","A2","A3","A4","A5","A6","A7","A8","A9","A10","A11","A12","A13","A14","A15","A16","A17","A18","A19","A20","A21","A22","A23","A24","L1","L2","L3","L4","L5","L6","L7","L8","L9"],"ficha":["A5","A6","A7","A8","A9","A19","A22","A23","L1","L7"]},"notas":{"parecer":"O parecer usa as 24 afirmações e as 9 lacunas.","ficha":"A ficha usa 8 afirmações e 2 lacunas. As outras ficam de fora, apagadas no mapa. Nenhuma muda."},"inicial":"A19"}</script>
 <script>
-function toggleFlap(el){el.classList.toggle('open')}
+(function(){
+'use strict';
+var D = JSON.parse(document.getElementById('dados').textContent);
+var NIVEL = {alta:3, moderada:2, baixa:1, nenhuma:0};
+var reg = document.getElementById('registro');
+var casa = document.querySelector('.mapa-caixa');
+var aberto = null;
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+function deFonte(fid){
+  var f = D.fontes[fid];
+  if(!f) return esc(fid);
+  if(f.t==='E') return '<span class="cod">'+esc(fid)+'</span> '+esc(f.estudo)+(f.local?'<span class="loc">'+esc(f.local)+'</span>':'');
+  if(f.t==='M'){
+    var link = /^https:\/\//.test(f.url) ? ' <a href="'+esc(f.url)+'">abrir a fonte</a>' : '';
+    return '<span class="cod">'+esc(fid)+'</span> '+esc(f.ind)+'<span class="loc">'+esc(f.ref)+'.'+link+'</span>';
+  }
+  if(f.t==='P') return '<span class="cod">'+esc(fid)+'</span> Plataforma Impacto: '+esc(f.nome);
+  return esc(f.nome);
+}
+
+function usoFrase(id, lacuna){
+  var p = D.uso.parecer.indexOf(id) >= 0, f = D.uso.ficha.indexOf(id) >= 0;
+  var isto = lacuna ? 'esta lacuna' : 'esta afirmação';
+  if(p && f) return 'Aparece no parecer e na ficha.';
+  if(p) return 'Aparece no parecer. A ficha não usa '+isto+'.';
+  return 'Aparece na ficha.';
+}
+
+function montar(id){
+  var topo = function(n, rot){
+    return '<div class="reg-topo"><span class="reg-id"><i class="nivel n'+n+'" aria-hidden="true"></i>'+esc(id)+'</span><span class="reg-grau">'+esc(rot)+'</span><button type="button" class="reg-fechar" aria-label="Fechar registro">&times;</button></div>';
+  };
+  var h = '';
+  if(id.charAt(0)==='L'){
+    var l = D.lacunas[id];
+    h += topo(0, 'lacuna');
+    h += '<p class="reg-comp">'+esc(l.comp)+' · '+esc(D.componentes[l.comp])+'</p>';
+    h += '<p class="reg-texto">'+esc(l.texto)+'</p>';
+    h += '<p class="reg-sub">Dado que preencheria</p><p class="reg-lista">'+esc(l.pre)+'</p>';
+    h += '<p class="reg-uso">'+usoFrase(id, true)+'</p>';
+    return h;
+  }
+  var a = D.afirmacoes[id];
+  h += topo(NIVEL[a.conf], 'confiança '+a.conf);
+  h += '<p class="reg-comp">'+esc(a.comp)+' · '+esc(D.componentes[a.comp])+'</p>';
+  h += '<p class="reg-texto">'+esc(a.texto)+'</p>';
+  if(a.cmo){
+    h += '<p class="reg-sub">Leitura realista</p><dl class="reg-cmo"><dt>Contexto</dt><dd>'+esc(a.cmo.contexto)+'</dd><dt>Mecanismo</dt><dd>'+esc(a.cmo.mecanismo)+'</dd><dt>Resultado</dt><dd>'+esc(a.cmo.resultado)+'</dd></dl>';
+  }
+  if(a.nums.length){
+    h += '<p class="reg-sub">Números e de onde vêm</p><ul class="reg-nums">';
+    a.nums.forEach(function(n){
+      var de = n.f ? deFonte(n.f) : (n.c ? 'cálculo: <span class="cod">'+esc(n.c)+'</span>' : esc(n.d || ''));
+      h += '<li><span class="reg-val">'+esc(n.v)+'</span><span class="reg-de">'+de+'</span></li>';
+    });
+    h += '</ul>';
+  }
+  h += '<p class="reg-sub">Fontes</p><p class="reg-lista">'+a.origens.map(esc).join('; ')+'.</p>';
+  h += '<p class="reg-uso">'+usoFrase(id, false)+'</p>';
+  return h;
+}
+
+function marcar(id){
+  document.querySelectorAll('.tile.ativo').forEach(function(t){t.classList.remove('ativo');});
+  if(id){ var t = document.querySelector('.tile[data-id="'+id+'"]'); if(t) t.classList.add('ativo'); }
+}
+
+function fechar(devolverFoco){
+  if(!aberto) return;
+  var g = aberto.gatilho;
+  reg.hidden = true;
+  if(g) g.setAttribute('aria-expanded','false');
+  marcar(null);
+  aberto = null;
+  if(devolverFoco && g && document.contains(g)) g.focus({preventScroll:true});
+}
+
+function abrir(id, gatilho, quieto){
+  if(aberto && aberto.gatilho === gatilho && !reg.hidden){ fechar(true); return; }
+  if(aberto && aberto.gatilho) aberto.gatilho.setAttribute('aria-expanded','false');
+  var a = D.afirmacoes[id];
+  reg.className = 'registro ' + (a ? 'reg-'+a.conf : 'reg-lacuna');
+  reg.innerHTML = montar(id);
+  var bloco = gatilho.closest('.falta, .mapa-caixa, li, p, header') || casa;
+  if(bloco.matches('li')) bloco.appendChild(reg); else bloco.after(reg);
+  reg.hidden = false;
+  gatilho.setAttribute('aria-expanded','true');
+  aberto = {id:id, gatilho:gatilho};
+  marcar(id);
+  if(!quieto){ reg.focus({preventScroll:true}); reg.scrollIntoView({block:'nearest'}); }
+}
+
+document.addEventListener('click', function(ev){
+  var t = ev.target.closest('.tag, .tile');
+  if(t){ abrir(t.dataset.id, t, false); return; }
+  if(ev.target.closest('.reg-fechar')) fechar(true);
+});
+document.addEventListener('keydown', function(ev){
+  if(ev.key === 'Escape' && aberto && !reg.hidden) fechar(true);
+});
+
+/* duas formas do mesmo núcleo */
+var vistas = {parecer: document.getElementById('parecer'), ficha: document.getElementById('ficha')};
+var abas = Array.prototype.slice.call(document.querySelectorAll('.forma'));
+function vistaDoHash(){ return /^#ficha/.test(location.hash) ? 'ficha' : 'parecer'; }
+function setVista(v){
+  Object.keys(vistas).forEach(function(k){ vistas[k].hidden = (k !== v); });
+  abas.forEach(function(b){ var on = b.dataset.vista === v; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+  document.querySelectorAll('.trilho').forEach(function(n){ n.hidden = n.dataset.vista !== v; });
+  var uso = D.uso[v];
+  document.querySelectorAll('.tile').forEach(function(t){ t.classList.toggle('fora', uso.indexOf(t.dataset.id) < 0); });
+  document.getElementById('mapa-nota').textContent = D.notas[v];
+  if(aberto && reg.closest('.vista[hidden]')){ fechar(false); casa.after(reg); }
+}
+function aplicar(){
+  var v = vistaDoHash();
+  setVista(v);
+  var id = location.hash.slice(1);
+  if(id && id !== 'ficha' && id !== 'parecer'){
+    var el = document.getElementById(id);
+    if(el && !el.closest('[hidden]')) el.scrollIntoView();
+  }
+}
+abas.forEach(function(b, i){
+  b.addEventListener('click', function(){
+    if(vistaDoHash() !== b.dataset.vista) location.hash = b.dataset.vista; else setVista(b.dataset.vista);
+  });
+  b.addEventListener('keydown', function(ev){
+    if(ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+    var o = abas[(i + (ev.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length];
+    o.focus(); o.click();
+  });
+});
+window.addEventListener('hashchange', aplicar);
+aplicar();
+
+/* registro aberto de saída, para a página não começar vazia */
+var primeiro = document.querySelector('.tile[data-id="'+D.inicial+'"]');
+if(primeiro) abrir(D.inicial, primeiro, true);
+
+/* trajetória: marca a seção em leitura */
+if('IntersectionObserver' in window){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var alvo = '#' + e.target.id;
+      document.querySelectorAll('.trilho a').forEach(function(a){
+        if(a.getAttribute('href') === alvo) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current');
+      });
+    });
+  }, {rootMargin:'-12% 0px -78% 0px'});
+  document.querySelectorAll('[data-espia]').forEach(function(s){ io.observe(s); });
+}
+})();
 </script>
 </body>
 </html>

@@ -79,6 +79,9 @@
       row.appendChild(pb);
     }
 
+    // Main results / In short goes last, after the paper's materials and press.
+    var q = row.querySelector('.tg[data-p="q"]'); if (q) row.appendChild(q);
+
     // 3. Cite
     var link = title.querySelector("a"), href = link ? link.getAttribute("href") : "";
     var c = CITES.filter(function (x) { return href.indexOf(x.match) !== -1; })[0];

@@ -661,3 +661,7 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 .rfig img { display: block; max-width: 100%; height: auto; background: #fff; border: 1px solid color-mix(in srgb, currentColor 14%, transparent); border-radius: 4px; padding: 6px; box-sizing: border-box; }
 .rfig figcaption { font-size: 13.5px; line-height: 1.5; margin-top: 8px; }
 .rfig .fnote { display: block; margin-top: 4px; font-size: 12.5px; opacity: .8; }
+/* Papers (14 Dec): titles and the links under them in a clear blue. */
+:root[data-read="day"] .ptitle a, :root[data-read="day"] .ptitle a:hover,
+:root[data-read="day"] .toggles .tg, :root[data-read="day"] .toggles a.chip,
+:root[data-read="day"] .toggles .tg:hover, :root[data-read="day"] .toggles a.chip:hover, :root[data-read="day"] .toggles .tg[aria-expanded="true"] { color: #1d4ed8; }

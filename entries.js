@@ -12,6 +12,7 @@
     { match: "ai_writing_pedagogy", key: "FermanLimaRiva2025", type: "unpublished", authors: ["Ferman, Bruno", "Lima, Lycia", ME], year: 2025, note: "Working paper" },
     { match: "melo_riva_2026_pim", key: "MeloRiva2026", type: "unpublished", authors: ["Melo, Carolina", ME], year: 2026, note: "Working paper" },
     { match: "riva_2026_who_learns_to_read", key: "Riva2026WhoLearns", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
+    { match: "riva_2026_who_gains_from_phonics", key: "Riva2026Phonics", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },
     { match: "delivering_health_at_school", key: "BragaRivaRocha2026", type: "unpublished", authors: ["Braga, Lia", ME, "Rocha, Rudi"], year: 2026, note: "Working paper" },
     { match: "from_apprentice_to_formal_worker", key: "CorbiLealRiva2026", type: "unpublished", authors: ["Corbi, Raphael", "Leal, Matheus", ME], year: 2026, note: "Working paper" },
     { match: "riva_2026_essential_identification", key: "Riva2026Essential", type: "unpublished", authors: [ME], year: 2026, note: "Working paper" },

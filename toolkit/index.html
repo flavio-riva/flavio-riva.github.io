@@ -39,13 +39,13 @@
 </head>
 <body>
 <main class="doc" id="tk">
-  <p class="back"><a href="../#claudia-de-publicas">← Flávio Riva · Cláudia, de Públicas</a></p>
+  <p class="back"><a href="../#claudia-de-publicas">← Flávio Riva · Cláudia de Públicas</a></p>
   <h1>Realist Review Toolkit: Adjustable Prompt Plan</h1>
   <div class="stripe" aria-hidden="true"></div>
   <p class="sub">A reusable, step-by-step plan for running an LLM-assisted realist review of causal impact evidence on any policy domain.</p>
 
   <h2>What this is</h2>
-  <p>A reusable, step-by-step plan for running an LLM-assisted realist (or systematic) review of causal impact evidence on any policy domain. It generalizes the pipeline built for the PIPE SDE/SP review at Imds, from PICO-based literature search through screening, structured data extraction, and synthesis, into adjustable prompts and templates you can adapt to a new policy, population, or intervention.</p>
+  <p>A reusable, step-by-step plan for running an LLM-assisted realist (or systematic) review of causal impact evidence on any policy domain. It generalizes the pipeline built for an earlier review at Imds, from a literature search organized by PICO (population, intervention, comparison and outcome) through screening, structured data extraction, and synthesis, into adjustable prompts and templates you can adapt to a new policy, population, or intervention.</p>
   <p>Each phase describes what to do, why, and which prompt to use. Placeholders marked <span class="pill">[ADJUST]</span> are the knobs you turn per project.</p>
 
   <h2>Phase 0: Define the scope</h2>
@@ -61,7 +61,7 @@
   <p>Each block needs a long version (all synonyms, wildcards) and a short version (core terms only). Build parallel blocks in each relevant language (PT, ES, EN). If the policy has multiple components, define each separately.</p>
 
   <h2>Phase 1: Literature search</h2>
-  <p>Cast a wide, reproducible net. Use the litsearchr R package to build structured Boolean queries as (P) AND (I) AND (O) AND (C), wrapped for each database's syntax. For a realist review, add a fifth block: T (Theory), terms for candidate middle-range theories (CMO vocabulary).</p>
+  <p>Cast a wide, reproducible net. Use the litsearchr R package to build structured Boolean queries as (P) AND (I) AND (O) AND (C), wrapped for each database's syntax. For a realist review, add a fifth block: T (Theory), terms for candidate middle-range theories (the context–mechanism–outcome, or CMO, vocabulary of realist reviews).</p>
   <p>Database wrappers: Scopus (TITLE-ABS-KEY), Web of Science (TS=), BVS/LILACS (tw:), Google Scholar (plain, short version), OpenAlex (API). Add or remove databases per domain.</p>
 
   <h2>Phase 2: Screening and adherence scoring</h2>

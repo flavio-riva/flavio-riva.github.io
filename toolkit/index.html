@@ -45,7 +45,7 @@
   <p class="sub">A reusable, step-by-step plan for running an LLM-assisted realist review of causal impact evidence on any policy domain.</p>
 
   <h2>What this is</h2>
-  <p>A reusable, step-by-step plan for running an LLM-assisted realist (or systematic) review of causal impact evidence on any policy domain. It generalizes the pipeline built for an earlier review at Imds, from a literature search organized by PICO (population, intervention, comparison and outcome) through screening, structured data extraction, and synthesis, into adjustable prompts and templates you can adapt to a new policy, population, or intervention.</p>
+  <p>A reusable, step-by-step plan for running an LLM-assisted realist (or systematic) review of causal impact evidence on any policy domain. It covers every step, from a literature search organized by PICO (population, intervention, comparison and outcome) through screening, structured data extraction, and synthesis, with adjustable prompts and templates you can adapt to a new policy, population, or intervention.</p>
   <p>Each phase describes what to do, why, and which prompt to use. Placeholders marked <span class="pill">[ADJUST]</span> are the knobs you turn per project.</p>
 
   <h2>Phase 0: Define the scope</h2>
@@ -70,7 +70,7 @@
 
   <h2>Phase 3: Data extraction (the three tracks)</h2>
   <p>Each PDF goes through up to three parallel extraction tracks:</p>
-  <p class="card c-g"><b>Track A: Policy narrative page (Plataforma Impacto style).</b> Structured summary for non-technical readers. Fields: <span lang="pt-BR">Título</span> (≤10 words), <span lang="pt-BR">Qual era o objetivo?</span> (1 sentence, ≤30 words), <span lang="pt-BR">Onde e quando?</span>, <span lang="pt-BR">Como era o desenho?</span>, <span lang="pt-BR">O que aprendemos?</span>. Tags from controlled vocabulary. Effects always as % using counterfactual mean. Never p-values. Null and negative effects reported, never omitted.</p>
+  <p class="card c-g"><b>Track A: Policy narrative page.</b> Structured summary for non-technical readers. Fields: <span lang="pt-BR">Título</span> (≤10 words), <span lang="pt-BR">Qual era o objetivo?</span> (1 sentence, ≤30 words), <span lang="pt-BR">Onde e quando?</span>, <span lang="pt-BR">Como era o desenho?</span>, <span lang="pt-BR">O que aprendemos?</span>. Tags from controlled vocabulary. Effects always as % using counterfactual mean. Never p-values. Null and negative effects reported, never omitted.</p>
   <p class="card "><b>Track B: Impact estimate table.</b> One row per point estimate. Columns: treatment arm, outcome, point estimate, SE, CI, sample size, target group, identification strategy, take-up rate. Never invent numbers. Main text only.</p>
   <p class="card c-t"><b>Track C: CMO configuration extraction (the realist track).</b> For each paper, extract Context (conditions under which intervention operates), Mechanism split into resources (what the intervention introduces) and reasoning (the participant response), and Outcome. Key principles from Pawson, Jagosh, Wong, Manzano, Dalkin: same concept can be C, M, or O depending on temporal position; mechanisms activated by degrees; track the C1M1O1→C2 ripple effect; disconfirming cases are analytic assets.</p>
 

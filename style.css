@@ -672,3 +672,9 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 .panel .abstract { font-size: 11.5px; }
 .panel .rfig figcaption { font-size: 11.5px; }
 .panel .rfig .fnote { font-size: 10.5px; }
+
+/* Title links (18 Dec): a small mark after each title says what the link opens: PDF for a PDF file, an arrow for a web page. */
+.ptitle a::after { display: inline-block; margin-left: .5em; vertical-align: .14em; text-decoration: none; opacity: .62; font: 600 9.5px/1 var(--sans); letter-spacing: .06em; }
+.ptitle a[href$=".pdf"]::after, .ptitle a[href*="arxiv.org/pdf/"]::after, .ptitle a[href*="/bitstreams/"]::after { content: "PDF"; padding: 2.5px 4px 2px; border: 1px solid currentColor; border-radius: 3px; }
+.ptitle a:not([href$=".pdf"]):not([href*="arxiv.org/pdf/"]):not([href*="/bitstreams/"])::after { content: "\2197"; font-size: 12px; vertical-align: .05em; }
+.ptitle a:hover::after { opacity: 1; }

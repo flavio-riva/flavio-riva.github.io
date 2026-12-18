@@ -667,3 +667,8 @@ h3.wp-group { border-bottom: 0; padding-bottom: 0; text-transform: none; letter-
 :root[data-read="day"] .toggles .tg, :root[data-read="day"] .toggles a.chip { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 30%, transparent); }
 :root[data-read="day"] .toggles .tg::before, :root[data-read="day"] .toggles .tg::after, :root[data-read="day"] .toggles a.chip::before, :root[data-read="day"] .toggles a.chip::after { display: inline-block; text-decoration: none; }
 :root[data-read="day"] .toggles .tg:hover, :root[data-read="day"] .toggles a.chip:hover, :root[data-read="day"] .toggles .tg[aria-expanded="true"] { color: #000000; text-decoration-color: currentColor; }
+
+/* Paper boxes (18 Dec): abstracts and main results 2px smaller (13.5 to 11.5px; figure notes 12.5 to 10.5px). */
+.panel .abstract { font-size: 11.5px; }
+.panel .rfig figcaption { font-size: 11.5px; }
+.panel .rfig .fnote { font-size: 10.5px; }

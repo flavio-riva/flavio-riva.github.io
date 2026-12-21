@@ -1,7 +1,7 @@
 /* Compact paper entries (idea from browsing other economists' pages, nothing copied):
    - coauthors and status go on one details line;
    - "Materials" links become small buttons in the same row as Abstract;
-   - "Media coverage" becomes a Press button that opens the outlets;
+   - the "Media coverage" line becomes a Media coverage button that opens the outlets;
    - a Cite button opens a ready-to-copy BibTeX entry.
    The HTML keeps its usual form (.by, .status, .mat, .media lines); this script rearranges it on load.
    To add a citation for a new paper, add an entry to CITES with a piece of its title link's href. */
@@ -75,7 +75,7 @@
       var links = media.querySelectorAll("a");
       links.forEach(function (a, i) { if (i) press.appendChild(el("span", "dot", "·")); press.appendChild(a); });
       li.appendChild(press); media.remove();
-      var pb = el("button", "tg", bi("Press", "Na imprensa")); pb.type = "button"; pb.dataset.p = "m"; pb.setAttribute("aria-expanded", "false");
+      var pb = el("button", "tg", bi("Media coverage", "Na imprensa")); pb.type = "button"; pb.dataset.p = "m"; pb.setAttribute("aria-expanded", "false");
       row.appendChild(pb);
     }
 

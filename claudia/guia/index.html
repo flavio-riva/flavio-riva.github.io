@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cláudia de Públicas: o que os estudos encontraram</title>
+<meta name="claude:search" content="Conversa guiada com a Cláudia de Públicas: escolha um tema de política pública e veja o que as avaliações de impacto testaram, o que encontraram, para quem, em que condições e o que falta saber.">
+<meta name="description" content="Conversa guiada com a Cláudia de Públicas: escolha um tema de política pública e veja o que as avaliações de impacto testaram, o que encontraram, para quem, em que condições e o que falta saber.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* A mesa e a folha: a conversa fica à esquerda, sobre a mesa cor de areia; a folha do tema, à direita, se preenche
+     conforme a pessoa pergunta; as fontes ficam ao lado. Em tela estreita, conversa e tema viram duas abas. */
+  color-scheme:light;
+  --papel:#FFFEFB;
+  --areia:#F4EFE4;
+  --tinta:#27221B;
+  --tinta-2:#5E5648;
+  --tinta-3:#746B5C;
+  --linha:#DCD5C8;
+  --verde:#20372A;
+  --alta:#4A6741;      --alta-tinta:#3A5433;
+  --moderada:#C0902F;  --moderada-tinta:#76591A;
+  --baixa:#B5562F;     --baixa-tinta:#8C4222;
+  --nenhuma:#D5C9B6;   --nenhuma-tinta:#5E5648;
+  --titulo:'Lora','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  --ui:'DM Sans','Segoe UI',system-ui,-apple-system,sans-serif;
+  --calha:20px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--areia);color:var(--tinta);font:400 15px/1.55 var(--ui);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:var(--verde);text-underline-offset:2px;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px;border-radius:2px}
+[hidden]{display:none!important}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* graus de confiança do parecer: a caixa enche conforme a confiança; lacuna é caixa vazia e tracejada */
+.g-alta{--c:var(--alta);--ct:var(--alta-tinta);--n:100%}
+.g-moderada{--c:var(--moderada);--ct:var(--moderada-tinta);--n:62%}
+.g-baixa{--c:var(--baixa);--ct:var(--baixa-tinta);--n:30%}
+.g-nenhuma{--c:var(--nenhuma);--ct:var(--nenhuma-tinta);--n:0%}
+.g-lacuna{--c:transparent;--ct:var(--tinta-2);--n:0%}
+.cx{display:inline-block;flex:none;width:8px;height:12px;border:1.25px solid var(--ct);border-radius:1.5px;background:linear-gradient(to top,var(--c) var(--n),transparent var(--n))}
+.cx.g-lacuna{border-style:dashed}
+.marca{appearance:none;border:0;background:none;padding:4px 3px;margin:0;cursor:pointer;line-height:0;border-radius:2px;vertical-align:-3px}
+.marca .cx{display:block;width:9px;height:13px}
+.marca:hover .cx{box-shadow:0 0 0 2px var(--papel),0 0 0 3px var(--ct)}
+
+/* faixa */
+.faixa{flex:none;background:var(--verde);color:#F1EDE4}
+.faixa-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:9px var(--calha);min-height:44px}
+.faixa :focus-visible{outline-color:#F1EDE4}
+.marca-pagina{display:inline-flex;align-items:center;gap:10px;font:600 17.5px/1 var(--titulo);white-space:nowrap}
+.marca-pagina svg{flex:none;display:block}
+.abas{display:none;gap:4px}
+.abas button{appearance:none;border:0;background:none;color:#F1EDE4;cursor:pointer;font:500 14px/1 var(--ui);padding:7px 10px;border-radius:4px;white-space:nowrap}
+.abas button[aria-pressed="true"]{background:#F1EDE4;color:var(--verde)}
+
+/* o palco: conversa | folha do tema | fontes */
+.palco{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:clamp(320px,38%,430px) minmax(0,1fr)}
+.col-conversa{display:flex;flex-direction:column;min-height:0;min-width:0;border-right:1px solid var(--linha)}
+.rolo{flex:1 1 auto;min-height:0;overflow-y:auto;position:relative}
+.coluna{padding:0 var(--calha)}
+.rolo .coluna{padding-bottom:26px}
+.lado{min-height:0;min-width:0;overflow-y:auto}
+
+/* abertura da conversa */
+.abre{display:grid;grid-template-columns:minmax(0,1fr) clamp(84px,29%,128px);column-gap:14px;padding:22px 0 0;border-bottom:1px solid var(--linha)}
+.abre h1{grid-column:1 / -1}
+.abre-resto{grid-column:1;min-width:0;padding-bottom:18px}
+h1{font:600 25px/1.18 var(--titulo);letter-spacing:-.012em;text-wrap:balance}
+.sub{font:400 15.5px/1.5 var(--titulo);color:var(--tinta-2);margin-top:10px}
+.claudia{grid-column:2;grid-row:2;line-height:0;align-self:end}
+.claudia img{display:block;width:100%;height:auto}
+
+.conversa{display:flex;flex-direction:column;gap:22px;padding-top:22px}
+
+/* a fala da pessoa */
+.fala-p{align-self:flex-end;max-width:88%;background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:9px 13px;font:400 15.5px/1.5 var(--ui);overflow-wrap:anywhere}
+
+/* a fala da Cláudia */
+.fala-c{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:10px;align-items:start}
+.avatar{display:block;width:32px;height:32px;border-radius:50%;border:1px solid var(--linha);background:#EFE8D9 url(claudia.png) no-repeat -38px 0/115px auto}
+.fala-corpo{display:grid;gap:11px;min-width:0;padding-top:3px}
+.fala-texto{font:400 16.5px/1.6 var(--titulo);overflow-wrap:anywhere}
+.fala-texto .marca:first-of-type{margin-left:4px}
+.fala-lista{font:400 15.5px/1.55 var(--titulo);display:grid;gap:5px;padding-left:16px;list-style:disc}
+.ver-folha{display:none}
+
+/* as opções: o que a pessoa pode responder */
+.opcoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.opcoes button,.ver-folha{appearance:none;cursor:pointer;border:1px solid var(--verde);background:var(--papel);color:var(--verde);border-radius:4px;padding:8px 12px;min-height:40px;font:500 14.5px/1.3 var(--ui);text-align:left}
+.opcoes button:hover,.ver-folha:hover{background:var(--verde);color:#F1EDE4}
+.opcoes button.fraca{border-color:transparent;background:none;text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;padding-left:4px;padding-right:4px;font-weight:400}
+.opcoes button.fraca:hover{background:none;color:var(--verde);text-decoration-thickness:2px}
+.opcoes .conta{font-weight:400;opacity:.75;margin-left:6px}
+
+/* pé da conversa: o campo de procurar */
+.pe{flex:none;border-top:1px solid var(--linha);padding:12px 0 10px}
+.escreve{position:relative;display:flex;gap:10px;align-items:stretch}
+.escreve input{flex:1;min-width:0;height:46px;padding:0 12px;border:1px solid var(--tinta-3);border-radius:4px;background:#fff;color:var(--tinta);font:400 16px/1.4 var(--ui)}
+.escreve input::placeholder{color:var(--tinta-3)}
+.escreve button{flex:none;appearance:none;border:0;border-radius:4px;background:var(--verde);color:#F1EDE4;height:46px;padding:0 18px;cursor:pointer;font:600 15px/1 var(--ui)}
+.escreve button:hover{background:#2C4A39}
+.nota{font:400 12.5px/1.5 var(--ui);color:var(--tinta-2);margin-top:8px}
+
+/* a folha */
+.col-folha{padding:18px var(--calha) 22px;min-width:0}
+.folha{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:22px 26px 14px;max-width:860px;margin:0 auto}
+.folha-topo{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h2{font:600 20px/1.25 var(--titulo);text-wrap:balance}
+.elo{appearance:none;border:0;background:none;padding:2px 0;cursor:pointer;color:var(--verde);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;font:400 13.5px/1.5 var(--ui)}
+.meta{font:400 13.5px/1.5 var(--ui);color:var(--tinta-2);margin-top:5px}
+.selo{font:400 14px/1.55 var(--titulo);color:var(--tinta);border-left:3px solid var(--moderada);padding:2px 0 2px 12px;margin-top:14px;max-width:70ch}
+.selo.com-parecer{border-left-color:var(--alta)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+.filtro{display:flex;flex-wrap:wrap;gap:6px}
+.filtro button{appearance:none;cursor:pointer;border:1px solid var(--linha);background:none;border-radius:4px;padding:5px 10px;font:500 13px/1.3 var(--ui);color:var(--tinta-2)}
+.filtro button[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:#F1EDE4}
+
+/* a lista de temas */
+.area{margin-top:20px}
+.area h3{font:600 13px/1.4 var(--ui);color:var(--tinta-2);letter-spacing:.01em}
+.temas{margin-top:4px}
+.temas li{border-top:1px solid var(--linha)}
+.temas button{appearance:none;border:0;background:none;cursor:pointer;width:100%;text-align:left;padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:baseline}
+.temas .nome{font:500 16px/1.35 var(--titulo);color:var(--verde);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;text-decoration-color:transparent}
+.temas button:hover .nome{text-decoration-color:currentColor}
+.temas .quanto{font:400 13px/1.4 var(--ui);color:var(--tinta-2);white-space:nowrap}
+.temas .tem-parecer{grid-column:1 / -1;font:400 13px/1.4 var(--ui);color:var(--alta-tinta);display:flex;align-items:center;gap:6px;margin-top:2px}
+
+/* as seções da folha */
+.secs{margin-top:18px}
+.sec{border-top:1px solid var(--linha);padding:13px 0 15px}
+.sec-cab{appearance:none;border:0;background:none;cursor:pointer;padding:0;width:100%;text-align:left;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sec-cab h3{font:600 16.5px/1.35 var(--titulo);color:var(--verde)}
+.sec.aberta .sec-cab h3{color:var(--tinta)}
+.sec-cab .abrir{font:400 13px/1.4 var(--ui);color:var(--verde);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;white-space:nowrap}
+.sec.aberta .sec-cab{cursor:default}
+.sec.aberta .abrir{display:none}
+.sec-corpo{display:grid;gap:12px;margin-top:10px;min-width:0}
+.sec:not(.aberta) .sec-corpo{display:none}
+.sec-intro{font:400 14px/1.55 var(--ui);color:var(--tinta-2);max-width:70ch}
+.sec-intro + .sec-intro{margin-top:-6px}
+@keyframes chega{from{background:#EADFC6}}
+.sec.nova{animation:chega 2s ease-out}
+.mais{justify-self:start}
+
+/* a ficha de um estudo */
+.ficha{border:1px solid var(--linha);border-radius:4px;background:#FBF8F2;padding:11px 14px 12px;min-width:0}
+.ficha-topo{font:500 13px/1.45 var(--ui);color:var(--tinta-2)}
+.ficha-topo b{font-weight:600;color:var(--tinta)}
+.ficha-int{font:400 13.5px/1.45 var(--ui);color:var(--tinta-2);margin-top:2px;overflow-wrap:anywhere;max-width:70ch}
+.ficha-texto{font:400 15.5px/1.6 var(--titulo);margin-top:6px;overflow-wrap:anywhere;max-width:70ch}
+.ficha-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin-top:9px;font:400 13.5px/1.5 var(--ui)}
+.ficha-dl dt{color:var(--tinta-2);white-space:nowrap}
+.ficha-dl dd{overflow-wrap:anywhere}
+.ficha-ul{margin-top:8px;display:grid;gap:5px;padding-left:16px;list-style:disc;font:400 14.5px/1.55 var(--titulo);max-width:70ch}
+.ficha-ul li::marker{color:var(--tinta-3)}
+.ficha h4{font:600 12.5px/1.4 var(--ui);color:var(--tinta-2);margin-top:12px}
+.aviso{font:400 13px/1.5 var(--ui);color:var(--tinta-2);margin-top:8px}
+.ingles{font-family:var(--ui);font-size:.86em;color:var(--tinta-2)}
+
+/* as estimativas de uma ficha */
+.ests{margin-top:8px;display:grid}
+.est{position:relative;display:grid;grid-template-columns:16px minmax(0,1fr) auto;column-gap:9px;align-items:baseline;padding:7px 0;border-top:1px solid var(--linha)}
+.est:first-child{border-top:0}
+.sinal{width:12px;height:12px;align-self:start;margin-top:5px;color:var(--tinta)}
+.sinal svg{display:block}
+.est-rot{font:400 14.5px/1.45 var(--titulo);overflow-wrap:anywhere}
+.est-meta{display:block;font:400 12.5px/1.5 var(--ui);color:var(--tinta-2);margin-top:1px;overflow-wrap:anywhere}
+.est-val{font:600 14.5px/1.45 var(--ui);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.est.sem .est-val,.est.zero .est-val{font-weight:400}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 18px;font:400 13px/1.5 var(--ui);color:var(--tinta-2)}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda .sinal{margin:0;align-self:center}
+details.como{font:400 13px/1.55 var(--ui);color:var(--tinta-2);max-width:70ch}
+details.como summary{cursor:pointer;width:max-content;max-width:100%;color:var(--verde);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px;list-style:none}
+details.como summary::-webkit-details-marker{display:none}
+details.como p,details.como dl{margin-top:6px}
+details.como dt{font-weight:600;color:var(--tinta);margin-top:6px}
+
+/* o parecer, quando o tema tem */
+.cartao{border:1px solid var(--linha);border-left:3px solid var(--ct,var(--tinta-2));border-radius:4px;background:#FBF8F2;padding:11px 14px 12px;max-width:70ch;min-width:0}
+.cartao.g-lacuna{border-left-style:dashed}
+.cartao-topo{display:flex;align-items:center;gap:8px;font:500 13px/1 var(--ui);color:var(--ct)}
+.cartao-texto{font:400 15.5px/1.6 var(--titulo);margin-top:7px;overflow-wrap:anywhere}
+.cartao-pre{font:400 13px/1.5 var(--ui);color:var(--tinta-2);margin-top:8px}
+.cartao.nova{animation:chega 2s ease-out}
+.comp{margin-top:14px}
+.comp-cab{font:600 14.5px/1.4 var(--ui)}
+.comp-cab span{color:var(--tinta-3);margin-right:6px}
+.comp-pergunta{font:400 14px/1.5 var(--titulo);color:var(--tinta-2);margin-top:2px}
+.comp-itens{display:grid;gap:10px;margin-top:9px}
+.resposta{font:400 15.5px/1.6 var(--titulo);max-width:70ch}
+
+/* as fontes */
+.col-fontes{padding:4px var(--calha) 28px;min-width:0}
+.col-fontes-in{max-width:860px;margin:0 auto}
+.fontes{margin-top:10px}
+.fonte{padding:9px 0 10px;border-top:1px solid var(--linha)}
+.fonte-nome{font:500 13.5px/1.45 var(--ui)}
+.fonte-meta{font:400 12.5px/1.45 var(--ui);color:var(--tinta-2);margin-top:1px;overflow-wrap:anywhere}
+
+@media (min-width:1240px){
+  .lado{display:grid;grid-template-columns:minmax(0,1fr) 290px;overflow:hidden}
+  .col-folha,.col-fontes{min-height:0;overflow-y:auto}
+  .col-fontes{padding:22px var(--calha) 28px 18px;border-left:1px solid var(--linha)}
+  .lado.sem-fontes{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:819px){
+  :root{--calha:16px}
+  .abas{display:flex}
+  .palco{display:flex}
+  .col-conversa,.lado{flex:1 1 auto;min-width:0;border-right:0}
+  body[data-vista="conversa"] .lado{display:none}
+  body[data-vista="tema"] .col-conversa{display:none}
+  .ver-folha{display:inline-block;justify-self:start}
+  .col-folha{padding:12px 12px 16px}
+  .folha{padding:18px 16px 8px}
+  .ficha-dl{grid-template-columns:minmax(0,1fr)}
+  .ficha-dl dt{margin-top:4px}
+}
+@media (max-width:519px){
+  .faixa-in{flex-wrap:wrap;row-gap:8px;padding-bottom:8px}
+  .abas{flex:1 0 100%}
+  .abas button{flex:1;padding:8px 10px}
+  .temas button{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:419px){
+  h1{font-size:23px}
+}
+</style>
+</head>
+<body data-vista="conversa">
+
+<header class="faixa">
+  <div class="faixa-in">
+    <span class="marca-pagina"><svg width="21" height="25" viewBox="0 0 24 28" aria-hidden="true"><rect x="1" y="1" width="22" height="26" rx="3" fill="#FFFEFB"/><rect x="4.5" y="4.6" width="15" height="3.8" rx="1" fill="#4A6741"/><rect x="4.5" y="9.7" width="15" height="3.8" rx="1" fill="#C0902F"/><rect x="4.5" y="14.8" width="15" height="3.8" rx="1" fill="#B5562F"/><rect x="4.5" y="19.9" width="15" height="3.8" rx="1" fill="#D5C9B6"/></svg>Cláudia de Públicas</span>
+    <div class="abas">
+      <button type="button" id="aba-conversa" aria-pressed="true">Conversa</button>
+      <button type="button" id="aba-tema" aria-pressed="false">Temas</button>
+    </div>
+  </div>
+</header>
+
+<div class="palco">
+  <main class="col-conversa" aria-label="Conversa">
+    <div class="rolo" id="rolo">
+      <div class="coluna">
+        <section class="abre">
+          <h1 id="abertura"></h1>
+          <div class="abre-resto"><p class="sub" id="sub"></p></div>
+          <figure class="claudia"><img src="claudia.png" width="720" height="900" alt="Cláudia, servidora pública de crachá, segura uma ficha com quatro faixas de cor."></figure>
+        </section>
+        <div class="conversa" id="conversa" role="log" aria-live="polite" aria-label="Conversa"></div>
+      </div>
+    </div>
+    <footer class="pe">
+      <div class="coluna">
+        <form class="escreve" id="form">
+          <label class="so-leitor" for="campo">Palavra para procurar</label>
+          <input id="campo" name="palavra" type="text" maxlength="120" autocomplete="off" enterkeyhint="search">
+          <button type="submit">Procurar</button>
+        </form>
+        <p class="nota" id="nota"></p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lado sem-fontes" id="lado">
+    <section class="col-folha" aria-label="Tema">
+      <div class="folha" id="folha"></div>
+    </section>
+    <aside class="col-fontes" id="col-fontes" aria-labelledby="t-fontes" hidden>
+      <div class="col-fontes-in">
+        <h2 id="t-fontes">Fontes</h2>
+        <ul class="fontes" id="fontes"></ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script type="application/json" id="dados">{"f":{"abertura":"Sobre que política você quer saber?","sub":"Reuni o que avaliações de impacto encontraram em {temas} temas. São {fichas} fichas de estudo, tiradas de {artigos} artigos.","ola":["Oi, eu sou a Cláudia. Cada ficha resume um estudo: o que foi feito, para quem, com o que foi comparado e o que mudou.","Quem leu os artigos e preencheu as fichas foi um modelo de linguagem, e nenhuma pessoa conferiu ainda. Por isso cada número vem com a tabela do artigo de onde saiu.","Escolha uma área, ou escreva uma palavra aqui embaixo."],"perguntas":[{"id":"testado","chip":"O que foi testado?","titulo":"O que foi testado"},{"id":"resultado","chip":"Deu resultado?","titulo":"O que os estudos encontraram"},{"id":"quem","chip":"Para quem?","titulo":"Para quem"},{"id":"condicoes","chip":"Em que condições?","titulo":"Em que condições"},{"id":"porque","chip":"Por quê?","titulo":"Por quê"},{"id":"falta","chip":"O que falta saber?","titulo":"O que falta saber"}],"pergunta_parecer":{"chip":"O que diz o parecer?","titulo":"Parecer"},"tema_sem_triagem":"Este tema ainda não passou por triagem: pode haver estudo que não é bem deste assunto, e o mesmo experimento pode aparecer em mais de uma ficha.","tema_com_parecer":["Este tema tem um parecer: {afirmacoes} afirmações, cada uma com a fonte e o grau de confiança.","Ele usa {usadas} das {total} fichas do tema, as que passaram pela triagem{outras}.","Um teste automático confere se o texto do parecer diz o mesmo que as fichas. As fichas, aqui também, foram preenchidas por modelo e ninguém as conferiu contra os artigos."],"parecer_outras":", e mais {n} de outra coleção","parecer_filtro":"Nas perguntas abaixo, mostro as fichas do parecer. As outras continuam à mão, cada uma com o motivo de ter ficado de fora.","filtro_parecer":"Fichas do parecer","filtro_todas":"Todas as fichas","no_parecer":"usada no parecer","fora_do_parecer":"A triagem do parecer deixou esta ficha de fora: {motivo}.","resp_resultado_parecer":"Não somo esses números aqui. O que dá para concluir deles, e com que confiança, está no parecer.","o_que_quer":"O que você quer saber?","resp_testado":"Em cada ficha: o que foi feito, para quem e com o que foi comparado.","resp_resultado":["Não somo esses números. São resultados diferentes, medidos de formas diferentes, e somá-los pede um trabalho que este tema ainda não teve.","Com tantas estimativas, algumas se distinguem de zero só por acaso."],"resp_quem":"É o que cada artigo diz sobre diferenças entre grupos. Leia como pista: quando a comparação entre grupos não foi planejada antes do estudo, ela engana com mais facilidade.","resp_condicoes":"Abaixo, onde cada programa aconteceu, quem executou e o que o artigo registra de dificuldade na execução.","resp_porque":"É o caminho que cada artigo propõe entre o programa e o resultado. É a explicação dos autores, e nem sempre o estudo testou cada passo.","resp_falta":"Abaixo, o que cada ficha anota que o artigo não informa.","legenda_estimativas":{"sobe":"aumento que se distingue de zero","desce":"redução que se distingue de zero","zero":"não se distingue de zero","sem":"a ficha não traz medida de incerteza","nota":"Distinguir de zero, aqui, quer dizer: p-valor abaixo de 0,05 ou intervalo de confiança que não contém o zero. Os números aparecem como estão na ficha. Em pontos percentuais, algumas fichas escrevem 0,05 e outras escrevem 5 para o mesmo efeito; a média do grupo de comparação, ao lado, ajuda a ver a escala."},"desenhos":{"sorteio":{"nome":"sorteio","explica":"Quem recebe o programa é decidido por sorteio. Como o sorteio não escolhe ninguém, os dois grupos se parecem, e a diferença entre eles no fim mede o efeito."},"did":{"nome":"diferença em diferenças","explica":"Compara a mudança ao longo do tempo em quem recebeu o programa com a mudança em quem não recebeu. Vale se os dois grupos seguiriam a mesma tendência sem o programa."},"rdd":{"nome":"regressão descontínua","explica":"Compara quem ficou logo acima com quem ficou logo abaixo de uma linha de corte, como uma nota ou uma renda máxima. O resultado vale para quem está perto do corte."},"iv":{"nome":"variável instrumental","explica":"Usa algo que muda a participação no programa sem afetar o resultado por outro caminho. O resultado vale para quem participa por causa disso."},"psm":{"nome":"pareamento","explica":"Compara participantes com não participantes parecidos nas características que foram medidas. Diferenças que ninguém mediu podem distorcer o resultado."},"antes-depois":{"nome":"antes e depois","explica":"Compara as mesmas pessoas antes e depois, sem grupo de comparação. Não separa o efeito do programa do que mudaria de qualquer jeito."},"efeitos-fixos":{"nome":"efeitos fixos","explica":"Compara cada unidade com ela mesma ao longo do tempo. Não elimina o que muda junto com o programa."},"controle-sintetico":{"nome":"controle sintético","explica":"Monta um grupo de comparação com a combinação de outras unidades que mais se parece com a que recebeu o programa."},"estrutural":{"nome":"modelo estrutural","explica":"Estima um modelo do comportamento das pessoas e simula o programa dentro dele. O resultado depende das hipóteses do modelo."},"misto":{"nome":"métodos combinados","explica":"O artigo combina mais de um método de comparação."},"revisao":{"nome":"revisão de estudos","explica":"O artigo reúne resultados de outros estudos, e não um estudo próprio."},"outro":{"nome":"outro método","explica":"A ficha não classifica o método em nenhuma das categorias acima."}},"medidas":{"percentage point":"pontos percentuais","standardized":"desvios-padrão","level change":"na unidade do resultado","odds ratio":"razão de chances (1 quer dizer sem efeito)","hazard ratio":"razão de riscos (1 quer dizer sem efeito)","log odds":"log da razão de chances","log change":"variação em log","log points":"pontos de log","percentage":"por cento","elasticity":"elasticidade","percentile point":"pontos de percentil"},"escalas":{"pilot":"piloto","regional":"regional","national":"nacional"},"quem_fez":{"government":"governo","academic":"pesquisadores","university":"pesquisadores","NGO":"organização da sociedade civil","mixed":"mais de um tipo de organização","private":"empresa"},"meios":{"urban":"área urbana","rural":"área rural","mixed":"áreas urbanas e rurais"},"tipos_pub":{"peer_reviewed":"revista com revisão por pares","working_paper":"texto para discussão","report":"relatório","thesis":"tese","book_chapter":"capítulo de livro"},"graus":{"alta":"confiança alta","moderada":"confiança moderada","baixa":"confiança baixa","nenhuma":"sem evidência"},"campo":"Procure uma palavra: emprego, mulheres, custo…","campo_curto":"Procure uma palavra","nota_campo":"Eu procuro a palavra nas fichas. Ainda não respondo a perguntas escritas.","nota_pe":"As fichas foram preenchidas por um modelo de linguagem e ainda não foram conferidas. Não é um serviço oficial."},"areas":[{"nome":"Saúde","temas":[{"p":"002.MCH","nome":"Atenção primária à saúde materno-infantil","n":11,"art":10,"est":160,"pai":7,"br":1,"al":1,"anos":[2009,2020],"pal":"saude infantil atencao primaria materno logaritmo casos renda caso confirmados ebola notificados qualidade unidades peso pontuacao anual bruta contagem domicilios receberam rurais comparacao comunitarias criancas manejo programa altura atendimento baixo centros completa comunitarios escore idade pilar satisfacao servicos algum bebes condados cuidados escola escolar familiar informacao informacoes nascimento notas planejamento social somente teste trabalho vida angina apoio asma atras atraso binaria cccs conclusao continuaram coortes correto deficit doses durante fluxo formacao gestantes governo infancia informais matriculas medicos meninos menores nascer notificado paroquias permanencia polio porta prestadores profissionais progresso quintil rendimentos responsabilizacao semanas series superior tratamento asha baixa canguru capacitacao clinicas condado diarreia domiciliar domiciliares elegiveis emprego ensino expostos facilitacao federal historico intervencao lista matematica mortalidade nascidos natal oferece porcentagem portugues primeira privadas qualquer resposta ultimos vhsnc visitacao visitas acompanhamento adicional adulta afetadas aldeias alta amamentacao antes antibioticos anticoncepcionais apenas aposentadoria brasil componente comunidades confirmado contando costume crianca departamentos duracao encaminhado enfermeiros estado estrategia estudantes exame exames existente exposicao familia families","kb":60},{"p":"006.HFIN","nome":"Financiamento da saúde pública","n":1,"art":1,"est":4,"pai":1,"br":1,"al":0,"anos":[2024,2024],"pal":"saude financiamento publica mortalidade causas gasto infantil receitas base bebes constitucional emenda existentes gastavam geral horas linha maes mantiveram minimo municipais municipios neonatal niveis obrigatorio populacao primeiras","kb":2},{"p":"012.ABORT","nome":"Regulamentação do aborto","n":11,"art":9,"est":77,"pai":5,"br":0,"al":5,"anos":[1999,2024],"pal":"aborto regulamentacao desenvolvimento fator prisoes cognitivo legalizacao matricula universidade mulheres acesso crime estados hogares infantiles pais socioemocional violento baixo financiamento nascidas nascimentos abortos adolescencia antes baccalaureate bacharelado contra criancas crimes ensino escolas exame idade legal mejorados nascimento nota patrimonio percentual programa saude situacao socioeconomico trabalham adicional coortes faculdade gravidezes ingresso legalizado liberalizacao pobreza reprodutiva adequado adiada adolescentes apgar auxiliares capacitacao casamento conclusao contraceptivos dezembro emprego escore estupro exceto exito familias filho fora fundacion governamental governo habituais homicidio implementacao maternidade medio melhoria melhorias minuto modernos nascer natal padrao pessoal planejadas professores publicas qualidade realizacao reforco reforma romenia transicao vive wade anomalias anterior assistencia caso casos cinco continuou contracepcao contratacao coorte criterios decisao disturbios estaduais estadual estudantes eugenica exposicao fetais filhos fornece geneticos gestantes ilegais ilegal incompativeis indesejados infantil janeiro jovens julho kessner legais liberalizado ministerio mortalidade mudanca natalidade nenhum ordem periodo peso politica posterior problemas profissional proibicao proibido publica razao recebe reformas restritiva risco segunda semanas sexo social superior taiwan tinham","kb":29},{"p":"014.WASH","nome":"Saneamento básico","n":17,"art":16,"est":101,"pai":12,"br":0,"al":3,"anos":[2005,2023],"pal":"agua saneamento basico domicilios infantil mortalidade cloro causas domicilio criancas infraestrutura menores porta diarreia produto programa purificacao receberam estudo marketing nascentes preco rurais vales clorin incidencia coli comparacao compra contaminacao gratuita intervencao latrina nascente populacao resgate abastecimento acesso baixa beber cloracao desprotegidas diferentes disposicao doencas geral limpia meio moradores niveis pagar plataformas producao renda sanitation servicos subsidios aberto aldeias altura armazenada avaliacao durante fonte gasto gratuito instalacao livre nenhuma padrao periodo pobres privadas produtos proprio qualquer redes tempo tssm urbanos verificado water adicionais administrativa apenas assistencia atual basica bebes campanha chefes consumo cupons defecacao diarreicas dispensadores distribuicao domiciliar encanada entrega escore esgoto estar febre fontes fornecimento fracao gastos idade informado latrinas melhoradas melhorias mensais mortes mulheres municipal municipios pequenas politica precos presenca project promocao protecao protection protegidas publicos quimica saude solucao sorteados spring suficiente tratamento usuarios viagens visitas abaixo africa agricola agricultores agudas anemia anteriores antes aquisicao argentina ascaris banheiros banho baseado basic branchements buscando canais cenario cereais cevada child","kb":40},{"p":"015.NUTR","nome":"Segurança alimentar e nutricional","n":27,"art":20,"est":199,"pai":9,"br":0,"al":2,"anos":[2005,2023],"pal":"alimentar nutricional seguranca idade imunizacao escore saude programa altura ensino trabalho vacinacao materno servicos cobertura campos criancas intervencao familiar infantil planejamento aleitamento exclusivo fundamental padrao publicos avaliacao cloro escolar incentivos renda comparacao emigracao fluxo iodo mulheres nenhuma populacao snap alimentos emprego horas matlab percepcao produtos antes area distribuicao mandir medio parto seva suplementacao apenas baixa credito escolas ferro filhos frequencia gestantes matricula menores mortalidade nascer nascidos presenca recebeu alimentacao amamentacao anteriores apoio assistencia confiaveis deficiencia diaria divulgacao escolaridade forca gana idosos imunizacoes informacao integral iodado mundial nascimento participacao racoes rural sarampo semanas tempo tratamento agentes agua aldeias beber bebes capacidade capsulas cognitivo completa contra disponiveis domiciliar domicilio domicilios durante fertil governo intervalo maternidade nascidas oleo peso polio projeto refeicoes reprodutiva segura solicitacao tamanho vermifugacao abaixo aborto absenteismo acesso aconselhamento acucar adicionais adicional advertencia afetados agricola aids altas alunos anemia anterior aprovacao assistido atual ausentes auxiliares beneficiarios campanha campanhas casa castas cerca cereais cicatriz colera coleta comunitario conflitos consumidor consumo conta","kb":72},{"p":"028.FPLAN","nome":"Planejamento familiar e saúde reprodutiva","n":27,"art":22,"est":394,"pai":9,"br":0,"al":1,"anos":[1997,2025],"pal":"familiar planejamento mulheres saude reprodutiva adolescencia escolaridade idade concluidos larc medio aborto parto ensino logaritmo antes natalidade gravidez adolescentes rendimentos anual campanha maternidade anuais radio emigracao fluxo nascidos renda educacao escore nascimentos adotou contracepcao mmse filhos intervencao servicos comparacao homens horas incidencia padrao trabalhadas vale atendimento baixa espontaneo conclusao coorte linha areas cognitivo condado contraceptivos experimento exposicao funcionamento natural ppmi programa receberam situacao abandono acesso aconselhamento clinica eficacia escolha maes matriculadas metodo natal novo sexual title algum binario casamento clinicas consulta consultas contraceptiva contraceptivo criancas domiciliares hora mortalidade pobreza salario visitas area atualmente bacharelado base cami clientes conjuge diploma emigrantes estoque falha fertilidade insercao interna midia primeiro radios trabalho vivos cares causas comprado conhecimento costume custos dolares efeito emprego estados familia filho fora geral implante infantil ingresso massa michigan moderna mulher nascidas nota obtencao prevalencia recebeu subpontuacao tamanho trabalhou universidade variacao abstinencia alta apenas assistida capacitacao classificacao cobrancas colorado composto comprados computador decisao diferencas distribuicao domiciliar escores esperada federal final","kb":152},{"p":"097.CBT","nome":"Terapia cognitivo-comportamental","n":18,"art":18,"est":149,"pai":8,"br":0,"al":1,"anos":[2010,2023],"pal":"terapia cognitivo comportamental fracao saude mental pontuacao prisoes depressao programa domicilio estudantes faturamento perdidas sessoes alunos controle ensino habilidades becoming crimes psicologico risco socioemocionais trabalho autorizados bartlett consumo estudo motivos mulheres renda sofrimento autoeficacia escolar jovens resultados situacao trabalhar tratamento violentos aconselhamento adulto alimentar baixa beneficiario coesao combinada comunidade diario domicilios equivalente fundamental intervencao planea pobres proximidade recursos rendimentos seguranca social alto base comportamento determinado emprego engajamento excluidos fisica gcses grave healthy homens incapaz linha matematica medio prazo remissao rodada suspensao activity adolescentes adultos ansiedade atencao aumentam baron capaz componentes conclusao crencas economica economicos educacao escolares escolas extremamente futuro gasto headstart intimo match melhora minorias necessidades orientacao orientadores parceiro pobreza poder positiva primaria program programme psicologia psicossociais psicossocial psicoterapia qualquer servicos taxas transferencias tutoring violencia acompanhamento adequado affirmation afro alcance alta altruismo americanos apenas apoio areas aspiracoes aspirations atendidas ativos aumento autoavaliada autoavaliado beneficiarios blessings brigando casadas cash chicago cognitivas combate combinados concluintes condicao conduzidos confianca conversa count criminalidade desarrollo","kb":33}]},{"nome":"Primeira infância","temas":[{"p":"007.LEAVE","nome":"Licença maternidade e paternidade","n":12,"art":12,"est":143,"pai":4,"br":0,"al":1,"anos":[2003,2022],"pal":"licenca maternidade paternidade pontuacao empregada emprego maes semanas trabalhando desenvolvimento volta materno remunerada tadi amamentacao desempenho parental primeiro trabalho parto piat anterior cognitivo estendida reforma trabalham continuidade crianca cuidado elegiveis empregador linguagem antes cognitiva ensino fora ppvt rendimentos apenas beneficios canada desemprego employment extensao infantil insurance leitura matematica parentalidade protecao seguro socioemocional canadenses cota deixou duracao exclusiva frequencia noruega pais probabilidade provincias saude temperamento abandono acalmar adesao agressividade bebes casadas criancas dificuldade direito dois empregadas empregados exercicio familiar funcionamento habilidade hostil ineficaz logaritmo materna maternos medio mental motor motora nascidos politica pontuacoes positiva precoce qualquer receberam recem reformas regras renda reposicao responsaveis risco salarios superior testes trabalha abril adiaram alta amamentar ansiedade anteriores arterial ativo cardiaco causa chile choro civil colesterol completa costas cronica curta depressao deram dezembro diabetes diario diastolica domicilios escolar estado estresse expansao familias fecundidade filhos formal fundamental futuro geral hiperatividade implementacao indireta integral know longo mantiveram maximo metabolica mortalidade mulheres nascidas nenhuma notas numbers obesidade padrao","kb":39},{"p":"018.HVIS","nome":"Visitas domiciliares para acompanhamento e estimulação na primeira infância","n":20,"art":17,"est":346,"pai":11,"br":1,"al":3,"anos":[2006,2022],"pal":"visitas domiciliares estimulacao desenvolvimento infancia primeira escore acompanhamento pontuacao criancas linguagem bayley habilidades saude peso programa cognitivo composto parentalidade brincadeira infantil alimentacao bebe motoras educacao materno idade nutricional psicossocial comparacao consumo emprego expressiva problemas receberam rendimentos baixa comportamento maes margem motor sessoes socioemocional crianca domicilios grossas intervencao leitura matematica receptiva altura complementar comprimento familias nutricao padrao padronizada pobres rurais serie series apenas bebes empregos externalizacao home internalizacao mental suplementacao aconselhamento amamentacao atendimento atividades behavior centros checklist composta dass fator finas gestantes icds integrado materiais parent pequenas renda resposta resumo servicos severa variacao aleitamento child conhecimento development domiciliar escolar existentes extensiva integral integrated intensiva nanismo norma peito psicomotor quinzenais recebeu services social tempo teste vezes acesso acima aldeias binp bruta capacidade castas cbcl clinicas comunicacao comunidades comunitarios crescimento desnutridas dominios escala exclusivo familia griffith imunizacoes materna medio meio mensagens notas observada parentais pobreza primeiro punicao reach resolucao saudavel seguranca semana semanas tipos transformado tratamento verbal abaixo adaptado alimentar alto asma autocuidado","kb":129},{"p":"023.PREKU","nome":"Currículo de creches e pré-escolas","n":3,"art":3,"est":23,"pai":2,"br":0,"al":0,"anos":[2021,2022],"pal":"curriculo escolas creches executivas funcoes linguagem matematica criancas habilidades escolar estruturado pontuacao somada cinco educacao escola francesa idade leitura matematicas montessori publica adaptada adaptado agder aprendizagem baixa baseado brincadeira brincadeiras capacitacao centros comparacao competencia conhecimento continuaram convencional costume curiosidade desfavorecidos diretrizes ensino especificas estudantes frances groups intentional learning livre memoria metas metodos more natural norwegian padrao pedagogico playful practice preschool problemas professores projeto publicas publico quantitativo renda resolucao rotina seguindo segundo sistema social subjetiva towards trabalho tradicao vocabulario","kb":9},{"p":"032.PREKA","nome":"Acesso a creches e pré-escolas para famílias de baixa renda","n":35,"art":34,"est":337,"pai":9,"br":2,"al":3,"anos":[1999,2022],"par":{"afs":17,"usadas":9},"pal":"renda baixa start familias acesso head creches escolas pontuacao ensino criancas escolar programa habilidades matricula idade piat receptivo vocabulario infancia pobreza ppvt superior leitura medio testes cognitivas conclusao desenvolvimento cuidado primeira woodcock desnutricao raciocinio creche matematica participacao cognitivo pais abaixo repetencia envolvimento linha matematico munoz resultados semana trabalhadas altura escola frequentaram horas motoras nenhum problemas reconhecimento adolescencia adultos casa cognitivos combinada comunicacao condado desfavorecidos durante emprego exposicao infantil johnson maes nenhuma aguda brincadeiras centros comportamento criminal educacao frequencia logaritmo peso pipps publica resumo trabalho assistencia bolsa compreensao condados conhecimento credito desfavorecidas escolaridade escore estudos fora geral global gravidez habilidade interacao jovens letras linguagem materno oferta portugues programas qualquer receptiva score situacao sorteio televisao tvip acusado atividades autossuficiencia bienestar capital causa comunitarios concluiu crianca crime criminalidade cronica dela disponibilidade disponivel economica elegiveis elegivel escolares espera estado familiar fichado filhos finas grossas hogares hospitalar humano internacao jardim justica lista memoria meninos nascidas nascimento nomeacao nutricional oportunidades parentalidade pequenas pobres publicas recebimento rendimentos","kb":119},{"p":"044.MODEL","nome":"Berçários, creches e pré-escolas modelo","n":31,"art":26,"est":251,"pai":2,"br":0,"al":0,"anos":[1986,2021],"pal":"bercarios creches escolas modelo programa comparacao pontuacao renda perry saude cuidado baixa cognitivo conclusao preschool abecedarian afro americanos receberam recebeu ensino escolar intervencao medio baixo desfavorecidos educacao faculdade trabalho composto projeto risco domiciliares familias infancia vida infantil problemas qualidade servicos crescimento criancas escala idade materno prevalencia tratamento visitas carolina cognitiva crianca desempenho desigualdade early educacional emprego escore experimento habilidade implementada nunca peso avaliacoes casa centro deficit desenvolvimento frequencia integral longo project testes atendimento bebes completa comportamento condicoes creche escola habituais pais pontuacoes primeira receptivo rendimentos tabagismo vocabulario alta comprimento ferro formula fortificada fraldas gratuitas ihdp intervencoes jardim nenhuma prisoes training academy adesao apenas arranjos assistencia binet chicago comunitarios development disponiveis especial health heights horas incentivo infant minoria nascer nutricionais nutricional parent situacao sociais social stanford tempo verbal adulta alem consumo controles encaminhamento encaminhamentos escolaridade execucao fatores fisica gratuita incentivos intensivo mensal mental oferta periodo prematuros preso retardo sobrepeso socioeconomico suplementos suspenso acesso aconselhamento alimentar amigos analise anterior apoio apropriado brutos","kb":86}]},{"nome":"Escola","temas":[{"p":"035.EDMGT","nome":"Aprimoramento da gestão em redes educacionais","n":13,"art":12,"est":103,"pai":8,"br":2,"al":4,"anos":[2009,2022],"pal":"gestao aprimoramento educacionais redes taxas aprovacao matematica repetencia escolas teste alunos desempenho pontuacao ensino serie notas escola gcse programa receberam capacitacao diretores divulgacao escolar intervencao leitura matricula comparacao nota professores estudantes fundamental testes apenas conducao devolutiva eficiencia eobr futuro jovem medio praticas consequencia funcionarios gosto habituais motoristas proficiencia publicas abandono acompanhamento alta apoio baron caminhoneiros comipems composto continuaram contraturno coup diagnostica distrito divulgados educacao emocional engajamento espanhol exame existentes financeiros financiamento foram frequencia grant habilidades horas horistas identificacao individual intervencoes maintained melhoria metricas nova painel pontuacoes pouce profissional publica quociente realizacao realizam risco series sessoes situacao socioemocionais subescore subsidios tarefas trabalhadores transporte absenteismo academico acesso administradas agemad ajuda aluno amelioration areas assistencia autoridade avaliacao avaliacoes baixa baixo baseada calidad casa cascata centro cepe ciencias circuitos codigos completas compreensao continuou controle conversao costume data definicao depois desarrollo direta distritos dois educacional education entrada entraram envolvido escuela escuelas esporte estudos evitar ferramentas fonologia formacao frances gerencial geridas geridos gestion governanca governo habitual","kb":36},{"p":"056.SINFO","nome":"Divulgação de informação sobre qualidade escolar","n":29,"art":23,"est":186,"pai":11,"br":0,"al":4,"anos":[2016,2024],"pal":"informacao escolar qualidade desempenho divulgacao pais ensino alunos testes fundamental matematica pontuacoes boletins leitura comparacao frequencia intervencao escola criancas escolares escolas receberam letramento professores academico apenas compreensao habilidades mensalidades star step texto matricula mensagens padronizadas renda combinado aluno baixa crianca filhos habituais reunioes comunicacao domicilios faltas filho notas pontuacao recebeu aldeias crencas habitual lingua programa series tarefas abandono alcool biblioteca brac comparecimento digital disciplinas educacao estudantes gastos longo maconha medio minorias rurais rural semanais serie abandonaram aulas cacau contato continuaram desenvolvido devolutiva eduq entregues estudos familias final fornecimento governamentais incentivo intencao livros meninas mensais mercado minutos mocambique movva negocio nudges online operacao padrao participacao produtoras regioes relacao servicos tempo teste transferencias usar vida absenteismo acesso alertas alocacao aparece ativos boletim caderno china comportamentais comunicados deixadas didaticos dificuldade distribuicao donos entregue escolha exercicios experimentos ferramentas flexivel fornecida individual informacoes ingles iniciativa leaps lift ligacoes malaui manizales mensagem metodologica nenhuma numeramento padronizada pagamento parental percepcao praticas precisao privadas professor provisao publicas reforco","kb":70},{"p":"069.EXFUN","nome":"Funções executivas na escola","n":28,"art":25,"est":198,"pai":10,"br":5,"al":1,"anos":[2007,2023],"pal":"escola funcoes executivas intervencao ensino comparacao programa escolas tarefa professor alunos pontuacao fundamental estudantes grit teste avaliada curriculo padrao receberam desempenho dificil habilidades autorregulacao ciencias matematica escolha mentalidade teoria aula conhecimento continuaram crescimento fator ganho medio nenhuma notas aprendizagem atividades baixa capacidade comportamento emocoes incremental leitura longo memoria recebeu sala socioemocional alocadas controle educacao education fichas geral inibitorio inteligencia lego matricula paths periodo posterior prazo baixo escolar esforco indisciplina informado interesse probabilidade professores questoes trabalho vocabulario academico aulas avaliacao cerebro cognitivas compasso conclusao empatia extracurriculares frequencia lingua mcii perseveranca raiva receptores reconhecimento renda retencao turma vies ambiental atencao compreensao consistencia corretas curiosidade descuido desvantagem dificeis disposicao educacional encontrar erros estudo horas inibicao mental oficinas onegoal pontuacoes populacao praticas primeiro projetos publicas relevancia respostas semana socioeconomico superior vida abandono academica adolescentes alternative altruismo altruista ambiente amigos areas aspiracoes campo carater carentes colegas competir condicao conduta conscientizacao conteudo contrasting crencas criancas criterio curricular deliberada desenvolvimento diretor doacao doada durante energie escolhidas espaco","kb":72},{"p":"077.MENTR","nome":"Mentorias e modelos de inspiração na escola","n":30,"art":29,"est":291,"pai":4,"br":0,"al":1,"anos":[2005,2024],"pal":"ensino escola inspiracao mentorias modelos medio conclusao area estudantes programa mentoria adolescentes escolha natalidade matricula prisao adicional horas pathways alguma baixa credito cursar curso disciplina nova subsequentes jovens renda desempenho intervencao risco saude secundario education mulheres comparacao crime faculdade prisoes program abrangente comportamento larc receberam situacao trabalho acesso frequencia mentor padrao acusacoes adolescencia baixo opportunity quantum servicos apoio pais processado superior acusado apenas clinicas conjuntos delito emprego gastos habitacionais mensalidades mercado moradia nascimentos publica publicos quinto recebeu sexual sido social toronto trilha colorado durante educacao grave incentivos matematica moradores nenhuma orientacao paciencia pontuacao qualidade title treinamento vida alto alunos ampliado arma balu cfpi contravencao criancas criminais disciplinas escolar escolas family initiative life notas planning profissionais profissional quatro relacionada rendimentos universitario abstinencia aconselhamento aprendizado check condados confianca conhecimento connect construtivo contraceptivos delitos dinheiro dois domicilios educacionais engajamento escolaridade estados estudo familias financeiros financiamento genero gravidez habilidades infratores mentores monoparentais oferecidos periodo perspectivas pregnancy primeira programas recebimento responsavel servico sociais teen universitarios","kb":94}]},{"nome":"Renda, moradia e serviços","temas":[{"p":"098.CCT","nome":"Transferências condicionais de renda","n":32,"art":26,"est":245,"pai":7,"br":0,"al":11,"anos":[2005,2022],"pal":"renda transferencias condicionais escolar ensino matricula consultas saude clinicas frequencia preventivas domicilios rotina familias medio comparacao criancas transferencia pobres fundamental idade trabalho condicionada estudantes meninas accion intervencao participacao recebeu programa baixa conclusao eitc escola filho condicionadas domicilio progresa receberam consumo domestico horas maes nahouri nctpp nunca pais piloto projeto sisben notas parceiros program sexuais testes abandono agricultores casadas cash diarreia padronizados peso subsistencia transfer zomba alfabetizacao alimentos cuidado emprego filhos incondicionais preventivo semana serie abandonaram adolescencia adolescentes baixo beneficiarios educacao escolaridade estatura gravidez jovens municipios remunerado series superior trabalhou vilarejos aguda alcancada assistencia atividade concluidas credit distribuicao earned elegiveis feminino incidencia income ingles niveis pontuacao posicao preventiva rural secundaria sexo sexual social trabalhando tratamento acesso acima alimentacion alunos animais ativa banco beneficios casada casamento chefes comportamento composto criacao data depois direcionadas distritos doenca durante educacion elegibilidade escolares escore estava esteve exigencia expansao expostas extrema falta familia financeiros gastos gravida incentivos infancia infantil inicio localidades longo macedonia menores mulheres nascidas nenhum","kb":84},{"p":"022.HOUSE","nome":"Construção ou aprimoramento de moradias em comunidades urbanas e favelas","n":8,"art":8,"est":77,"pai":5,"br":2,"al":2,"anos":[2012,2023],"pal":"moradias favelas urbanas aprimoramento comunidades construcao emprego moradia formal gastos minha renda gratuita programa vales casa domicilios participacao pode precisa sorteio trabalho abaixo baixa distribuicao domiciliar ensino habitacional icfes padronizadas pedir pobres pontuacoes posicao subsidiada testes vida colony comparacao conclusao criancas deficit emprestadas familias medio pontuacao proporcao receber vivendo adulto alimentacao aluguel anteriores atualmente beedi beneficiarios chicago cidade condicoes continuaram desastres deslocadas distancia educacao existentes housing idade moradores nascimentos naturais permaneceu pessoas pobreza qualidade realizacao rendimentos saude servicos setor tanf trabalhadoras trimestrais vitimas vivienda vulneraveis acesso acucar adultos afro alguem alta americanos area areas arroz assistencia ativa atribuicao authority bolsa busca candidatura celular centro centros chac choice cidades comodidades competitivo comunas conhecimento contato contemplado continuou corporation crescem crianca deixar distantes domesticas efeitos emprestado emprestimos espera estatistica estatisticas exame extrema extremamente faixa familia filho food geografica gestacional gestacoes gramas habitantes inadequadas infantil informais informal internamente itens jovens leitura limitado lista locatarios matematica matricula mcmv medicaid meio mensal milhas mobilidade mora mortalidade","kb":22},{"p":"009.PRIV","nome":"Privatização de serviços públicos","n":6,"art":5,"est":36,"pai":4,"br":0,"al":2,"anos":[2005,2025],"pal":"servicos publicos privatizacao emprego mortalidade professores teste programa publico aconselhamento alunos desemprego elegivel escolas governo hospitais ingles matematica menores padrao pagamento pontuacao publicas qualquer registros saida servico agua beneficiarios frequencia infantil intensivo seguro baixa busca carga continuaram desempregados diretores duracao ensino escolar executivos financiamento fundamental geridas gestao liberia longa mensais nota orientador partnership pessoas pontuacoes prestados primarias privada reunioes risco schools sistema testes abandono abuso acima adiaveis advancement alfabetizacao alocacao altos aluno aproximadamente argentina base castigo competitivo contratada cooperativas corporal criancas dedicado diagnosticos discricionario domicilios education emergencia empresas esperada executivo fins hospitalar hospitalares idade internacoes leap liberian linha lucrativos matricula mortes municipios nomeacao normal opaco pacientes pessoal populacao privado privatizados processo programme quadro receber recrutamento renda salarios selecao senior serie sexual tarefas tempo terceirizada tradicionais unedic","kb":15}]},{"nome":"Trabalho e negócios","temas":[{"p":"068.VET","nome":"Formação profissional e desenvolvimento de habilidades","n":21,"art":17,"est":341,"pai":12,"br":1,"al":7,"anos":[2008,2024],"pal":"emprego formacao habilidades profissional trabalho desenvolvimento formal rendimentos empregado mensais jovens programa saude renda horas treinamento mulheres plano comparacao contrato negocios mensal situacao binaria semana trimestrais foram autonomo negocio bolsa desempregados receberam trabalhadas ultimo baixa empleo juventud medio registrado salario trabalhadores trabalhar ativo aulas conhecimento escrito estagio intervencao lucro vinculo desvantagem dezembro ensino expectativas forca mvtp participacao pobres precos presenciais social socioemocionais umbria colocacao condicional mercado nenhum pessoas previdencia subempregados vida acompanhamento apoio condicionais conta costura escola futuro genero incentivo nenhuma pares propria recebeu registros setor vendas abertura administrativos apenas busca chile convidados curso desemprego gerais graduados inovacao joven marketing melhor mentoria microfinancas moradores oferta participantes planejamento portadores praticas profissionais programacao salarial semanais semanal servicos subsidio transferencia acidentes agricolas alguns aprendizagem atividade bairros beneficiarios boletins capital capyei career categoria centro compatibilidade contra dados digital diploma domicilios dominicana empregador empresa escolaridade estar favelas fora fornecido garra incompleto incondicional informacao laser lesoes maquina maridos meio membros microfranquia padrao pail participaram passada pathways","kb":126},{"p":"135.JMATCH","nome":"Intermediação de mão de obra","n":30,"art":21,"est":307,"pai":13,"br":0,"al":2,"anos":[2008,2025],"pal":"emprego desemprego intermediacao obra trabalho busca saida formal seguro pessoas comparacao vagas probabilidade rendimentos conta propria ocupacoes servicos plataforma desempregados candidaturas horas tratamento encontrado bruta programa receberam trimestre workbc resea acumulada duradoura prazo requerentes colocacao obtencao beneficios formacao mail trabalhadas trabalhadores trabalhados encaminhamento informacoes proporcao situacao assistencia correspondencia curriculo duracao padrao recebeu semanas sessao acesso egressos mercado online recomendacao recomendacoes recomendadas registradas acompanhamento chamada dotacao durante empresas entrevista foram humanos jovens nenhuma orientacao pares recebidas recebidos registrados salarios semestre site beneficiarios contratos incentivo inscricao mensais painel perfil periodo personalizadas vaga acao agencia avaliacao baixa cadastro candidatou cliques comunicacao conseguir contrato curto diarios experimento local mails pontuacao profissional rede rupias shikari ativa centros diarias dois efeito elegibilidade elegiveis goals jobactive medio pessoal planos principais reserva tinham verificacao adesao adultos agregadora apoio belleville boite bonne cadastrados carta casais concisas contato contemplacao criacao desempregadas determinado digital direcionando empregado entrada escolha escritorio esposa estagios final formulario frio informado integral intermediaria linkedin logaritmo novo obrigacao","kb":148},{"p":"140.APPREN","nome":"Reformas ou expansões em regimes de aprendizagem","n":19,"art":19,"est":177,"pai":12,"br":1,"al":4,"anos":[1993,2022],"pal":"aprendizagem expansoes reformas regimes emprego rendimentos jovens trabalho empresa ensino programa empresas logaritmo medio semanais anuais mensais salarios contrato produto aprendizes conclusao matricula permanente trabalhadores regulamentacao situacao busca comparacao formacao medios sistema year acessar assinatura baixa capacitacao escolar podia superior trimestrais acesso desempregados diploma estudantes horas permanencia pessoas qualificados reforma risco salario semana servicos sujeitas tamanho totais trabalhadas trabalhador apoio assalariado comunidade creajeunes diario escola fatores jobstart mensal nacional produtividade renda spes transicao adicionado adultos anterior atividades autonomo certificacao colombia colombiana continuaram contratos criacao desemprego desfavorecidos desvantagem distribuicao divida dual duracao economica egressos empreendedorismo escolares escolaridade faculdade faturamento folha formal homens hora industriais inicio integral meio mesma negocios novo oferecida oficios periodo pessoal pontuacao propriedade recebimento regime salarial taxas tempo trabalhando tradicionais ultimo urbanos verao vestibular abandonaram abandono acces aderiram afdc agricola alemao alternativa alternativas alunos analiticas antes antigo apenas apoios apprendistato apprentissage aprendizagens arranjos associate atualmente austriaco autoestima bairros beneficios bolsa brasileiro buscar canadense candidatar capacitacoes capital certificado colocacao","kb":52},{"p":"139.ETRAIN","nome":"Qualificação empreendedora","n":122,"art":46,"est":1809,"pai":22,"br":0,"al":23,"anos":[2008,2026],"pal":"capacitacao pontuacao negocio gestao negocios vendas empresas praticas lucro kaizen agregado comparacao mensais mensal trabalho mulheres donos empreendedora pequenas receberam faturamento empreendedores programa emprego geral nenhuma sala trabalhadores consultoria horas intervencao lucros marketing qualificacao aula local recebeu somente truncado estoque mentoria renda medias pequenos conhecimento fabricantes milhoes poupanca empreendedoras empresa sobrevivencia clientes setor conta industriais planejamento acompanhamento apenas genero incondicional propria microfinancas semanais registros condicional visitas contabeis continuaram polos servicos dinheiro possui domicilio melhores microempreendedores pessoal empreendedorismo produtores semana emprestimo iniciativa jovens principal propriedade capital colaboracao financas inovacao plano credito decisao final foram sessoes atualmente financeiro fund individual microempresas semanal subindice ultimo apoio atividades cliente confeccao estudantes financeira niveis potenciais produtos semanas anterior convidados emprestimos funcionarios habilidades malharia tratamento componente medio reais trabalhadas ahead business donas gestores medicao nenhum networking pobres vietnamitas women avaliacao entrepreneurship fora loja longo novo subsidio banco controle convite durante fase logaritmos micro normalmente qualquer reunioes trabalhador crescimento desenvolvimento melhoria padronizado produto rendimentos varejo aberto adocao","kb":643},{"p":"099.BGRANT","nome":"Transferências de recursos para criação ou aprimoramento de negócios","n":17,"art":17,"est":150,"pai":8,"br":0,"al":1,"anos":[2006,2022],"pal":"negocios aprimoramento criacao recursos transferencias lucro capacitacao homens capital donos mulheres negocio trabalho apenas dinheiro horas mensal real renda doacoes empresas doacao conta microempresas potenciais propria microempreendedores rodada estoque semana truncado trabalhadas atuais correlacao intermediaria medicao posicao prazo propriedade aumento emprestimo investimento medio praticas programa vendas bens dono duraveis emprego escore gestao longo milhares pontuacao rendimentos retorno sorteadas xelins cinco empregados filhos pobres primeiro restricoes saude seis subsistencia trabalhadores ultimo acesso agricola agricultores alfaiates assalariado bancario business consultoria consumo credito curto domicilios elasticidade empreendimentos emprestimos expansao experimento fechado gasto improve informa jovens liquidos marginal mediana mensais mesp microcredito microfranquias oficio oficios padronizado pequenos program qualificado qualificados relacao retornos salarial seguro semanal setor siyb start subempregados subsidiado trabalha unicas your abaixo acima adultos ajustada ajustado alcancada anual area ativos atuarialmente baixa beneficiarios biologicos chile clientes colheita combinada comercio comunitaria comunitario condicoes conhecimento contas crianca cultivada custos demanda depois desempregados digitos empreendedor empreendedoras empreendedores empreendedorismo empreender entrepreneurship entrevistado envolvimento escolaridade especie experimentos","kb":34},{"p":"121.BIZMGT","nome":"Aprimoramento de práticas de gestão e produção em empresas","n":10,"art":5,"est":54,"pai":5,"br":0,"al":0,"anos":[2018,2026],"pal":"praticas gestao aprimoramento empresas producao negocios negocio lucro vendas capacitacao donos empreendedores faturamento marketing pequenos agregadas custos dinheiro empregados estoque winsorizado empreendedoras falta frequencia microempreendedores movel mulheres probabilidade rebalanceamento adocao agentes conta contabilidade explicitas financas financeiras informal insumo mensais presencial produto razao recomendacoes setor agronegocios amigos aspirantes celular coaching conhecidos conselhos costuma crescimento discussao domicilio empresarias estrategia familiares finalidade financeiro horas inovacao inovacoes mentores mentoria mudanca orientados pediu planejamento possui poupar proporcao propria qualquer redes registrados sociais telefone trabalhadores treinados virtuais virtual vivo","kb":10}]}],"tot":{"fichas":578,"artigos":441,"estimativas":6158,"temas":25},"paises":{"USA":"Estados Unidos","COL":"Colômbia","IND":"Índia","UGA":"Uganda","VNM":"Vietnã","KEN":"Quênia","BRA":"Brasil","CAN":"Canadá","MEX":"México","BGD":"Bangladesh","MWI":"Malaui","GHA":"Gana","TZA":"Tanzânia","ZAF":"África do Sul","BFA":"Burquina Fasso","FRA":"França","LKA":"Sri Lanka","CHL":"Chile","ETH":"Etiópia","NOR":"Noruega","TUR":"Turquia","DEU":"Alemanha","PAK":"Paquistão","ITA":"Itália","TGO":"Togo","LBR":"Libéria","PER":"Peru","ZMB":"Zâmbia","GBR":"Reino Unido","AUS":"Austrália","CHN":"China","MOZ":"Moçambique","CIV":"Costa do Marfim","DOM":"República Dominicana","MKD":"Macedônia do Norte","ECU":"Equador","ARG":"Argentina","ROU":"Romênia","URY":"Uruguai","MDG":"Madagascar","DNK":"Dinamarca","SLE":"Serra Leoa","SWE":"Suécia","NGA":"Nigéria","IRL":"Irlanda","PHL":"Filipinas","CMR":"Camarões","HKG":"Hong Kong","PRY":"Paraguai","MNG":"Mongólia","CHE":"Suíça","NER":"Níger","TWN":"Taiwan","IDN":"Indonésia","MAR":"Marrocos","KGZ":"Quirguistão","JAM":"Jamaica","LCA":"Santa Lúcia","ZWE":"Zimbábue","HTI":"Haiti","JOR":"Jordânia","THA":"Tailândia","CZE":"República Tcheca","FIN":"Finlândia","BIH":"Bósnia e Herzegovina","NIC":"Nicarágua","SLV":"El Salvador","AUT":"Áustria"},"al":["ARG","BRA","CHL","COL","DOM","ECU","HTI","JAM","LCA","MEX","NIC","PER","PRY","SLV","URY"],"base":"temas/","embutidos":null,"servidor":null}</script>
+<script>
+(function(){
+'use strict';
+var D = JSON.parse(document.getElementById('dados').textContent), F = D.f;
+var TEMAS = D.embutidos || {};
+var POR_PASTA = {}, DO_ENDERECO = {}, AL = {};
+/* o endereço de um tema: #135-jmatch (só letras, algarismos e hífen) */
+D.areas.forEach(function(ar){ ar.temas.forEach(function(t){ POR_PASTA[t.p] = t; t.h = t.p.replace(/[^A-Za-z0-9]+/g, '-').toLowerCase(); DO_ENDERECO[t.h] = t.p; }); });
+D.al.forEach(function(k){ AL[k] = 1; });
+var E = {};
+['abertura','sub','conversa','rolo','form','campo','nota','lado','folha','col-fontes','fontes','aba-conversa','aba-tema'].forEach(function(id){ E[id] = document.getElementById(id); });
+var S = {tema:null, regiao:'todas', tri:'todas', abertas:{}, busca:null};
+var REDUZ = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- utilidades ---------- */
+function novo(tag, cls, texto){ var e = document.createElement(tag); if(cls) e.className = cls; if(texto != null) e.textContent = texto; return e; }
+function poe(pai){ for(var i = 1; i < arguments.length; i++){ var f = arguments[i]; if(f == null) continue; pai.appendChild(typeof f === 'string' ? document.createTextNode(f) : f); } return pai; }
+function frase(t, v){ return t.replace(/\{(\w+)\}/g, function(_, k){ return v[k] != null ? v[k] : ''; }); }
+function milhar(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function num(x, comSinal){
+  if(x == null) return '';
+  var a = Math.abs(x), s;
+  if(a === 0) s = '0';
+  else if(a >= 10000) s = milhar(a);
+  else {
+    s = String(Number(a.toPrecision(4)));
+    if(s.indexOf('e') >= 0) s = a.toFixed(10).replace(/0+$/, '');
+    s = s.replace('.', ',');
+  }
+  return (x < 0 ? '−' : (comSinal && a !== 0 ? '+' : '')) + s;
+}
+function pl(n, um, muitos){ return milhar(n) + ' ' + (n === 1 ? um : muitos); }
+function norm(t){ return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+/* um texto da ficha: em português, ou no inglês da ficha quando falta tradução guardada */
+function txt(v){
+  if(v == null) return null;
+  if(typeof v === 'string') return document.createTextNode(v);
+  var s = novo('span', null, v.en); s.lang = 'en';
+  return poe(document.createDocumentFragment(), s, novo('span', 'ingles', ' (em inglês na ficha)'));
+}
+function cru(v){ return v == null ? '' : (typeof v === 'string' ? v : v.en); }
+function pais(f){ return f.pa ? D.paises[f.pa] : (f.pf ? cru(f.pf) : 'país não informado'); }
+function lista(itens){ return itens.length < 2 ? itens.join('') : itens.slice(0, -1).join(', ') + ' e ' + itens[itens.length - 1]; }
+
+/* ---------- a conversa ---------- */
+/* depois de uma fala, a conversa mostra o começo dela (a pergunta da pessoa, se houver), e não o fim */
+function rola(alvo){
+  var ant = alvo && alvo.previousElementSibling;
+  if(ant && ant.classList.contains('fala-p')) alvo = ant;
+  E.rolo.scrollTop = alvo ? Math.max(0, alvo.offsetTop - 14) : E.rolo.scrollHeight;
+}
+function tiraOpcoes(){ Array.prototype.forEach.call(E.conversa.querySelectorAll('.opcoes,.ver-folha'), function(o){ o.remove(); }); }
+function falaP(texto){ tiraOpcoes(); var p = novo('p', 'fala-p', texto); E.conversa.appendChild(p); rola(p); }
+/* partes: textos (parágrafos), nós prontos ou {lista:[...]}; opcoes: [{t, n, faz, fraca}] */
+function falaC(partes, opcoes, verFolha){
+  tiraOpcoes();
+  var art = novo('div', 'fala-c'), corpo = novo('div', 'fala-corpo');
+  var av = novo('span', 'avatar'); av.setAttribute('aria-hidden', 'true');
+  poe(art, av, corpo);
+  partes.forEach(function(p){
+    if(p == null) return;
+    if(typeof p === 'string') corpo.appendChild(novo('p', 'fala-texto', p));
+    else if(p.lista){ var ul = novo('ul', 'fala-lista'); p.lista.forEach(function(x){ ul.appendChild(novo('li', null, x)); }); corpo.appendChild(ul); }
+    else corpo.appendChild(p);
+  });
+  if(verFolha){
+    var b = novo('button', 'ver-folha', verFolha.t); b.type = 'button';
+    b.addEventListener('click', function(){ vista('tema'); if(verFolha.sec) irPara(verFolha.sec); });
+    corpo.appendChild(b);
+  }
+  if(opcoes && opcoes.length){
+    var div = novo('div', 'opcoes');
+    opcoes.forEach(function(o){
+      var b = novo('button', o.fraca ? 'fraca' : null, o.t); b.type = 'button';
+      if(o.n != null) b.appendChild(novo('span', 'conta', String(o.n)));
+      b.addEventListener('click', o.faz);
+      div.appendChild(b);
+    });
+    corpo.appendChild(div);
+  }
+  E.conversa.appendChild(art);
+  rola(art);
+  return art;
+}
+function vista(v){
+  document.body.dataset.vista = v;
+  E['aba-conversa'].setAttribute('aria-pressed', v === 'conversa');
+  E['aba-tema'].setAttribute('aria-pressed', v === 'tema');
+}
+/* o endereço da página: #135-jmatch com um tema aberto, sem nada na lista de temas */
+function endereco(h){ try{ history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); }catch(e){} }
+function rolador(el){
+  for(var p = el.parentElement; p && p !== document.body; p = p.parentElement){
+    var o = getComputedStyle(p).overflowY;
+    if((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight + 1) return p;
+  }
+  return null;
+}
+function irPara(id){
+  var alvo = document.getElementById(id);
+  if(!alvo) return;
+  var r = rolador(alvo);
+  if(r){
+    var topo = Math.max(0, alvo.getBoundingClientRect().top - r.getBoundingClientRect().top + r.scrollTop - 8);
+    if(REDUZ || !r.scrollTo) r.scrollTop = topo; else r.scrollTo({top: topo, behavior: 'smooth'});
+  }
+  alvo.classList.remove('nova'); void alvo.offsetWidth; alvo.classList.add('nova');
+}
+
+/* ---------- começo: áreas e temas ---------- */
+function opAreas(){
+  return D.areas.map(function(ar){ return {t: ar.nome, n: ar.temas.length, faz: function(){ escolheArea(ar); }}; });
+}
+function comeca(){
+  S.tema = null; S.abertas = {}; S.busca = null; S.regiao = 'todas'; S.tri = 'todas';
+  E.conversa.textContent = '';
+  falaC(F.ola, opAreas(), {t: 'Ver a lista de temas'});
+  E.rolo.scrollTop = 0;
+  folhaTemas();
+  endereco(null);
+}
+function escolheArea(ar){
+  falaP(ar.nome);
+  falaC(['Em ' + ar.nome.toLowerCase() + ', tenho ' + pl(ar.temas.length, 'tema', 'temas') + '.'],
+    ar.temas.map(function(t){ return {t: t.nome, n: t.n, faz: function(){ escolheTema(t.p, true); }}; })
+      .concat([{t: 'Outra área', fraca: true, faz: function(){ falaP('Outra área'); falaC(['Qual área?'], opAreas()); }}]));
+}
+function folhaTemas(){
+  var f = E.folha; f.textContent = '';
+  E['aba-tema'].textContent = 'Temas';
+  E['col-fontes'].hidden = true; E.lado.classList.add('sem-fontes');
+  poe(f, novo('h2', null, 'Temas'));
+  poe(f, novo('p', 'meta', pl(D.tot.temas, 'tema', 'temas') + ' · ' + pl(D.tot.fichas, 'ficha de estudo', 'fichas de estudo') + ' · ' + pl(D.tot.estimativas, 'estimativa', 'estimativas')));
+  D.areas.forEach(function(ar){
+    var sec = novo('section', 'area'), ul = novo('ul', 'temas');
+    poe(sec, novo('h3', null, ar.nome), ul);
+    ar.temas.forEach(function(t){
+      var li = novo('li'), b = novo('button'); b.type = 'button';
+      poe(b, novo('span', 'nome', t.nome), novo('span', 'quanto', pl(t.n, 'ficha', 'fichas') + (t.br ? ' · ' + t.br + ' do Brasil' : '')));
+      if(t.par){ var s = novo('span', 'tem-parecer'); poe(s, novo('span', 'cx g-alta'), 'tem parecer'); b.appendChild(s); }
+      b.addEventListener('click', function(){ escolheTema(t.p, true); });
+      poe(ul, poe(li, b));
+    });
+    f.appendChild(sec);
+  });
+}
+
+/* ---------- escolher um tema ---------- */
+function carrega(p, feito){
+  if(TEMAS[p]) return feito(TEMAS[p]);
+  window.__claudiaTema = function(t){ TEMAS[t.p] = t; };
+  var s = document.createElement('script');
+  s.src = D.base + p + '.js';
+  s.onload = function(){ feito(TEMAS[p] || null); };
+  s.onerror = function(){ feito(null); };
+  document.head.appendChild(s);
+}
+function escolheTema(p, fala, depois){
+  var item = POR_PASTA[p];
+  if(!item) return;
+  if(fala) falaP(item.nome);
+  vista('conversa');
+  carrega(p, function(t){
+    if(!t){ falaC(['Não consegui abrir as fichas deste tema agora. Tente de novo em instantes.'], opAreas()); return; }
+    S.tema = t; S.abertas = {}; S.busca = null; S.regiao = 'todas'; S.tri = t.nucleo ? 'parecer' : 'todas';
+    endereco(item.h);
+    folhaTema();
+    apresenta();
+    if(depois) depois();
+  });
+}
+/* num tema com parecer, as perguntas olham primeiro as fichas que a triagem do parecer manteve */
+function base(){
+  var t = S.tema;
+  return t.nucleo && S.tri === 'parecer' ? t.fichas.filter(function(f){ return f.tr; }) : t.fichas;
+}
+function visiveis(){
+  var r = S.regiao;
+  return base().filter(function(f){ return r === 'todas' || (r === 'br' && f.pa === 'BRA') || (r === 'al' && AL[f.pa]); });
+}
+function desenho(f){ return F.desenhos[f.de] || F.desenhos.outro; }
+function opPerguntas(menos){
+  var ops = [];
+  if(S.tema.nucleo && menos !== 'parecer') ops.push({t: F.pergunta_parecer.chip, faz: function(){ pergunta('parecer'); }});
+  F.perguntas.forEach(function(q){ if(q.id !== menos) ops.push({t: q.chip, faz: function(){ pergunta(q.id); }}); });
+  ops.push({t: 'Trocar de tema', fraca: true, faz: function(){ falaP('Trocar de tema'); S.tema = null; endereco(null); folhaTemas(); falaC(['De que área?'], opAreas(), {t: 'Ver a lista de temas'}); }});
+  return ops;
+}
+function linhaBrasil(item){
+  if(item.n === 1) return item.br ? 'É do Brasil.' : (item.al ? 'É de outro país da América Latina.' : 'Não é do Brasil nem do resto da América Latina.');
+  if(item.br) return (item.br === 1 ? 'Uma é do Brasil' : item.br + ' são do Brasil') + (item.al ? ' e ' + (item.al === 1 ? 'uma é' : item.al + ' são') + ' de outros países da América Latina.' : '.');
+  if(item.al) return 'Nenhuma é do Brasil; ' + (item.al === 1 ? 'uma é' : item.al + ' são') + ' de outros países da América Latina.';
+  return 'Nenhuma é do Brasil nem do resto da América Latina.';
+}
+function seloParecer(){
+  var n = S.tema.nucleo;
+  var v = {afirmacoes: n.afs.length, usadas: n.usadas, total: S.tema.fichas.length, outras: n.outras ? frase(F.parecer_outras, {n: pl(n.outras, 'estudo', 'estudos')}) : ''};
+  return F.tema_com_parecer.map(function(x){ return frase(x, v); });
+}
+function apresenta(){
+  var t = S.tema, item = POR_PASTA[t.p];
+  var anos = !item.anos ? '' : (item.anos[0] === item.anos[1] ? ', de ' + item.anos[0] : ', publicados de ' + item.anos[0] + ' a ' + item.anos[1]);
+  var ps = ['Sobre ' + t.nome.charAt(0).toLowerCase() + t.nome.slice(1) + ', tenho ' + pl(item.n, 'ficha de estudo', 'fichas de estudo') + ', de ' + pl(item.art, 'artigo', 'artigos') + ', em ' + pl(item.pai, 'país', 'países') + anos + '. ' + linhaBrasil(item)];
+  if(t.nucleo){ var s = seloParecer(); ps.push(s[0] + ' ' + s[1], F.parecer_filtro); }
+  else ps.push(F.tema_sem_triagem);
+  ps.push(F.o_que_quer);
+  falaC(ps, opPerguntas(), {t: 'Ver a folha do tema'});
+}
+
+/* ---------- as respostas ---------- */
+function contagens(fs){
+  var c = {n: fs.length, est: 0, sobe: 0, desce: 0, zero: 0, sem: 0, avisos: 0, pq: 0, sp: 0, wh: 0, sc: 0, imp: 0, lac: 0, de: {}, esc: {}, qf: {}};
+  fs.forEach(function(f){
+    c.de[f.de] = (c.de[f.de] || 0) + 1;
+    if(f.esc) c.esc[f.esc] = (c.esc[f.esc] || 0) + 1;
+    if(f.qf){ var q = F.quem_fez[f.qf] || f.qf; c.qf[q] = (c.qf[q] || 0) + 1; }
+    if(f.pq) c.pq++; if(f.sp) c.sp++; if(f.wh) c.wh++; if(f.sc) c.sc++; if(f.imp) c.imp++; if(f.lac) c.lac++;
+    f.est.forEach(function(e){ c.est++; var l = leitura(e).g; if(l === 'sobe' || l === 'desce' || l === 'zero') c[l]++; else c.sem++; if(e.w) c.avisos++; });
+  });
+  return c;
+}
+function ordenadas(obj){ return Object.keys(obj).sort(function(a, b){ return obj[b] - obj[a] || (a < b ? -1 : 1); }); }
+/* o recorte em palavras: " do parecer", " do Brasil", " do parecer que são do Brasil" */
+function recorte(n){
+  var p = S.tema.nucleo && S.tri === 'parecer', e = n === 1 ? ' que é' : ' que são';
+  if(S.regiao === 'br') return p ? ' do parecer' + e + ' do Brasil' : ' do Brasil';
+  if(S.regiao === 'al') return p ? ' do parecer' + e + ' da América Latina' : ' da América Latina';
+  return p ? ' do parecer' : '';
+}
+/* "7 das 9 fichas trazem…", "Uma das 9 fichas traz…", "Nenhuma das 9 fichas traz…", "A única ficha traz…" */
+function quantas(k, n, sing, plur){
+  var r = recorte(n);
+  if(n === 1) return 'A única ficha' + r + (k ? ' ' : ' não ') + sing + '.';
+  if(k === 0) return 'Nenhuma das ' + milhar(n) + ' fichas' + r + ' ' + sing + '.';
+  if(k === n) return 'As ' + milhar(n) + ' fichas' + r + ' ' + plur + '.';
+  return (k === 1 ? 'Uma' : milhar(k)) + ' das ' + milhar(n) + ' fichas' + r + ' ' + (k === 1 ? sing : plur) + '.';
+}
+function resposta(id){
+  var fs = visiveis(), c = contagens(fs), t = S.tema, r = [], rec = recorte(c.n);
+  if(!c.n) return ['Não há fichas' + rec + '.'];
+  if(id === 'testado'){
+    r.push(c.n === 1 ? 'É uma ficha' + rec + ', com ' + desenho(fs[0]).nome + '.'
+                     : 'São ' + milhar(c.n) + ' fichas' + rec + ': ' + lista(ordenadas(c.de).map(function(k){ return c.de[k] + ' com ' + (F.desenhos[k] || F.desenhos.outro).nome; })) + '.');
+    r.push(F.resp_testado);
+  } else if(id === 'resultado'){
+    if(!c.est) return [(c.n === 1 ? 'A ficha' + rec + ' não traz' : 'As fichas' + rec + ' não trazem') + ' estimativas.'];
+    var dist = c.sobe + c.desce, ps = [];
+    if(dist) ps.push('em ' + milhar(dist) + ', o efeito se distingue de zero');
+    if(c.zero) ps.push('em ' + milhar(c.zero) + ', o efeito não se distingue de zero');
+    if(c.sem) ps.push('em ' + milhar(c.sem) + ', a ficha não traz erro-padrão, p-valor nem intervalo, e não dá para saber');
+    var s = ps.join('; ');
+    r.push((c.n === 1 ? 'A ficha' + rec + ' traz ' : 'As fichas' + rec + ' trazem ') + pl(c.est, 'estimativa', 'estimativas') + '. ' + s.charAt(0).toUpperCase() + s.slice(1) + '.');
+    r.push(t.nucleo ? F.resp_resultado_parecer : F.resp_resultado[0]);
+    if(c.est >= 20) r.push(F.resp_resultado[1]);
+    if(c.avisos) r.push(c.avisos === 1 ? 'Em 1 estimativa, o p-valor e o intervalo anotados na ficha não combinam. Ela vem marcada.'
+                                       : 'Em ' + milhar(c.avisos) + ' estimativas, o p-valor e o intervalo anotados na ficha não combinam. Elas vêm marcadas.');
+  } else if(id === 'quem'){
+    r.push(quantas(c.pq, c.n, 'traz anotação sobre diferenças entre grupos', 'trazem anotação sobre diferenças entre grupos'));
+    if(c.pq && c.n > 1) r.push((c.sp === 0 ? 'Em nenhuma' : (c.sp === 1 ? 'Em uma' : 'Em ' + milhar(c.sp))) + ', o artigo diz que planejou essas comparações antes do estudo.');
+    if(c.pq && c.n === 1 && c.sp) r.push('O artigo diz que planejou essas comparações antes do estudo.');
+    if(c.pq) r.push(F.resp_quem);
+  } else if(id === 'condicoes'){
+    if(c.n > 1){
+      var esc = ordenadas(c.esc).map(function(k){ return (F.escalas[k] || k) + ' em ' + c.esc[k]; });
+      if(esc.length) r.push('Escala dos programas nas ' + milhar(c.n) + ' fichas' + rec + ': ' + lista(esc) + '.');
+      var qf = ordenadas(c.qf).map(function(k){ return k + ' em ' + c.qf[k]; });
+      if(qf.length) r.push('Quem executou: ' + lista(qf) + '.');
+    }
+    r.push(F.resp_condicoes);
+  } else if(id === 'porque'){
+    r.push(quantas(c.wh, c.n, 'registra o caminho entre o programa e o resultado', 'registram o caminho entre o programa e o resultado'));
+    if(c.wh) r.push(F.resp_porque);
+  } else if(id === 'falta'){
+    var item = POR_PASTA[t.p], l = [], N = t.fichas.length;
+    l.push(N === 1 ? 'A ficha não foi conferida contra o artigo por uma pessoa.' : 'Nenhuma das ' + milhar(N) + ' fichas foi conferida contra o artigo por uma pessoa.');
+    l.push(t.nucleo ? 'O parecer lista ' + pl(t.nucleo.las.length, 'lacuna', 'lacunas') + ', cada uma com o dado que a preencheria.' : 'O tema não passou por triagem nem tem parecer.');
+    l.push(linhaBrasil(item));
+    if(c.sem) l.push('Estimativas sem medida de incerteza: ' + milhar(c.sem) + ' de ' + milhar(c.est) + '.');
+    if(c.sc) l.push(pl(c.sc, 'ficha anota', 'fichas anotam') + ' que o artigo não informa custo.');
+    r.push({lista: l});
+    if(c.lac) r.push(F.resp_falta);
+  }
+  return r;
+}
+function pergunta(id){
+  var t = S.tema;
+  if(id === 'parecer'){
+    falaP(F.pergunta_parecer.chip);
+    abre('parecer');
+    var p = novo('p', 'fala-texto'); partes(p, t.nucleo.resposta);
+    falaC(['O parecer responde a esta pergunta: ' + t.nucleo.pergunta, p], opPerguntas('parecer'), {t: 'Ver o parecer', sec: 'sec-parecer'});
+    return;
+  }
+  var q = F.perguntas.filter(function(x){ return x.id === id; })[0];
+  falaP(q.chip);
+  abre(id);
+  falaC(resposta(id), opPerguntas(id), {t: 'Ver as fichas', sec: 'sec-' + id});
+}
+
+/* ---------- a leitura de uma estimativa ---------- */
+var RAZAO = {'odds ratio': 1, 'hazard ratio': 1};
+function leitura(e){
+  if(e.v == null) return {g: 'vazio', t: 'a ficha não traz o número'};
+  var nulo = RAZAO[e.t] ? 1 : 0;
+  if(e.d === 1) return e.v > nulo ? {g: 'sobe', t: F.legenda_estimativas.sobe} : {g: 'desce', t: F.legenda_estimativas.desce};
+  if(e.d === 0) return {g: 'zero', t: F.legenda_estimativas.zero};
+  return {g: 'sem', t: F.legenda_estimativas.sem};
+}
+var SVG = {
+  sobe: '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 11 10.5H1z" fill="currentColor"/></svg>',
+  desce: '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.5 1 1.5h10z" fill="currentColor"/></svg>',
+  zero: '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+  sem: '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.4" stroke-dasharray="1.6 1.6"/></svg>',
+  vazio: '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"></svg>'
+};
+function sinal(g){ var s = novo('span', 'sinal'); s.innerHTML = SVG[g]; return s; }
+function linhaEst(e){
+  var l = leitura(e), li = novo('li', 'est ' + l.g), meio = novo('div', 'est-meio'), meta = [];
+  var rot = novo('span', 'est-rot'); poe(rot, txt(e.r));
+  if(e.t && F.medidas[e.t]) meta.push(F.medidas[e.t]);
+  if(e.a != null && e.b != null) meta.push('intervalo' + (e.i ? ' de 95%' : '') + ': ' + num(e.a) + ' a ' + num(e.b));
+  else if(e.e != null) meta.push('erro-padrão: ' + num(e.e));
+  else if(e.p != null) meta.push('p-valor: ' + num(e.p));
+  if(e.w) meta.push('p-valor (' + num(e.p) + ') e intervalo não combinam na ficha');
+  if(e.c != null) meta.push('grupo de comparação: ' + num(e.c));
+  if(e.m != null) meta.push(e.m === 0 ? 'medido logo depois' : (e.m === 1 ? '1 mês depois' : num(e.m) + ' meses depois'));
+  var mt = novo('span', 'est-meta', meta.join(' · '));
+  if(e.o){ var o = novo('span', 'onde', e.o.length > 96 ? e.o.slice(0, 94) + '…' : e.o); o.lang = 'en'; poe(mt, (meta.length ? ' · ' : '') + 'no artigo: ', o); }
+  poe(meio, rot, mt);
+  poe(li, sinal(l.g), meio, novo('span', 'est-val', e.v == null ? 'sem número' : num(e.v, true)), novo('span', 'so-leitor', l.t));
+  return li;
+}
+function legenda(){
+  var L = F.legenda_estimativas, d = novo('div', 'legenda');
+  ['sobe', 'desce', 'zero', 'sem'].forEach(function(g){ poe(d, poe(novo('span'), sinal(g), L[g])); });
+  return d;
+}
+
+/* ---------- a ficha de um estudo, em cada pergunta ---------- */
+function topo(f, marca){
+  var p = novo('p', 'ficha-topo'), quem = (f.a || 'Autoria não informada') + (f.y ? ' (' + f.y + ')' : '');
+  poe(p, novo('b', null, quem), ' · ' + pais(f) + ' · ' + desenho(f).nome + (marca && f.tr ? ' · ' + F.no_parecer : ''));
+  return p;
+}
+function dl(pares){
+  var d = novo('dl', 'ficha-dl'), tem = false;
+  pares.forEach(function(par){
+    if(par[1] == null || par[1] === '') return;
+    var dd = novo('dd'); poe(dd, typeof par[1] === 'string' ? par[1] : par[1]);
+    poe(d, novo('dt', null, par[0]), dd); tem = true;
+  });
+  return tem ? d : null;
+}
+function ul(itens){
+  var u = novo('ul', 'ficha-ul');
+  itens.forEach(function(x){ var li = novo('li'); poe(li, txt(x)); u.appendChild(li); });
+  return u;
+}
+function juntos(itens){
+  var frag = document.createDocumentFragment();
+  itens.forEach(function(x, i){ if(i) frag.appendChild(document.createTextNode('; ')); frag.appendChild(txt(x)); });
+  return frag;
+}
+function parteTestado(f){
+  var frag = document.createDocumentFragment(), p = novo('p', 'ficha-texto');
+  poe(p, txt(f.int)); frag.appendChild(p);
+  var tam = f.n != null ? milhar(f.n) + (f.uni ? ' (unidade: ' + cru(f.uni) + ')' : '') : null;
+  var prg = f.prg && cru(f.prg) !== cru(f.int) ? txt(f.prg) : null;
+  var d = dl([['Programa', prg], ['Para quem', f.pb ? juntos(f.pb) : null], ['Comparado com', txt(f.cmp)], ['Tamanho', tam]]);
+  if(d) frag.appendChild(d);
+  return frag;
+}
+function parteResultado(f, todas){
+  var frag = document.createDocumentFragment();
+  if(!f.est.length){ frag.appendChild(novo('p', 'aviso', 'Esta ficha não traz estimativas.')); return frag; }
+  var prim = f.est.filter(function(e){ return e.k; });
+  var mostra = todas ? f.est : (prim.length ? prim : f.est).slice(0, 4);
+  var ol = novo('ul', 'ests');
+  mostra.forEach(function(e){ ol.appendChild(linhaEst(e)); });
+  frag.appendChild(ol);
+  if(!todas && f.est.length > mostra.length){
+    var b = novo('button', 'elo', 'Ver as ' + f.est.length + ' estimativas desta ficha'); b.type = 'button';
+    b.addEventListener('click', function(){ ol.textContent = ''; f.est.forEach(function(e){ ol.appendChild(linhaEst(e)); }); b.remove(); });
+    frag.appendChild(b);
+  }
+  return frag;
+}
+function parteQuem(f){
+  var frag = document.createDocumentFragment(), p = novo('p', 'ficha-texto');
+  poe(p, txt(f.pq)); frag.appendChild(p);
+  if(f.sp) frag.appendChild(novo('p', 'aviso', 'O artigo diz que planejou essas comparações antes do estudo.'));
+  return frag;
+}
+function parteCondicoes(f){
+  var frag = document.createDocumentFragment();
+  var onde = document.createDocumentFragment(); poe(onde, pais(f)); if(f.lu) poe(onde, ', ', txt(f.lu)); if(f.meio && F.meios[f.meio]) poe(onde, ' (' + F.meios[f.meio] + ')');
+  var quem = f.qf ? (F.quem_fez[f.qf] || f.qf) + (f.qfn ? ': ' + f.qfn : '') : null;
+  var quando = f.ini ? (f.fim && f.fim !== f.ini ? f.ini + ' a ' + f.fim : String(f.ini)) : null;
+  var depois = f.cont === 'continued' ? 'o programa continuou' : (f.cont === 'discontinued' ? 'o programa foi interrompido' : null);
+  var d = dl([['Onde', onde], ['Escala', f.esc ? F.escalas[f.esc] : null], ['Quem executou', quem], ['Quando', quando], ['Depois do estudo', depois]]);
+  if(d) frag.appendChild(d);
+  if(f.imp){ frag.appendChild(novo('h4', null, 'Dificuldades registradas')); frag.appendChild(ul(f.imp)); }
+  return frag;
+}
+var MODOS = {
+  testado: {tem: function(f){ return !!f.int; }, faz: parteTestado},
+  resultado: {tem: function(){ return true; }, faz: function(f){ return parteResultado(f, false); }},
+  quem: {tem: function(f){ return !!f.pq; }, faz: parteQuem},
+  condicoes: {tem: function(){ return true; }, faz: parteCondicoes},
+  porque: {tem: function(f){ return !!f.wh; }, faz: function(f){ return ul(f.wh); }},
+  falta: {tem: function(f){ return !!f.lac; }, faz: function(f){ return ul(f.lac); }}
+};
+function cartao(f, modo){
+  var art = novo('article', 'ficha'), marca = !!S.tema.nucleo && (S.tri === 'todas' || modo === 'tudo');
+  art.appendChild(topo(f, marca));
+  if(marca && f.tm) art.appendChild(novo('p', 'aviso', frase(F.fora_do_parecer, {motivo: f.tm})));
+  if(modo === 'tudo'){
+    art.appendChild(parteTestado(f));
+    [['quem', 'Para quem'], ['porque', 'Por quê'], ['condicoes', 'Em que condições'], ['falta', 'O que a ficha anota que falta']].forEach(function(m){
+      if(MODOS[m[0]].tem(f)){ art.appendChild(novo('h4', null, m[1])); art.appendChild(MODOS[m[0]].faz(f)); }
+    });
+    art.appendChild(novo('h4', null, 'Estimativas')); art.appendChild(parteResultado(f, false));
+  } else {
+    if(modo !== 'testado' && f.int){ var oq = novo('p', 'ficha-int'); poe(oq, txt(f.int)); art.appendChild(oq); }
+    art.appendChild(MODOS[modo].faz(f));
+  }
+  return art;
+}
+function emLotes(corpo, fs, modo, passo){
+  var i = 0, botao = novo('button', 'elo mais'); botao.type = 'button';
+  function mais(){
+    var ate = Math.min(fs.length, i + passo);
+    for(; i < ate; i++) corpo.insertBefore(cartao(fs[i], modo), botao.parentNode === corpo ? botao : null);
+    if(i < fs.length){ botao.textContent = 'Mostrar mais ' + Math.min(passo, fs.length - i) + ' de ' + (fs.length - i); if(botao.parentNode !== corpo) corpo.appendChild(botao); }
+    else if(botao.parentNode === corpo) botao.remove();
+  }
+  botao.addEventListener('click', mais);
+  mais();
+}
+
+/* ---------- a folha do tema ---------- */
+function folhaTema(){
+  var t = S.tema, item = POR_PASTA[t.p], f = E.folha;
+  f.textContent = '';
+  E['aba-tema'].textContent = 'Tema';
+  var topoF = novo('div', 'folha-topo'), volta = novo('button', 'elo', 'Todos os temas'); volta.type = 'button';
+  volta.addEventListener('click', function(){ S.tema = null; endereco(null); folhaTemas(); });
+  poe(topoF, novo('h2', null, t.nome), volta); f.appendChild(topoF);
+  f.appendChild(novo('p', 'meta', pl(item.n, 'ficha de estudo', 'fichas de estudo') + ' de ' + pl(item.art, 'artigo', 'artigos') + ' · ' + pl(item.pai, 'país', 'países') + (item.anos ? ' · ' + item.anos[0] + ' a ' + item.anos[1] : '') + ' · ' + pl(item.est, 'estimativa', 'estimativas')));
+  f.appendChild(novo('p', 'selo' + (t.nucleo ? ' com-parecer' : ''), t.nucleo ? seloParecer().join(' ') : F.tema_sem_triagem));
+  var grupos = novo('div', 'filtros');
+  function grupo(rotulo, ops, atual, faz){
+    var g = novo('div', 'filtro'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', rotulo);
+    ops.forEach(function(o){
+      var b = novo('button', null, o[1]); b.type = 'button'; b.setAttribute('aria-pressed', atual === o[0]);
+      b.addEventListener('click', function(){ faz(o[0]); folhaTema(); });
+      g.appendChild(b);
+    });
+    grupos.appendChild(g);
+  }
+  if(t.nucleo) grupo('Quais fichas', [['parecer', F.filtro_parecer + ' (' + t.nucleo.usadas + ')'], ['todas', F.filtro_todas + ' (' + t.fichas.length + ')']], S.tri, function(v){ S.tri = v; S.regiao = 'todas'; });
+  var b0 = base(), nBr = b0.filter(function(x){ return x.pa === 'BRA'; }).length, nAl = b0.filter(function(x){ return AL[x.pa]; }).length;
+  var ops = [['todas', 'Todos os países']];
+  if(nAl && nAl < b0.length && nAl !== nBr) ops.push(['al', 'América Latina (' + nAl + ')']);
+  if(nBr && nBr < b0.length) ops.push(['br', 'Brasil (' + nBr + ')']);
+  if(ops.length > 1) grupo('De onde são os estudos', ops, S.regiao, function(v){ S.regiao = v; });
+  if(grupos.firstChild) f.appendChild(grupos);
+  var secs = novo('div', 'secs');
+  if(S.busca) secs.appendChild(secBusca());
+  if(t.nucleo) secs.appendChild(sec('parecer', F.pergunta_parecer.titulo));
+  F.perguntas.forEach(function(q){ secs.appendChild(sec(q.id, q.titulo)); });
+  f.appendChild(secs);
+  Object.keys(S.abertas).forEach(function(id){ enche(id); });
+  fontes();
+}
+function sec(id, titulo){
+  var s = novo('section', 'sec'); s.id = 'sec-' + id;
+  var cab = novo('button', 'sec-cab'); cab.type = 'button';
+  poe(cab, novo('h3', null, titulo), novo('span', 'abrir', 'abrir'));
+  cab.addEventListener('click', function(){ if(!S.abertas[id]) pergunta(id); });
+  poe(s, cab, novo('div', 'sec-corpo'));
+  return s;
+}
+function abre(id){
+  S.abertas[id] = 1;
+  enche(id);
+  if(window.matchMedia('(min-width:820px)').matches) irPara('sec-' + id);
+}
+function enche(id){
+  var s = document.getElementById('sec-' + id);
+  if(!s) return;
+  s.classList.add('aberta');
+  var corpo = s.querySelector('.sec-corpo'); corpo.textContent = '';
+  if(id === 'parecer'){ parecer(corpo); return; }
+  var fs = visiveis().filter(MODOS[id].tem);
+  resposta(id).forEach(function(p){
+    if(typeof p === 'string') corpo.appendChild(novo('p', 'sec-intro', p));
+    else if(p.lista){ var u = novo('ul', 'ficha-ul'); p.lista.forEach(function(x){ u.appendChild(novo('li', null, x)); }); corpo.appendChild(u); }
+  });
+  if(id === 'resultado'){
+    corpo.appendChild(legenda());
+    var det = novo('details', 'como'); poe(det, novo('summary', null, 'Como ler os números'), novo('p', null, F.legenda_estimativas.nota)); corpo.appendChild(det);
+  }
+  if(id === 'testado'){
+    var d2 = novo('details', 'como'), lista2 = novo('dl'), vistos = {};
+    visiveis().forEach(function(f){ vistos[F.desenhos[f.de] ? f.de : 'outro'] = 1; });
+    Object.keys(F.desenhos).forEach(function(k){ if(vistos[k]) poe(lista2, novo('dt', null, F.desenhos[k].nome), novo('dd', null, F.desenhos[k].explica)); });
+    poe(d2, novo('summary', null, 'Como cada estudo compara'), lista2); corpo.appendChild(d2);
+  }
+  if(!fs.length) return;
+  emLotes(corpo, fs, id, 6);
+}
+function fontes(){
+  var t = S.tema, vistos = {}, ul2 = E.fontes; ul2.textContent = '';
+  base().slice().sort(function(a, b){ return cru(a.a || '~').localeCompare(cru(b.a || '~'), 'pt') || (a.y || 0) - (b.y || 0); }).forEach(function(f){
+    if(vistos[f.art]) return; vistos[f.art] = 1;
+    var li = novo('li', 'fonte');
+    poe(li, novo('p', 'fonte-nome', (f.a || 'Autoria não informada') + (f.y ? ' (' + f.y + ')' : '')));
+    var m = novo('p', 'fonte-meta');
+    if(f.t) poe(m, novo('span', 'titulo-artigo', f.t), '. ');
+    poe(m, [f.v, F.tipos_pub[f.pub]].filter(Boolean).join('. ') + (f.v || F.tipos_pub[f.pub] ? '.' : ''));
+    if(f.doi && /^10\.\d{4,9}\/\S+$/.test(f.doi)){ var a = novo('a', null, 'doi'); a.href = 'https://doi.org/' + encodeURI(f.doi); a.rel = 'noopener'; a.target = '_blank'; poe(m, ' ', a); }
+    poe(li, m); ul2.appendChild(li);
+  });
+  E['col-fontes'].hidden = false; E.lado.classList.remove('sem-fontes');
+}
+
+/* ---------- o parecer ---------- */
+function partes(el, ps){
+  var n = S.tema.nucleo, grau = {};
+  n.afs.forEach(function(a){ grau[a.id] = a.g; }); n.las.forEach(function(l){ grau[l.id] = 'lacuna'; });
+  ps.forEach(function(p){
+    if(p.t){ el.appendChild(document.createTextNode(p.t)); return; }
+    p.m.forEach(function(id){
+      if(!grau[id]) return;
+      var b = novo('button', 'marca'); b.type = 'button';
+      b.setAttribute('aria-label', (grau[id] === 'lacuna' ? 'lacuna' : F.graus[grau[id]]) + ': ver no parecer');
+      b.appendChild(novo('span', 'cx g-' + grau[id]));
+      b.addEventListener('click', function(){ if(!S.abertas.parecer) abre('parecer'); vista('tema'); irPara('c-' + id); });
+      el.appendChild(b);
+    });
+  });
+}
+function parecer(corpo){
+  var n = S.tema.nucleo;
+  corpo.appendChild(novo('p', 'sec-intro', 'Pergunta do parecer: ' + n.pergunta));
+  if(n.vale_para) corpo.appendChild(novo('p', 'sec-intro', 'Os graus de confiança valem para: ' + n.vale_para + '.'));
+  var r = novo('p', 'resposta'); partes(r, n.resposta); corpo.appendChild(r);
+  n.comps.forEach(function(c){
+    var d = novo('div', 'comp'), cab = novo('p', 'comp-cab'), itens = novo('div', 'comp-itens');
+    poe(cab, novo('span', null, c.num + '.'), c.nome + (c.achado ? ': ' + c.achado : ''));
+    poe(d, cab, novo('p', 'comp-pergunta', c.pergunta), itens);
+    n.afs.filter(function(a){ return a.c === c.num; }).forEach(function(a){
+      var art = novo('article', 'cartao g-' + a.g), tp = novo('p', 'cartao-topo'); art.id = 'c-' + a.id;
+      poe(tp, novo('span', 'cx g-' + a.g), F.graus[a.g]);
+      poe(art, tp, novo('p', 'cartao-texto', a.t));
+      if(a.f.length) art.appendChild(novo('p', 'cartao-pre', (a.f.length > 1 ? 'Fontes: ' : 'Fonte: ') + a.f.join('; ') + '.'));
+      itens.appendChild(art);
+    });
+    n.las.filter(function(l){ return l.c === c.num; }).forEach(function(l){
+      var art = novo('article', 'cartao g-lacuna'), tp = novo('p', 'cartao-topo'); art.id = 'c-' + l.id;
+      poe(tp, novo('span', 'cx g-lacuna'), 'falta');
+      poe(art, tp, novo('p', 'cartao-texto', l.t));
+      if(l.d) art.appendChild(novo('p', 'cartao-pre', 'Dado que preencheria: ' + l.d + '.'));
+      itens.appendChild(art);
+    });
+    corpo.appendChild(d);
+  });
+  if(n.link){ var a = novo('a', null, 'Ler o parecer completo'); a.href = n.link; corpo.appendChild(poe(novo('p', 'sec-intro'), a)); }
+}
+
+/* ---------- procurar uma palavra ---------- */
+function textoFicha(f){
+  if(f._tx) return f._tx;
+  var p = [f.a, f.t, pais(f), cru(f.int), cru(f.prg), cru(f.cmp), cru(f.pq), cru(f.lu), f.qfn];
+  ['pb', 'wh', 'imp', 'lac'].forEach(function(k){ (f[k] || []).forEach(function(x){ p.push(cru(x)); }); });
+  f.est.forEach(function(e){ p.push(cru(e.r)); });
+  f._tx = ' ' + norm(p.filter(Boolean).join(' ')) + ' ';
+  return f._tx;
+}
+function temasCom(termos, menos){
+  var achados = [];
+  D.areas.forEach(function(ar){ ar.temas.forEach(function(t){
+    if(t.p === menos) return;
+    var pal = ' ' + t.pal + ' ';
+    if(termos.every(function(w){ return pal.indexOf(' ' + w) >= 0; })) achados.push(t);
+  }); });
+  return achados;
+}
+function secBusca(){
+  var s = novo('section', 'sec aberta'); s.id = 'sec-busca';
+  var cab = novo('div', 'sec-cab'), corpo = novo('div', 'sec-corpo');
+  poe(cab, novo('h3', null, 'Fichas com “' + S.busca.q + '”'));
+  var fecha = novo('button', 'elo', 'fechar'); fecha.type = 'button';
+  fecha.addEventListener('click', function(){ S.busca = null; s.remove(); });
+  cab.appendChild(fecha);
+  poe(s, cab, corpo);
+  emLotes(corpo, S.busca.fs, 'tudo', 4);
+  return s;
+}
+function procura(q){
+  var termos = norm(q).split(/[^a-z0-9]+/).filter(function(w){ return w.length >= 3; });
+  if(!termos.length) return;
+  falaP(q);
+  var t = S.tema, outros = temasCom(termos, t ? t.p : null);
+  var opOutros = outros.slice(0, 8).map(function(x){ return {t: x.nome, n: x.n, faz: function(){ escolheTema(x.p, true); }}; });
+  if(t){
+    var fs = t.fichas.filter(function(f){ var tx = textoFicha(f); return termos.every(function(w){ return tx.indexOf(' ' + w) >= 0; }); });
+    if(fs.length){
+      S.busca = {q: q, fs: fs};
+      var velha = document.getElementById('sec-busca'), nova = secBusca();
+      if(velha) velha.replaceWith(nova); else E.folha.querySelector('.secs').prepend(nova);
+      if(window.matchMedia('(min-width:820px)').matches) irPara('sec-busca');
+      var r = ['Achei “' + q + '” em ' + pl(fs.length, 'ficha', 'fichas') + ' deste tema. Procurei a palavra; não li a sua pergunta.'];
+      if(outros.length) r.push('A palavra também aparece em ' + pl(outros.length, 'outro tema', 'outros temas') + '.');
+      falaC(r, opOutros.concat(opPerguntas()), {t: 'Ver as fichas', sec: 'sec-busca'});
+      return;
+    }
+    if(outros.length){ falaC(['Não achei “' + q + '” nas fichas deste tema. A palavra aparece em ' + pl(outros.length, 'outro tema', 'outros temas') + '.'], opOutros.concat(opPerguntas())); return; }
+    falaC(['Não achei “' + q + '” nas fichas deste tema nem nos outros. Tente outra palavra, de preferência uma só.'], opPerguntas());
+    return;
+  }
+  if(outros.length){ falaC(['Achei “' + q + '” em ' + pl(outros.length, 'tema', 'temas') + '. Qual você quer abrir?'], opOutros); return; }
+  falaC(['Não achei “' + q + '” em nenhum tema. Tente outra palavra, de preferência uma só, ou escolha uma área.'], opAreas(), {t: 'Ver a lista de temas'});
+}
+
+/* ---------- ligações ---------- */
+E.abertura.textContent = F.abertura;
+E.sub.textContent = frase(F.sub, {temas: D.tot.temas, fichas: milhar(D.tot.fichas), artigos: milhar(D.tot.artigos)});
+var ESTREITA = window.matchMedia('(max-width:519px)').matches;
+E.nota.textContent = ESTREITA ? F.nota_pe : F.nota_campo + ' ' + F.nota_pe;
+E.campo.placeholder = ESTREITA ? F.campo_curto : F.campo;
+E.form.addEventListener('submit', function(ev){ ev.preventDefault(); var q = E.campo.value.trim(); if(q){ E.campo.value = ''; procura(q); } });
+E['aba-conversa'].addEventListener('click', function(){ vista('conversa'); });
+E['aba-tema'].addEventListener('click', function(){ vista('tema'); });
+/* a página abre no tema do endereço; e, quando é recarregada por uma versão nova, volta ao ponto em que a pessoa estava */
+var quente = window.claude && window.claude.hot;
+function doEndereco(){ return DO_ENDERECO[(location.hash || '').slice(1)] || null; }
+var inicial = doEndereco();     /* lido antes de comeca(), que limpa o endereço */
+function retoma(d){
+  d = d || {};
+  var p = POR_PASTA[d.tema] ? d.tema : inicial;
+  if(!p) return;
+  escolheTema(p, true, function(){
+    if(d.tema !== p) return;
+    if(S.tema.nucleo && (d.tri === 'parecer' || d.tri === 'todas')) S.tri = d.tri;
+    if(d.regiao === 'al' || d.regiao === 'br') S.regiao = d.regiao;
+    (d.abertas || []).forEach(function(id){ if(typeof id === 'string') S.abertas[id] = 1; });
+    if(!visiveis().length) S.regiao = 'todas';
+    folhaTema();
+  });
+}
+comeca();
+if(quente && quente.snapshot) quente.snapshot(function(){ return {tema: S.tema ? S.tema.p : null, tri: S.tri, regiao: S.regiao, abertas: Object.keys(S.abertas)}; });
+if(quente && quente.ready) quente.ready(retoma); else retoma(quente && quente.data);
+window.addEventListener('hashchange', function(){ var p = doEndereco(); if(p && (!S.tema || S.tema.p !== p)) escolheTema(p, true); });
+window.__claudiaGuia = {S: S, D: D, escolheTema: escolheTema, pergunta: pergunta, procura: procura, comeca: comeca, vista: vista};
+})();
+</script>
+</body>
+</html>
